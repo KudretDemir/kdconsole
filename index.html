@@ -323,12 +323,15 @@
         .spin-device { font-size: 3.2rem; animation: turnPhone 1.7s ease-in-out infinite; }
         @keyframes turnPhone { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-90deg); } }
 
+        /* Telefon menüsü ve TV kumandası dikey; gerçek oyun kumandası yatay. */
+        #portrait-block { display: none !important; }
+        body.phone-landscape #portrait-block { display: none !important; }
         @media (orientation: portrait) {
-            #portrait-block { display: flex; }
-            #p-step-join, #p-step-host-start, #p-step-guest-wait, #p-step-tv-remote, #p-step-controller, #p-step-quiz { display: none !important; }
-        }
-        @media (orientation: landscape) {
-            #portrait-block { display: none !important; }
+            body.phone-landscape #portrait-block {
+                display: flex !important;
+                background: linear-gradient(145deg,#081020,#13284a);
+            }
+            body.phone-landscape #p-step-controller { display: none !important; }
         }
 
         #p-step-join {
@@ -468,6 +471,19 @@
         }
 
         #remote-ok-btn:active { transform: translateY(4px); box-shadow: 0 6px 0 #1e3a8a; }
+
+        .remote-pad { display:flex; align-items:center; justify-content:center; gap:18px; width:100%; }
+        .remote-vertical,.remote-horizontal { display:flex; align-items:center; justify-content:center; gap:12px; }
+        .remote-arrow { cursor:pointer; }
+        @media (orientation: portrait) {
+            #p-step-tv-remote { flex-direction:column; justify-content:center; gap:24px; padding:72px 18px 24px; }
+            .remote-pad { flex-direction:column; gap:14px; }
+            .remote-vertical { flex-direction:row; }
+            .remote-horizontal { flex-direction:row; }
+            .remote-arrow { width:min(22vw,82px); height:min(22vw,82px); font-size:1.7rem; }
+            #remote-ok-btn { width:112px; height:112px; }
+            .remote-title { top:18px; font-size:.75rem; }
+        }
 
         #p-step-controller {
             display: none;
@@ -777,6 +793,304 @@ button,.p-btn-main,.remote-arrow,.act-pad-btn,.steer-btn,.hub-card{cursor:pointe
  .hub-ctrl-pill{margin-left:14px;margin-right:14px}
 }
 
+
+/* ===== KD CONSOLE ORIGINAL DISCOVERY / PAIRING EXPERIENCE ===== */
+:root { --primary:#20c9df; --accent:#ff9b54; --surface:#111c2b; --surface-soft:#080d15; }
+#tv-lobby {
+  background: radial-gradient(ellipse at 76% 16%,rgba(23,150,190,.19),transparent 38%),
+              radial-gradient(ellipse at 13% 78%,rgba(91,68,150,.20),transparent 38%),
+              linear-gradient(120deg,#070b12 0%,#0b1420 55%,#101a29 100%);
+  padding:clamp(18px,3vw,48px); text-align:left; align-items:stretch; justify-content:flex-start;
+  overflow:auto;
+}
+#tv-lobby:before { content:""; position:absolute; inset:0; opacity:.16; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:42px 42px; mask-image:linear-gradient(90deg,#000,transparent 85%); }
+.pair-brand { position:relative; z-index:1; display:flex; align-items:center; gap:10px; font:900 1.35rem 'Montserrat',sans-serif; letter-spacing:-1px; }
+.pair-brand>span:nth-child(2)>span { color:#20c9df; }
+.pair-brand-mark { width:38px;height:34px;border-radius:12px;background:linear-gradient(135deg,#20c9df,#2879c9);display:grid;place-items:center;color:#07121d;font-size:1.35rem;box-shadow:0 0 28px #20c9df44; }
+.pair-brand small { color:#77899d;font:800 .62rem 'Montserrat',sans-serif;letter-spacing:2px;margin-left:8px; }
+.pair-layout { position:relative;z-index:1; flex:1; min-height:0; display:grid;grid-template-columns:minmax(240px,.82fr) minmax(480px,1.55fr);gap:clamp(24px,4vw,76px);align-items:center;width:min(1480px,100%);margin:auto; }
+.pair-story { padding:12px 0; }
+.pair-kicker { color:#43d6e8;font:900 .7rem 'Montserrat',sans-serif;letter-spacing:2px;margin-bottom:13px; }
+.pair-story h1 { font:900 clamp(2.6rem,5vw,5.3rem)/.99 'Montserrat',sans-serif;letter-spacing:-3px;color:#f4f8fb; }
+.pair-story h1 em { color:#24c9df;font-style:normal; }
+.pair-story p { max-width:400px;color:#aab8c7;font-size:clamp(.92rem,1.3vw,1.12rem);line-height:1.6;margin-top:24px; }
+.pair-feature-row { display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;color:#7f96a9;font:800 .62rem 'Montserrat',sans-serif;letter-spacing:1px; }
+.pair-connect { min-width:0;background:linear-gradient(145deg,rgba(18,31,45,.96),rgba(8,14,22,.97));border:1px solid rgba(81,196,220,.28);border-radius:28px;padding:clamp(18px,2.2vw,32px);box-shadow:0 25px 80px #0008,0 0 45px #16bfd51a; }
+.pair-connect-head { display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px; }
+.pair-connect-head small { color:#7d91a4;font:900 .65rem 'Montserrat',sans-serif;letter-spacing:2px; }
+.pair-connect-head h2 { font:900 clamp(1.4rem,2.2vw,2rem) 'Montserrat',sans-serif;margin-top:5px; }
+.live-pill { color:#72e8b0;background:#10372d;border:1px solid #24694f;padding:9px 13px;border-radius:30px;font:900 .62rem 'Montserrat',sans-serif;white-space:nowrap; }
+.live-pill i,.room-count-dot { display:inline-block;width:7px;height:7px;border-radius:50%;background:#47e49b;box-shadow:0 0 12px #47e49b;margin-right:7px; }
+.pair-steps { display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:18px; }
+.pair-steps>div { min-width:0;display:flex;align-items:center;gap:10px;padding:12px;background:#111d2a;border:1px solid #263849;border-radius:14px; }
+.pair-steps b { flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#20c9df;color:#06202a;font:900 .95rem 'Montserrat',sans-serif; }
+.pair-steps strong,.pair-steps small { display:block; }
+.pair-steps strong { font-size:.77rem; }
+.pair-steps small { color:#8293a4;font-size:.64rem;margin-top:3px; }
+.pair-qr-panel { display:flex;align-items:center;gap:clamp(18px,2vw,30px);padding:clamp(16px,2vw,26px);border:1px solid #284354;border-radius:22px;background:linear-gradient(115deg,#0b1722,#0d1925 70%,#102a37); }
+.pair-qr-frame { flex:0 0 auto;background:white;padding:11px;border-radius:16px;box-shadow:0 8px 30px #0006; }
+#qrcode { width:clamp(120px,14vw,180px);height:clamp(120px,14vw,180px);padding:0;border-radius:4px; }
+#qrcode img,#qrcode canvas { width:100%!important;height:100%!important;display:block; }
+.pair-code-side { min-width:0; }
+.pair-code-side h3 { font:900 clamp(1.1rem,1.7vw,1.5rem) 'Montserrat',sans-serif;margin:0 0 7px; }
+.pair-code-side p { color:#9aabba;font-size:.8rem;line-height:1.5;margin-bottom:18px;max-width:360px; }
+.pair-code-side .tv-big-code { font-size:clamp(2rem,4vw,3.1rem);letter-spacing:9px;color:#f4fbff;margin-top:4px; }
+.pair-url { color:#6f8497;font-size:.66rem;word-break:break-all;margin-top:5px;max-width:380px; }
+.pair-bottom { display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:18px; }
+.pair-bottom small { color:#7f91a2;font:900 .63rem 'Montserrat',sans-serif;letter-spacing:1.5px; }
+#tv-lobby-players { display:flex;flex-wrap:wrap;gap:7px;margin-top:9px; }
+.player-badge { background:#102b2c;border:1px solid #287b70;padding:7px 11px;border-radius:9px;font-size:.75rem;box-shadow:none; }
+.pair-room-status { color:#8ca1b1;font-size:.7rem;white-space:nowrap; }
+#tv-game-hub { align-items:stretch;justify-content:flex-start;overflow:auto;padding:clamp(18px,3vw,46px);background:radial-gradient(ellipse at 85% 8%,#18334a 0%,transparent 34%),linear-gradient(150deg,#080d15,#101a28 60%,#090e16); }
+#tv-game-hub:before { content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(#8db8c8 1px,transparent 1px);background-size:24px 24px; }
+.hub-topline,.hub-intro,.hub-cards { position:relative;z-index:1;width:min(1500px,100%);margin-left:auto;margin-right:auto; }
+.hub-topline { display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid #273747; }
+.pair-brand.compact { font-size:1.2rem; }
+.hub-top-meta { display:flex;gap:22px;align-items:center;color:#7f93a6;font:800 .68rem 'Montserrat',sans-serif;letter-spacing:1.4px; }
+.hub-top-meta b { color:#6ce5ad;background:#10382e;border-radius:30px;padding:9px 13px;font-size:.62rem; }
+.hub-intro { display:flex;align-items:end;justify-content:space-between;gap:20px;padding:27px 0 20px; }
+.hub-heading { font-size:clamp(1.8rem,3vw,2.8rem);margin:0 0 5px; }
+.hub-hint { font-size:.95rem;margin:0; }
+.hub-key-hint { color:#8298a9;font:800 .62rem 'Montserrat',sans-serif;letter-spacing:1px;text-align:right; }
+.hub-key-hint b { display:block;color:#d9e8ef;margin-top:8px;font-size:.75rem; }
+.hub-cards { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;max-width:1500px; }
+.hub-card { position:relative;overflow:hidden;min-width:0;max-width:none;min-height:clamp(190px,23vh,255px);padding:0 17px 17px;text-align:left;border:1px solid #34495a;border-radius:19px;background:linear-gradient(180deg,#203348,#111d2a 72%);box-shadow:0 12px 25px #0005;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .22s,border-color .22s,box-shadow .22s; }
+.hub-card:before { content:"";position:absolute;inset:0 0 35% 0;opacity:.95;background:
+ radial-gradient(circle at 78% 25%,#f4c26b 0 3%,transparent 3.5%),
+ linear-gradient(145deg,transparent 0 36%,#ffffff14 36.5% 37%,transparent 37.5%),
+ linear-gradient(160deg,#17647c,#18364c 48%,#101c29); }
+.hub-card:after { content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 12%,rgba(5,10,17,.12) 40%,#0a111ceF 76%);pointer-events:none; }
+.hub-card .hub-icon { position:absolute;z-index:1;top:12px;left:17px;font-size:clamp(2.4rem,4vw,4.2rem);filter:drop-shadow(0 8px 12px #0008);transform:rotate(-8deg); }
+.hub-card-title,.hub-card-desc,.hub-ctrl-pill { position:relative;z-index:2; }
+.hub-card-title { font-size:1rem;margin-bottom:5px; }
+.hub-card-desc { font-size:.75rem;line-height:1.35;margin-bottom:10px; }
+.hub-ctrl-pill { align-self:flex-start;font-size:.62rem;background:#123d4b;color:#6fe4ee; }
+.hub-card[data-idx="0"]:before { background:radial-gradient(circle at 72% 36%,#f7c45b 0 7%,transparent 7.5%),linear-gradient(25deg,transparent 48%,#9b6a37 49% 52%,transparent 53%),linear-gradient(145deg,#244d62,#98734c 50%,#182d3d); }
+.hub-card[data-idx="1"]:before { background:radial-gradient(ellipse at 50% 55%,#d9f3ff 0 4%,transparent 5%),linear-gradient(105deg,#193c54,#4e8d9c 48%,#142b42); }
+.hub-card[data-idx="2"]:before { background:radial-gradient(circle at 48% 50%,#ffb84d 0 8%,#e75c31 9% 13%,transparent 14%),linear-gradient(145deg,#8c4b28,#304d67 52%,#13263a); }
+.hub-card[data-idx="3"]:before { background:radial-gradient(circle at 70% 32%,#65d8ff 0 10%,transparent 11%),linear-gradient(145deg,#1c6b79,#4a8a9d 46%,#182d46); }
+.hub-card[data-idx="4"]:before { background:radial-gradient(ellipse at 70% 25%,#f6d98e 0 8%,transparent 9%),linear-gradient(145deg,#3d8eae,#e2b66c 54%,#315f6c); }
+.hub-card[data-idx="5"]:before { background:radial-gradient(circle at 50% 40%,#e8c66c 0 10%,transparent 11%),linear-gradient(145deg,#273c67,#6b5a9b 55%,#18253d); }
+.hub-card[data-idx="6"]:before { background:radial-gradient(circle at 70% 35%,#ef6a4b 0 8%,transparent 9%),linear-gradient(145deg,#563b46,#27384c 50%,#121a27); }
+.hub-card.focused { transform:translateY(-7px) scale(1.025);border:2px solid #46d8e8;background:#142d3d;box-shadow:0 0 0 3px #25c9df22,0 20px 42px #0009,0 0 30px #22c8df35; }
+.hub-card.focused:before { filter:brightness(1.25) saturate(1.15); }
+#p-step-join { position:relative;overflow:auto;display:grid;grid-template-columns:minmax(180px,.8fr) minmax(260px,1.2fr);grid-template-rows:auto auto 1fr;align-content:center;gap:14px 24px;padding:clamp(20px,5vw,54px);background:radial-gradient(ellipse at 15% 15%,#17475a 0%,transparent 38%),linear-gradient(145deg,#080e17,#101c2a); }
+#p-step-join:before { content:"KD CONSOLE";grid-column:1;grid-row:1;font:900 clamp(1.8rem,5vw,3rem) 'Montserrat',sans-serif;letter-spacing:-2px;color:#f2f8fc;align-self:end; }
+#p-step-join:after { content:"Oyun ekranı hazır. Adını ve TV'deki oda kodunu girerek ekibe katıl.";grid-column:1;grid-row:2;color:#9cb0bf;line-height:1.5;max-width:300px;align-self:start; }
+#p-step-join>div:first-child,#p-step-join>p { display:none!important; }
+#p-step-join .join-fields { grid-column:2;grid-row:1/4;align-self:center;display:flex;flex-direction:column;gap:13px;background:#101d2b;border:1px solid #2a4556;border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 20px 60px #0006; }
+#p-step-join .join-fields:before { content:"TELEFONUNLA KATIL";color:#29cde1;font:900 .68rem 'Montserrat',sans-serif;letter-spacing:2px;margin-bottom:4px; }
+#p-step-join .p-input { width:100%!important;text-align:left;background:#09131e;border:1px solid #345065;border-radius:12px;padding:16px;color:white; }
+#p-step-join .p-btn-main { width:100%;padding:16px;border-radius:12px;background:linear-gradient(90deg,#16bdd5,#278bd2);color:#06131c; }
+#p-err { grid-column:2;grid-row:3; }
+#p-step-host-start,#p-step-guest-wait,#p-step-tv-remote { background:radial-gradient(ellipse at 50% 0%,#17435a,#0a111c 65%); }
+@media(max-width:900px) {
+ .pair-layout { grid-template-columns:1fr;gap:18px;align-content:center; }
+ .pair-story { display:none; }
+ .pair-connect { padding:17px; }
+ .pair-steps small { display:none; }
+ .hub-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .hub-card { min-height:180px; }
+ .hub-intro { align-items:flex-start; }
+ .hub-key-hint { display:none; }
+}
+@media(max-width:560px) {
+ #p-step-join { grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:14px; }
+ #p-step-join:before,#p-step-join:after { grid-column:1; }
+ #p-step-join .join-fields { grid-column:1;grid-row:3;padding:19px; }
+ #p-err { grid-column:1;grid-row:4; }
+ .pair-steps { gap:5px; }
+ .pair-steps>div { padding:8px 5px;gap:5px;flex-direction:column;text-align:center; }
+ .pair-steps b { flex-basis:28px;width:28px;height:28px; }
+ .pair-qr-panel { gap:12px;padding:12px; }
+ #qrcode { width:104px;height:104px; }
+ .pair-code-side p { font-size:.68rem;margin-bottom:8px; }
+ .pair-code-side .tv-big-code { font-size:1.7rem;letter-spacing:5px; }
+ .pair-bottom { align-items:flex-start;flex-direction:column; }
+ .hub-cards { grid-template-columns:1fr; }
+ .hub-card { min-height:155px; }
+}
+
+
+/* KD CONSOLE — ORIGINAL ARCADE COMMAND DECK */
+:root{
+ --primary:#c6ff4d;--accent:#ff6b45;--surface:#171923;--surface-soft:#0c0e15;
+}
+body{background:#090a0f;color:#f5f5f2}
+#tv-lobby{
+ padding:clamp(18px,3vw,46px);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+ background:
+ radial-gradient(ellipse at 50% 120%,#293c20 0,transparent 42%),
+ radial-gradient(ellipse at 100% 0%,#3b211b 0,transparent 35%),
+ #0a0b10;overflow:auto
+}
+#tv-lobby:before{content:"";position:absolute;inset:14px;border:1px solid #ffffff13;border-radius:26px;pointer-events:none}
+.pair-brand{font-size:1.15rem;letter-spacing:-.5px}
+.pair-brand-mark{background:var(--primary);color:#12150b;border-radius:8px;box-shadow:5px 5px 0 #ff6b45}
+.pair-brand>span:nth-child(2)>span{color:var(--primary)}
+.pair-brand small{color:#747a6b}
+.pair-layout{
+ flex:1;min-height:0;width:min(1450px,100%);margin:20px auto 0;
+ display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);
+ gap:clamp(20px,3vw,48px);align-items:center
+}
+.pair-story{padding:clamp(16px,3vw,44px);border-left:5px solid var(--primary);background:linear-gradient(100deg,#171a1d,#111319 80%);border-radius:0 24px 24px 0}
+.pair-kicker{color:var(--primary);letter-spacing:3px}
+.pair-story h1{font-size:clamp(3rem,6.2vw,6.5rem);line-height:.9;letter-spacing:-5px}
+.pair-story h1 em{color:var(--accent)}
+.pair-story p{font-size:1rem;color:#b2b5aa;max-width:360px}
+.pair-feature-row{color:#a3a995}
+.pair-connect{
+ border:1px solid #44483a;border-radius:8px 28px 8px 28px;
+ background:linear-gradient(145deg,#1a1d1b,#111319);padding:clamp(18px,2.2vw,30px);
+ box-shadow:12px 12px 0 #c6ff4d12,0 28px 70px #0009
+}
+.pair-connect-head h2{font-size:clamp(1.5rem,2.5vw,2.3rem)}
+.live-pill{border-radius:6px;background:#202c14;border-color:#4a622a;color:var(--primary)}
+.live-pill i,.room-count-dot{background:var(--primary);box-shadow:0 0 12px #c6ff4d}
+.pair-steps{grid-template-columns:1fr;gap:7px}
+.pair-steps>div{background:#11151a;border:1px solid #30352b;border-radius:9px;padding:9px 12px}
+.pair-steps b{border-radius:7px;background:var(--primary);color:#11150b;width:27px;height:27px;flex-basis:27px}
+.pair-qr-panel{background:#0d1015;border:1px solid #333a2b;border-radius:14px;display:grid;grid-template-columns:1fr;gap:13px}
+.pair-qr-frame{justify-self:start;padding:8px;border-radius:9px}
+#qrcode{width:clamp(104px,10vw,138px);height:clamp(104px,10vw,138px)}
+.pair-code-side h3{font-size:1.25rem}
+.pair-code-side .tv-big-code{font-size:2.6rem;color:var(--primary);letter-spacing:8px}
+.pair-room-status{color:#c6ff4d}
+#tv-game-hub{
+ padding:clamp(18px,3vw,44px);align-items:stretch;justify-content:flex-start;overflow:auto;
+ background:radial-gradient(ellipse at 90% 0%,#252d1a 0,transparent 35%),#0a0b10
+}
+#tv-game-hub:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,#ffffff05 0 1px,transparent 1px 22px)}
+.hub-topline,.hub-intro,.hub-cards{width:min(1500px,100%);margin-left:auto;margin-right:auto;position:relative;z-index:1}
+.hub-topline{border:0;padding:0 0 16px;border-bottom:1px solid #34372d}
+.pair-brand.compact .pair-brand-mark{box-shadow:4px 4px 0 var(--accent)}
+.hub-top-meta b{border-radius:6px;background:#202b15;color:var(--primary)}
+.hub-intro{padding:26px 0 18px;align-items:end}
+.hub-heading{font-size:clamp(2.4rem,4vw,4.2rem);font-weight:950;letter-spacing:-3px}
+.hub-hint{color:#9da393}
+.hub-key-hint{padding:13px 17px;border:1px solid #383d30;border-radius:10px;background:#141710}
+.hub-key-hint b{color:var(--primary)}
+.hub-cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.hub-card{
+ grid-column:span 3;min-height:clamp(180px,23vh,250px);border-radius:9px;
+ border:1px solid #42463a;background:#171a17;padding:16px;
+ box-shadow:0 10px 25px #0007;justify-content:flex-end;isolation:isolate
+}
+.hub-card:first-child{grid-column:span 6;grid-row:span 2;min-height:calc(clamp(180px,23vh,250px)*2 + 14px)}
+.hub-card:before{inset:0;opacity:1;filter:saturate(.8)}
+.hub-card:after{background:linear-gradient(0deg,#080a08 0%,#080a08df 20%,transparent 75%)}
+.hub-card .hub-icon{top:20px;left:22px;font-size:clamp(3rem,6vw,5.5rem);transform:rotate(-13deg)}
+.hub-card-title{font-size:1.15rem;font-weight:950;letter-spacing:-.5px}
+.hub-card-desc{color:#b7bcae}
+.hub-ctrl-pill{background:#29351b;color:var(--primary);border-radius:5px}
+.hub-card.focused{border:2px solid var(--primary);transform:translateY(-4px);box-shadow:0 0 0 4px #c6ff4d20,0 20px 45px #000b}
+.hub-card[data-idx="0"]:before{background:radial-gradient(circle at 72% 28%,#ffb54a 0 8%,transparent 8.5%),linear-gradient(135deg,#54342a,#b26a3c 48%,#182c32)}
+.hub-card[data-idx="1"]:before{background:radial-gradient(circle at 50% 30%,#b8e9f5 0 9%,transparent 10%),linear-gradient(135deg,#24495b,#3b827a 52%,#101d2a)}
+.hub-card[data-idx="2"]:before{background:radial-gradient(circle at 54% 42%,#ffb94d 0 10%,#d34c2e 11% 15%,transparent 16%),linear-gradient(135deg,#63331e,#a75a2f 55%,#172a39)}
+.hub-card[data-idx="3"]:before{background:radial-gradient(circle at 70% 35%,#8be1ef 0 11%,transparent 12%),linear-gradient(135deg,#245c68,#3b8190 55%,#182b42)}
+.hub-card[data-idx="4"]:before{background:radial-gradient(circle at 65% 25%,#fff0ad 0 8%,transparent 9%),linear-gradient(135deg,#2b6e8d,#b28b55 58%,#24404b)}
+.hub-card[data-idx="5"]:before{background:radial-gradient(circle at 50% 35%,#f0cf79 0 10%,transparent 11%),linear-gradient(135deg,#3b426e,#7e5c96 58%,#1a243d)}
+#p-step-join{
+ background:radial-gradient(ellipse at 0% 100%,#293b1c,transparent 45%),#0b0d12;
+}
+#p-step-join:before{color:#f4f5ed;letter-spacing:-3px}
+#p-step-join:after{color:#aeb5a4}
+#p-step-join .join-fields{background:#171a17;border:1px solid #414735;border-radius:9px;box-shadow:9px 9px 0 #c6ff4d12}
+#p-step-join .join-fields:before{color:var(--primary)}
+#p-step-join .p-input{background:#0c0f0c;border:1px solid #414735;border-radius:7px}
+#p-step-join .p-btn-main{background:var(--primary);color:#14180b;border-radius:7px;font-weight:950}
+@media(max-width:900px){
+ .pair-layout{grid-template-columns:1fr;gap:15px;align-content:center}
+ .pair-story{display:none}
+ .pair-connect{display:grid;grid-template-columns:1fr 1.2fr;gap:12px}
+ .pair-connect-head{grid-column:1/-1;margin:0}
+ .pair-steps{grid-column:1;grid-row:2/4}
+ .pair-qr-panel{grid-column:2;grid-row:2/4}
+ .pair-bottom{grid-column:1/-1}
+ .hub-cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .hub-card{grid-column:span 3}
+ .hub-card:first-child{grid-column:span 6;grid-row:auto;min-height:220px}
+}
+@media(max-width:560px){
+ .pair-connect{display:flex;flex-direction:column}
+ .pair-steps{display:grid;grid-template-columns:repeat(3,1fr)}
+ .pair-steps>div{flex-direction:column;text-align:center}
+ .pair-qr-panel{display:flex;flex-direction:row}
+ .hub-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hub-card,.hub-card:first-child{grid-column:span 2;grid-row:auto;min-height:165px}
+}
+
+
+/* KD CONSOLE — RED / BLACK SYSTEM THEME */
+:root{
+ --primary:#ff3038;--accent:#ff684f;--surface:#171719;--surface-soft:#09090b;
+ --bg:#080809;--text:#f5f5f5;
+}
+html,body,#tv-view,#phone-view{background:#080809;color:#f5f5f5}
+body{--primary:#ff3038;--accent:#ff684f}
+button,.p-btn-main{accent-color:#ff3038}
+#tv-corner-badge{
+ top:18px!important;left:auto!important;right:20px!important;
+ background:rgba(18,8,9,.88)!important;border:1px solid #8f252b!important;
+ border-radius:12px!important;padding:9px 14px!important;
+ box-shadow:0 8px 28px #000a,0 0 18px #ff26301c!important;
+ backdrop-filter:blur(14px)
+}
+#tv-corner-badge>div:first-child>div:first-child{color:#ff777b!important}
+#tv-corner-code{color:#ff454d!important}
+#tv-corner-players{background:#321316!important;color:#ffdfe0!important}
+#tv-lobby{
+ background:
+ radial-gradient(ellipse at 88% 12%,#3a1015 0,transparent 36%),
+ radial-gradient(ellipse at 10% 90%,#241012 0,transparent 34%),
+ linear-gradient(135deg,#080809,#151012 58%,#09090a)!important;
+}
+#tv-lobby:before{border-color:#ff454522!important}
+.pair-brand-mark{background:linear-gradient(135deg,#ff343d,#9e101c)!important;color:#fff!important;box-shadow:4px 4px 0 #4c1015!important}
+.pair-brand>span:nth-child(2)>span{color:#ff424b!important}
+.pair-brand small,.pair-story p{color:#aaa!important}
+.pair-kicker{color:#ff555d!important}
+.pair-story{border-left-color:#ff3038!important;background:linear-gradient(100deg,#211012,#111011 80%)!important}
+.pair-story h1 em{color:#ff454e!important}
+.pair-connect{
+ background:linear-gradient(145deg,#1b1415,#100d0e)!important;
+ border-color:#64252a!important;box-shadow:10px 10px 0 #ff303814,0 28px 70px #000b!important
+}
+.live-pill{background:#291114!important;border-color:#7b252c!important;color:#ff777d!important}
+.live-pill i,.room-count-dot{background:#ff414a!important;box-shadow:0 0 12px #ff3038!important}
+.pair-steps>div{background:#151112!important;border-color:#492126!important}
+.pair-steps b{background:#ff343d!important;color:#fff!important}
+.pair-qr-panel{background:#100d0e!important;border-color:#542329!important}
+.pair-code-side .tv-big-code{color:#ff454e!important}
+.pair-room-status{color:#ff8589!important}
+.player-badge{background:#2a1114!important;border-color:#8b3037!important}
+#tv-game-hub{
+ background:radial-gradient(ellipse at 90% 0%,#351115 0,transparent 36%),#09090b!important
+}
+#tv-game-hub:before{opacity:.08!important}
+.hub-topline{border-bottom-color:#432024!important}
+.hub-top-meta b{background:#2a1114!important;color:#ff777d!important}
+.hub-key-hint{background:#171011!important;border-color:#51242a!important}
+.hub-key-hint b{color:#ff555d!important}
+.hub-card{background:#171214!important;border-color:#51262b!important}
+.hub-card:after{background:linear-gradient(0deg,#090708 0%,#090708e8 22%,transparent 78%)!important}
+.hub-ctrl-pill{background:#351317!important;color:#ff777d!important}
+.hub-card.focused{border-color:#ff343d!important;box-shadow:0 0 0 4px #ff30382a,0 20px 45px #000b,0 0 24px #ff303833!important}
+#p-step-join,#p-step-host-start,#p-step-guest-wait,#p-step-tv-remote,#p-step-controller,#p-step-quiz{
+ background:radial-gradient(ellipse at 0% 100%,#351216,transparent 48%),linear-gradient(145deg,#09090b,#171012)!important;color:#f5f5f5
+}
+#p-step-join .join-fields{background:#191213!important;border-color:#57262c!important;box-shadow:9px 9px 0 #ff303814!important}
+#p-step-join .p-input{background:#0c090a!important;border-color:#67272e!important;color:#fff!important}
+#p-step-join .p-btn-main,.p-btn-main{background:linear-gradient(100deg,#ff3038,#b91422)!important;color:#fff!important}
+.remote-arrow,#remote-ok-btn,.p-action-btn,.p-btn-secondary{border-color:#70252c!important}
+.remote-arrow:active,#remote-ok-btn:active,.p-action-btn:active{background:#a81722!important}
+@media(max-width:900px){
+ #tv-corner-badge{top:10px!important;right:10px!important;left:auto!important}
+}
+
 </style>
 </head>
 <body>
@@ -807,24 +1121,44 @@ button,.p-btn-main,.remote-arrow,.act-pad-btn,.steer-btn,.hub-card{cursor:pointe
         <div id="three-canvas-wrap"></div>
 
         <div id="tv-lobby">
-            <div class="tv-title">KD CONSOLE</div>
-            <div class="tv-sub">Telefonunu yatay çevir, adını yaz ve bağlan. İlk bağlanan Oda Sahibi olur! (Ses için bu ekrana bir kez tıkla.)</div>
-
-            <div class="tv-qr-card">
-                <div id="qrcode">QR</div>
-                <div style="text-align:left;">
-                    <div style="font-size:0.8rem; font-weight:800; color:#94a3b8; letter-spacing:2px;">ODA KODU</div>
-                    <div class="tv-big-code" id="tv-lobby-code">----</div>
-                    <div id="tv-lobby-url" style="font-size:0.82rem; color:#94a3b8; max-width:260px; word-break:break-all; margin-top:4px;"></div>
+            <div class="pair-brand"><span class="pair-brand-mark">▣</span><span>KD<span>CONSOLE</span></span><small>OYUN MERKEZİ</small></div>
+            <div class="pair-layout">
+              <aside class="pair-story">
+                <div class="pair-kicker">EKRAN HAZIR · OYUNCULARI BEKLİYOR</div>
+                <h1>Bu ekran<br>konsolun.<br><em>Telefonlar</em><br>kumandan.</h1>
+                <p>Herkes kendi telefonuyla katılır. Oyunları büyük ekranda birlikte oynayın.</p>
+                <div class="pair-feature-row"><span>● KABLOSUZ</span><span>● ÇOK OYUNCULU</span><span>● HEMEN BAŞLA</span></div>
+              </aside>
+              <section class="pair-connect">
+                <div class="pair-connect-head"><div><small>OYUNCU BAĞLANTISI</small><h2>Telefonunla katıl</h2></div><span class="live-pill"><i></i> SİSTEM HAZIR</span></div>
+                <div class="pair-steps">
+                  <div><b>1</b><span><strong>QR kodu tara</strong><small>Telefonunun kamerasını aç</small></span></div>
+                  <div><b>2</b><span><strong>Adını yaz</strong><small>Oyuncu adını belirle</small></span></div>
+                  <div><b>3</b><span><strong>Oyuna katıl</strong><small>Telefonun kumandan olsun</small></span></div>
                 </div>
-            </div>
 
-            <div id="tv-lobby-players"></div>
+                <div class="pair-qr-panel">
+                  <div class="pair-qr-frame"><div id="qrcode">QR</div></div>
+                  <div class="pair-code-side">
+                    <div class="pair-kicker">KAMERA İLE OKUT</div>
+                    <h3>Bağlanmak için tara</h3>
+                    <p>QR kod açılmazsa aşağıdaki oda kodunu telefonuna gir.</p>
+                    <div class="pair-kicker">ODA KODU</div>
+                    <div class="tv-big-code" id="tv-lobby-code">----</div>
+                    <div class="pair-url" id="tv-lobby-url"></div>
+                  </div>
+                </div>
+                <div class="pair-bottom">
+                  <div><small>OYUNCULAR</small><div id="tv-lobby-players"></div></div>
+                  <div class="pair-room-status"><span class="room-count-dot"></span> Oda açık · Bağlantı bekleniyor</div>
+                </div>
+              </section>
+            </div>
         </div>
 
         <div id="tv-game-hub">
-            <div class="hub-heading">Oyun Merkezi</div>
-            <div class="hub-hint">Bir oyun seç ve arkadaşlarınla oynamaya başla</div>
+            <div class="hub-topline"><div class="pair-brand compact"><span class="pair-brand-mark">▣</span><span>KD<span>CONSOLE</span></span></div><div class="hub-top-meta"><span>OYUN KÜTÜPHANESİ</span><b>● ÇEVRİMİÇİ</b></div></div>
+            <div class="hub-intro"><div><div class="pair-kicker">ŞİMDİ OYNA</div><div class="hub-heading">Oyun keşfet</div><div class="hub-hint">Bir macera seç. Arkadaşlarını topla. Ekranı oyuna çevir.</div></div><div class="hub-key-hint">TELEFON KUMANDASI <b>↑ ↓ ← →　● SEÇ</b></div></div>
 
             <div class="hub-cards">
                 <div class="hub-card focused" data-idx="0">
@@ -907,11 +1241,17 @@ button,.p-btn-main,.remote-arrow,.act-pad-btn,.steer-btn,.hub-card{cursor:pointe
 
         <div id="p-step-tv-remote">
             <div class="remote-title">📺 TV KUMANDASI — OYUN SEÇ</div>
-            <div class="dpad-row">
-                <div class="remote-arrow" id="rem-left">◀</div>
-                <div class="remote-arrow" id="rem-right">▶</div>
+            <div class="remote-pad">
+                <div class="remote-vertical">
+                    <button type="button" class="remote-arrow" id="rem-up" aria-label="Yukarı">▲</button>
+                    <button type="button" class="remote-arrow" id="rem-down" aria-label="Aşağı">▼</button>
+                </div>
+                <div class="remote-horizontal">
+                    <button type="button" class="remote-arrow" id="rem-left" aria-label="Sola">◀</button>
+                    <button type="button" class="remote-arrow" id="rem-right" aria-label="Sağa">▶</button>
+                </div>
             </div>
-            <div id="remote-ok-btn">SEÇ / OYNA</div>
+            <button type="button" id="remote-ok-btn">SEÇ / OYNA</button>
         </div>
 
         <div id="p-step-controller">
@@ -960,9 +1300,16 @@ const urlParams = new URLSearchParams(window.location.search);
 const roomParam = urlParams.get('room');
 const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || roomParam !== null;
 
-function forceLandscape() {
-    const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
-    const lock = () => screen.orientation?.lock?.('landscape').catch(() => {});
+function setPhoneOrientation(screenId) {
+    const needsLandscape = screenId === 'p-step-controller';
+    document.body.classList.toggle('phone-landscape', needsLandscape);
+    if (!needsLandscape) {
+        try { screen.orientation?.unlock?.(); } catch (_) {}
+        return;
+    }
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    const lock = () => { try { screen.orientation?.lock?.('landscape')?.catch?.(() => {}); } catch (_) {} };
     if (req && !(document.fullscreenElement || document.webkitFullscreenElement)) {
         Promise.resolve(req.call(el, { navigationUI: 'hide' })).then(lock).catch(() => {});
     } else lock();
@@ -987,6 +1334,7 @@ let padInput = {
 };
 
 function showPhoneScreen(id) {
+    setPhoneOrientation(id);
     ['p-step-join', 'p-step-host-start', 'p-step-guest-wait', 'p-step-tv-remote', 'p-step-controller', 'p-step-quiz'].forEach(s => {
         const el = document.getElementById(s);
         if (el) el.style.display = (s === id) ? 'flex' : 'none';
@@ -1095,12 +1443,10 @@ function initPhoneApp() {
     initPhoneMenu();
     bindQuizButtons();
     document.getElementById('phone-view').style.display = 'flex';
-    forceLandscape();
+    showPhoneScreen('p-step-join');
 
     if (roomParam) document.getElementById('p-code').value = roomParam;
 
-    // Tam ekrandan çıkılırsa ilk dokunuşta geri dön
-    document.addEventListener('touchend', (e) => { if (e.target.tagName !== 'INPUT') forceLandscape(); }, true);
     if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone) {
         document.getElementById('p-step-join').insertAdjacentHTML('beforeend',
             '<p style="font-size:0.8rem; font-weight:800; color:#c2410c; text-align:center;">Tam ekran için: Paylaş ⬆️ → “Ana Ekrana Ekle”, sonra oyunu ana ekrandaki simgeden aç.</p>');
@@ -1131,7 +1477,6 @@ function initPhoneApp() {
 }
 
 function connectPhoneToTV(code) {
-    forceLandscape();
     const joinBtn = document.getElementById('p-join-btn');
     joinBtn.innerText = "BAĞLANIYOR...";
     document.getElementById('p-err').innerText = "";
@@ -1216,12 +1561,11 @@ function bindHostRemoteButtons() {
     document.getElementById('host-open-tv-btn').addEventListener('click', () => {
         if (hostConn && hostConn.open) hostConn.send({ type: 'host_cmd', cmd: 'open_hub' });
     });
-    document.getElementById('rem-left').addEventListener('click', () => {
-        if (hostConn && hostConn.open) hostConn.send({ type: 'host_cmd', cmd: 'prev_game' });
-    });
-    document.getElementById('rem-right').addEventListener('click', () => {
-        if (hostConn && hostConn.open) hostConn.send({ type: 'host_cmd', cmd: 'next_game' });
-    });
+    const sendRemoteNav = cmd => {
+        if (hostConn && hostConn.open) hostConn.send({ type: 'host_cmd', cmd });
+    };
+    ['rem-left', 'rem-up'].forEach(id => document.getElementById(id).addEventListener('click', () => sendRemoteNav('prev_game')));
+    ['rem-right', 'rem-down'].forEach(id => document.getElementById(id).addEventListener('click', () => sendRemoteNav('next_game')));
     document.getElementById('remote-ok-btn').addEventListener('click', () => {
         if (hostConn && hostConn.open) hostConn.send({ type: 'host_cmd', cmd: 'select_game' });
     });
@@ -1714,7 +2058,7 @@ function clearFly() {
     flying = null;
 }
 function give(p) {
-    holder = p; p.stun = 0.6;
+    holder = p; p.stun = 0;
     buzz(p, 200); beep(400, 900, 0.15, 'triangle', 0.15);
 }
 function throwBomb(p) {
@@ -1723,7 +2067,7 @@ function throwBomb(p) {
     mesh.position.set(p.mesh.position.x, 2, p.mesh.position.z);
     scene.add(mesh);
     flying = { mesh, vx: -Math.sin(p.face) * 34, vz: -Math.cos(p.face) * 34, owner: p, life: 0.9 };
-    holder = null; p.throwCd = 4;
+    holder = null; p.throwCd = 4; p.stun = 0;
     beep(300, 800, 0.2, 'sine', 0.15);
 }
 function stepBomb(dt, list) {
@@ -1824,7 +2168,13 @@ function stepTop(dt) {
     if (!tank) stepBomb(dt, list);
     list.forEach(p => {
         p.cooldown -= dt; p.dash -= dt; p.fast -= dt; p.ghost -= dt; p.warp -= dt; p.throwCd -= dt; p.safe -= dt; p.stun -= dt; p.triple -= dt;
-        if (p.out) return;
+        if (tank && p.respawnTimer > 0) {
+            p.respawnTimer -= dt;
+            if (p.respawnTimer <= 0) {
+                p.hp = 3; p.safe = 2; p.mesh.visible = true; safeSpawn(p.mesh, 36);
+            }
+        }
+        if (p.out || (tank && p.respawnTimer > 0)) return;
         const c = p.ctrl, jx = c.mx || 0, jy = c.my || 0, mx = (jx + jy) * 0.707, my = (jy - jx) * 0.707, moving = Math.hypot(mx, my) > 0.2;
         if (moving) p.face = Math.atan2(-mx, -my);
         const turn = Math.atan2(Math.sin(p.face - p.mesh.rotation.y), Math.cos(p.face - p.mesh.rotation.y));
@@ -1848,6 +2198,24 @@ function stepTop(dt) {
         } else if (moving) move(p, mx * speed * dt, my * speed * dt);
     });
     if (!tank) return;
+
+    // Tanklar birbirinin içinden geçemez: yatay düzlemde fiziksel itiş.
+    const tankPlayers = list.filter(p => !p.out && p.mesh.visible && !(p.respawnTimer > 0));
+    for (let i = 0; i < tankPlayers.length; i++) {
+        for (let j = i + 1; j < tankPlayers.length; j++) {
+            const a = tankPlayers[i], b = tankPlayers[j];
+            const dx = b.mesh.position.x - a.mesh.position.x;
+            const dz = b.mesh.position.z - a.mesh.position.z;
+            const d = Math.hypot(dx, dz);
+            const minD = 3.15;
+            if (d < minD) {
+                const nx = dx / (d || 0.001), nz = dz / (d || 0.001);
+                const push = (minD - d) * 0.5;
+                move(a, -nx * push, -nz * push);
+                move(b, nx * push, nz * push);
+            }
+        }
+    }
 
     spawnT -= dt;
     if (spawnT <= 0 && pickups.length < 3) {
@@ -1876,10 +2244,15 @@ function stepTop(dt) {
         if (t) {
             spawnBurst(pos, b.color); buzz(t, 150); beep(180, 50, 0.2, 'square', 0.1);
             if (t.shield) t.shield = false;
-            else if (--t.hp <= 0) {
+            else if (--t.hp <= 0 && !t.respawnTimer) {
                 const by = players.get(b.owner);
                 if (by && ++by.score >= 7) matchLeft = 0;
-                t.hp = 3; t.safe = 2; t.shield = false; safeSpawn(t.mesh, 36);
+                spawnBurst(t.mesh.position, t.color);
+                for (let i = 0; i < 7; i++) spawnBurst(t.mesh.position, i % 2 ? '#f97316' : '#facc15');
+                beep(110, 35, 0.35, 'sawtooth', 0.18);
+                t.mesh.visible = false;
+                t.respawnTimer = 1.25;
+                t.hp = 0; t.shield = false;
             }
         }
         if (t || b.life <= 0 || b.bounce < 0) { scene.remove(b.mesh); return false; }
@@ -2188,7 +2561,7 @@ function stepFoot(dt) {
             const home = p.team ? 36 : -36, inZone = Math.abs(b.x - home) < 14; // kaleci çizgide kalır, dışarı çıkmaz
             mx = clamp(((inZone ? home + (b.x - home) * 0.2 : home) - pos.x) / 2);
             my = clamp((Math.max(-5, Math.min(5, b.z * 0.85)) - pos.z) / 2);
-            speed = 6.5;
+            speed = 9.5;
         } else if (c.secondary && p.boost > 0) { speed = 19; p.boost -= dt; }
         else p.boost = Math.min(2, p.boost + dt * 0.4);
         const inputOn = Math.hypot(mx, my) > 0.2;
@@ -2203,9 +2576,19 @@ function stepFoot(dt) {
         if (Math.hypot(p.fvx, p.fvz) > 0.05) move(p, p.fvx * dt, p.fvz * dt);
         const dx = b.x - pos.x, dz = b.z - pos.z, d = Math.hypot(dx, dz) || 0.01;
         if (p.bot) {
-            if (d < 2.6 && p.cooldown <= 0) { // kaleci topu kısa ve yana/ileri atar
-                const tx = (p.team ? 1 : -1) * 6, tz = (Math.random() - 0.5) * 30;
-                shoot(p, Math.atan2(-(tx - pos.x), -(tz - pos.z)), 11 + Math.random() * 4);
+            // Kaleci, topu süren rakibe de çıkar ve topu ayağından sökerek uzaklaştırır.
+            const attacker = [...players.values()].find(q => q.team !== p.team &&
+                Math.hypot(q.mesh.position.x - pos.x, q.mesh.position.z - pos.z) < 3.5);
+            const canClaim = d < 3.7 || (attacker && Math.hypot(b.x - pos.x, b.z - pos.z) < 4.8);
+            if (canClaim && p.cooldown <= 0) {
+                const tx = (p.team ? -1 : 1) * 10;
+                const tz = Math.max(-16, Math.min(16, b.z * 0.65 + (Math.random() - 0.5) * 5));
+                const angle = Math.atan2(-(tx - pos.x), -(tz - pos.z));
+                ball.vx = -Math.sin(angle) * 24;
+                ball.vz = -Math.cos(angle) * 24;
+                p.cooldown = 1.15;
+                lastTouch = p;
+                beep(220, 100, 0.12, 'triangle', 0.12);
             }
         } else if (c.primary && d < 4 && p.cooldown <= 0) shoot(p, p.face, 46);
         else if (p === holder) { // top sürme: top ayağın önüne yapışır
