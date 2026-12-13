@@ -4387,6 +4387,9 @@ const Elden = (() => {
     }
     function stepPlayer(dt) {
         const c = player.pad.ctrl || {};
+        // telefondaki bakış yüzeyi: sürükleyerek etrafa bak (kamera karakterin arkasında döner)
+        player.camYaw = c.yaw || 0;
+        player.camPitch = Math.max(-0.62, Math.min(0.45, -0.22 + (c.pitch || 0)));
         player.vig = Math.max(0, player.vig - dt * 1.4);
         if (player.hp <= 0) { if ((player.deathTimer -= dt) <= 0) revive(player); return; }
         player.stamina = player.maxStamina;
@@ -4394,14 +4397,18 @@ const Elden = (() => {
         if (player.dodgeTimer > 0 && (player.dodgeTimer -= dt) <= 0) player.invulnerable = false;
         if (player.attackTimer > 0) player.attackTimer -= dt;
         const jx = c.mx || 0, jy = c.my || 0, len = Math.hypot(jx, jy), moving = len > 0.2;
-        if (moving) player.charYaw = Math.atan2(-jx, -jy);
+        // joystick kameraya göre: yukarı = kameranın baktığı yön
+        const fwd = -jy, str = jx, sy = Math.sin(player.camYaw), cy = Math.cos(player.camYaw);
+        const vx = -sy * fwd + cy * str, vz = -cy * fwd - sy * str;
+        if (moving) player.charYaw += shortestAngleDiff(player.charYaw, Math.atan2(-vx, -vz)) * Math.min(1, dt * 13);
+        else if (c.primary) player.charYaw += shortestAngleDiff(player.charYaw, player.camYaw) * Math.min(1, dt * 13);
         if (c.secondary && !player.held) press({ code: 'Space' });
         player.held = c.secondary;
         if (c.primary) press({ code: 'KeyJ' });
         const dodge = player.dodgeTimer > 0, sp = dodge ? 16 : 8;
         if (dodge || moving) {
-            player.x += (moving ? jx / len : -Math.sin(player.charYaw)) * sp * dt;
-            player.z += (moving ? jy / len : -Math.cos(player.charYaw)) * sp * dt;
+            player.x += (moving ? vx / len : -Math.sin(player.charYaw)) * sp * dt;
+            player.z += (moving ? vz / len : -Math.cos(player.charYaw)) * sp * dt;
             player.walkCycle += dt * 11;
         }
         player.moveBlend = moving ? 1 : 0;
@@ -5198,8 +5205,8 @@ const Elden = (() => {
             const x = (i % cols) * cw, y = Math.floor(i / cols) * ch;
             const q = P[i];
             if (q) { player = q; rc.x = q.x; rc.z = q.z; }
-            else { player = P[0]; rc.x = cam.x; rc.z = cam.z; } // 3 oyuncuda boş kare: takım görünümü
-            rc.d = 11;
+            else { player = Object.assign({}, P[0], { camYaw: 0, camPitch: -0.6 }); rc.x = cam.x; rc.z = cam.z; } // 3 oyuncuda boş kare: takım görünümü
+            rc.d = q ? 6.4 : 18;
             render(t);
             octx.drawImage(canvas, x, y, cw, ch);
             if (q) {
