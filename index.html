@@ -1091,6 +1091,187 @@ button,.p-btn-main{accent-color:#ff3038}
  #tv-corner-badge{top:10px!important;right:10px!important;left:auto!important}
 }
 
+
+/* QR kodu uzaktan ve telefon kamerasıyla rahat okunacak boyutta */
+.pair-qr-panel{grid-template-columns:minmax(240px,auto) 1fr!important;align-items:center!important;gap:clamp(20px,3vw,38px)!important}
+.pair-qr-frame{padding:16px!important;border-radius:18px!important;box-shadow:0 0 0 1px #ff303833,0 12px 34px #0009!important}
+#qrcode{
+ width:clamp(240px,24vw,320px)!important;
+ height:clamp(240px,24vw,320px)!important;
+ min-width:240px;min-height:240px;
+ padding:0!important;background:#fff!important;
+ image-rendering:pixelated;
+}
+#qrcode img,#qrcode canvas{width:100%!important;height:100%!important;object-fit:contain;image-rendering:pixelated}
+@media(max-width:900px){
+ .pair-qr-panel{grid-template-columns:minmax(190px,auto) 1fr!important}
+ #qrcode{width:220px!important;height:220px!important;min-width:220px;min-height:220px}
+}
+@media(max-width:560px){
+ .pair-qr-panel{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center}
+ #qrcode{width:200px!important;height:200px!important;min-width:200px;min-height:200px}
+ .pair-code-side{width:100%}
+}
+
+
+/* ===== RED / BLACK PHONE REMOTE + CONTROLLER REDESIGN ===== */
+:root{--primary:#ff3038!important;--accent:#ff5b45!important;--danger:#ff3038!important;--ink:#f7f3f3!important;--success:#ff7777!important}
+#phone-view{background:#080708!important;color:#f7f3f3!important}
+#p-step-tv-remote{
+ background:radial-gradient(ellipse at 50% 5%,#451318 0%,#190c0f 42%,#080708 100%)!important;
+ color:#fff!important;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:22px;padding:70px 18px 24px!important;overflow:auto
+}
+.remote-title{
+ position:absolute!important;top:16px!important;left:50%!important;transform:translateX(-50%)!important;
+ display:flex!important;align-items:center;gap:9px;padding:10px 17px!important;border-radius:30px!important;
+ background:#160d0f!important;border:1px solid #6d252b!important;color:#fff!important;
+ font:900 .82rem 'Montserrat',sans-serif!important;letter-spacing:1px;white-space:nowrap
+}
+.remote-title small{color:#ff777d;font-size:.58rem;letter-spacing:1.5px;margin-left:4px}
+.remote-brand-dot{width:9px;height:9px;border-radius:50%;background:#ff3038;box-shadow:0 0 13px #ff3038}
+.remote-shell{
+ width:min(370px,92vw);padding:20px 22px 16px;border-radius:34px;
+ background:linear-gradient(145deg,#292326,#111012 65%,#1b1113);
+ border:1px solid #704047;box-shadow:inset 0 2px 2px #ffffff14,0 22px 60px #000b,0 0 32px #ff30381b;
+}
+.remote-screen-label{display:flex;justify-content:space-between;align-items:center;color:#b9a9aa;font:800 .62rem 'Montserrat',sans-serif;letter-spacing:1.8px;padding:0 3px 18px}
+.remote-screen-label b{color:#ff7379;background:#351216;border:1px solid #713037;padding:6px 9px;border-radius:20px;font-size:.55rem}
+.remote-pad{
+ display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:10px!important;
+ align-items:center;justify-items:center;padding:18px 10px;border-radius:24px;
+ background:radial-gradient(circle at 50% 50%,#2a171a,#130f11 68%);border:1px solid #49252a;
+}
+.remote-vertical,.remote-horizontal{display:contents!important}
+.remote-arrow{
+ width:64px!important;height:64px!important;border-radius:18px!important;
+ background:linear-gradient(145deg,#4a2026,#241316)!important;border:1px solid #9a414b!important;
+ color:#fff!important;font-size:1.45rem!important;font-weight:900!important;
+ box-shadow:0 6px 0 #10090b, inset 0 1px 0 #ffffff20!important;
+ transition:transform .08s,filter .08s;touch-action:manipulation
+}
+#rem-up{grid-column:1;grid-row:1}
+#rem-left{grid-column:2;grid-row:1}
+#rem-down{grid-column:1;grid-row:2}
+#rem-right{grid-column:2;grid-row:2}
+.remote-arrow:active{transform:translateY(4px)!important;box-shadow:0 2px 0 #10090b!important;background:#b51e2a!important}
+#remote-ok-btn{
+ grid-column:1/-1;width:116px!important;height:58px!important;border-radius:18px!important;
+ background:linear-gradient(135deg,#ff4149,#b80f1c)!important;border:1px solid #ff9296!important;
+ color:#fff!important;font:900 1rem 'Montserrat',sans-serif!important;letter-spacing:2px;
+ box-shadow:0 7px 0 #5c0d16,inset 0 1px 0 #ffffff30!important;margin-top:8px
+}
+#remote-ok-btn:active{transform:translateY(4px)!important;box-shadow:0 3px 0 #5c0d16!important}
+.remote-bottom-label{display:flex;justify-content:space-between;gap:8px;padding:14px 3px 0;color:#8f777a;font:800 .54rem 'Montserrat',sans-serif;letter-spacing:1px}
+#p-step-controller{
+ background:radial-gradient(ellipse at 50% 50%,#321014 0%,#160b0d 55%,#080708 100%)!important;color:#fff!important
+}
+#ctrl-top-bar{
+ background:linear-gradient(110deg,#271013,#100b0d)!important;border:1px solid #713039!important;
+ color:#fff!important;box-shadow:0 8px 24px #0008!important
+}
+#host-tv-menu-btn{background:linear-gradient(135deg,#ff3a43,#a90f1b)!important;color:white!important;border:1px solid #ff8b90!important}
+#joy-outer{
+ background:radial-gradient(circle,#3b2024,#1b1013 72%)!important;border:3px solid #79333c!important;
+ box-shadow:0 12px 35px #000a,inset 0 0 20px #ff30381c!important
+}
+#joy-inner{background:linear-gradient(135deg,#ff6b70,#bd1422)!important;border:2px solid #ff9a9e;box-shadow:0 0 22px #ff303866!important}
+#ctrl-look-surface{border-left:1px dashed #6b343a!important}
+.look-tag{color:#bd8589!important}
+.steer-btn{
+ background:linear-gradient(145deg,#4a2026,#211114)!important;border:2px solid #94414b!important;
+ color:#fff!important;box-shadow:0 7px 0 #10090b!important
+}
+.steer-btn.pressed{background:#a91d28!important;box-shadow:0 2px 0 #10090b!important}
+.act-pad-btn{background:linear-gradient(145deg,#3d171d,#1b0d10)!important;border:2px solid #a3444e!important;color:#fff!important;box-shadow:0 8px 0 #10090b!important}
+#btn-primary-act{background:linear-gradient(145deg,#ff454d,#a80e1a)!important;border-color:#ff9a9e!important}
+#btn-secondary-act{background:linear-gradient(145deg,#7a252d,#351216)!important;border-color:#d45b64!important}
+.act-pad-btn.pressed{filter:brightness(1.35);transform:scale(.94)}
+#p-step-quiz{background:linear-gradient(145deg,#1e0c0f,#090708)!important;color:#fff!important}
+#qz-head{color:#fff!important}
+#qz-bar{background:#3a171c!important}
+#qz-bar i{background:#ff3038!important}
+.qz-btn[data-i="0"],.qz-btn[data-i="1"],.qz-btn[data-i="2"],.qz-btn[data-i="3"]{background:linear-gradient(135deg,#b51d29,#4a1118)!important;border:1px solid #ff737b!important}
+#p-step-host-start,#p-step-guest-wait{background:radial-gradient(ellipse at 50% 0%,#451318,#0a0809 70%)!important;color:#fff!important}
+#p-step-join .join-fields{background:#191113!important;border-color:#6b2a32!important}
+#p-step-join .p-input{background:#0b0809!important;border-color:#713039!important;color:#fff!important}
+#p-step-join .p-btn-main,.p-btn-main{background:linear-gradient(135deg,#ff3d46,#a90f1c)!important;color:#fff!important}
+.remote-arrow:focus-visible,#remote-ok-btn:focus-visible,.steer-btn:focus-visible,.act-pad-btn:focus-visible{outline:3px solid #ffb0b4;outline-offset:3px}
+@media(max-width:560px){
+ .remote-shell{width:min(340px,94vw);padding:17px}
+ .remote-arrow{width:58px!important;height:58px!important}
+ #remote-ok-btn{width:108px!important;height:54px!important}
+}
+
+
+/* QR bağlantı kartı: metin taşmasını önleyen esnek kolon */
+.pair-qr-panel{
+  display:grid!important;
+  grid-template-columns:minmax(0,clamp(220px,25vw,320px)) minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:clamp(14px,2.2vw,28px)!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.pair-qr-frame{
+  width:max-content!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.pair-code-side{
+  min-width:0!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  box-sizing:border-box!important;
+}
+.pair-code-side h3{
+  max-width:100%!important;
+  font-size:clamp(1rem,1.5vw,1.35rem)!important;
+  line-height:1.2!important;
+  overflow-wrap:anywhere!important;
+}
+.pair-code-side p{
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  line-height:1.45!important;
+}
+.pair-code-side .tv-big-code{
+  max-width:100%!important;
+  font-size:clamp(1.65rem,3vw,2.55rem)!important;
+  letter-spacing:clamp(3px,.7vw,7px)!important;
+  overflow-wrap:anywhere!important;
+  word-break:break-word!important;
+}
+.pair-url{
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:break-word!important;
+  line-height:1.35!important;
+}
+@media(max-width:900px){
+  .pair-qr-panel{
+    grid-template-columns:minmax(190px,220px) minmax(0,1fr)!important;
+    gap:12px!important;
+  }
+  .pair-code-side .tv-big-code{font-size:1.7rem!important;letter-spacing:3px!important}
+}
+@media(max-width:560px){
+  .pair-qr-panel{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    text-align:center!important;
+  }
+  .pair-code-side{width:100%!important}
+  .pair-code-side h3,.pair-code-side p,.pair-url{max-width:100%!important}
+  .pair-code-side .tv-big-code{font-size:1.8rem!important;letter-spacing:4px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1240,18 +1421,22 @@ button,.p-btn-main{accent-color:#ff3038}
         </div>
 
         <div id="p-step-tv-remote">
-            <div class="remote-title">📺 TV KUMANDASI — OYUN SEÇ</div>
-            <div class="remote-pad">
-                <div class="remote-vertical">
-                    <button type="button" class="remote-arrow" id="rem-up" aria-label="Yukarı">▲</button>
-                    <button type="button" class="remote-arrow" id="rem-down" aria-label="Aşağı">▼</button>
+            <div class="remote-title"><span class="remote-brand-dot"></span><span>KD CONSOLE</span><small>TV KUMANDASI</small></div>
+            <div class="remote-shell">
+                <div class="remote-screen-label"><span>OYUN MENÜSÜ</span><b>GEZİNME</b></div>
+                <div class="remote-pad">
+                    <div class="remote-vertical">
+                        <button type="button" class="remote-arrow" id="rem-up" aria-label="Yukarı">▲</button>
+                        <button type="button" class="remote-arrow" id="rem-down" aria-label="Aşağı">▼</button>
+                    </div>
+                    <div class="remote-horizontal">
+                        <button type="button" class="remote-arrow" id="rem-left" aria-label="Sola">◀</button>
+                        <button type="button" class="remote-arrow" id="rem-right" aria-label="Sağa">▶</button>
+                    </div>
+                    <button type="button" id="remote-ok-btn">OK</button>
                 </div>
-                <div class="remote-horizontal">
-                    <button type="button" class="remote-arrow" id="rem-left" aria-label="Sola">◀</button>
-                    <button type="button" class="remote-arrow" id="rem-right" aria-label="Sağa">▶</button>
-                </div>
+                <div class="remote-bottom-label"><span>▲ ▼ GEZ</span><span>OK SEÇ</span><span>TV MENÜ</span></div>
             </div>
-            <button type="button" id="remote-ok-btn">SEÇ / OYNA</button>
         </div>
 
         <div id="p-step-controller">
@@ -5985,7 +6170,7 @@ function initTVApp() {
     qrBox.innerHTML = '';
     if (typeof QRCode !== 'undefined') {
         try {
-            new QRCode(qrBox, { text: joinUrl, width: 140, height: 140 });
+            new QRCode(qrBox, { text: joinUrl, width: 300, height: 300, correctLevel: QRCode.CorrectLevel.M });
         } catch (_) { qrBox.innerText = roomCode; }
     } else {
         qrBox.innerText = roomCode;
