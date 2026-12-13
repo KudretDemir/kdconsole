@@ -1272,6 +1272,107 @@ button,.p-btn-main{accent-color:#ff3038}
   .pair-code-side .tv-big-code{font-size:1.8rem!important;letter-spacing:4px!important}
 }
 
+
+/* ================= BİLMECE (ZİRVE) OYUNU: KARANLIK TEMA ================= */
+#tv-quiz{background:radial-gradient(ellipse at 50% -10%,#1d0b0f 0%,#09080b 50%,#000 100%)!important}
+#tq-question{background:#0b0b0f!important;border-color:#2c2c36!important;box-shadow:0 14px 34px #000d!important;color:#f5f5f5!important}
+.tq-ans{background:#0a0a0e!important;border-color:#2a2a33!important;box-shadow:0 8px 22px #000b!important;color:#f1f1f4!important}
+.tq-ans.right{background:#0c2a17!important;border-color:#22c55e!important}
+.tq-pl{background:#0a0a0e!important}
+#tq-ring circle{stroke:#24242c}
+#p-step-quiz{background:radial-gradient(ellipse at 50% 0%,#1a0b0e,#050507 70%)!important;color:#f5f5f5!important}
+#qz-bar{background:#1c1c22!important}
+.qz-btn[data-i="0"],.qz-btn[data-i="1"],.qz-btn[data-i="2"],.qz-btn[data-i="3"]{background:linear-gradient(135deg,#16161c,#08080b)!important;border:1px solid #30303a!important;box-shadow:0 6px 0 #000!important}
+.qz-btn[data-i="0"] b{color:#ff5a5f}.qz-btn[data-i="1"] b{color:#4da3ff}.qz-btn[data-i="2"] b{color:#ffb840}.qz-btn[data-i="3"] b{color:#b48cff}
+.qz-btn.right{outline-color:#22c55e!important;box-shadow:0 0 0 4px #14532d!important}
+
+/* ================= ANA MENÜ: SEÇİLİ OYUN BÜYÜR ================= */
+#tv-game-hub .hub-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(16px,2.4vw,32px)!important;padding:22px 16px 30px!important;align-content:start}
+#tv-game-hub .hub-card,#tv-game-hub .hub-card:first-child{grid-column:auto!important;grid-row:auto!important;min-height:clamp(190px,29vh,290px)!important;
+  transform-origin:center;transition:transform .38s cubic-bezier(.2,.9,.25,1.25),opacity .3s,filter .3s,border-color .3s}
+#tv-game-hub .hub-cards.has-focus .hub-card:not(.focused){opacity:.5;filter:saturate(.55) brightness(.8);transform:scale(.95)}
+#tv-game-hub .hub-card.focused{z-index:6;transform:scale(1.13);opacity:1;
+  animation:hubPop .5s cubic-bezier(.2,1.5,.35,1),hubGlow 1.8s ease-in-out .5s infinite}
+#tv-game-hub .hub-card.focused .hub-icon{animation:hubIcon 1.4s ease-in-out infinite}
+#tv-game-hub .hub-card.focused .hub-card-title{font-size:1.3rem;color:#fff}
+.hub-shine{position:absolute;z-index:3;top:0;left:0;width:45%;height:100%;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,transparent,#ffffff30,transparent);transform:translateX(-130%) skewX(-18deg)}
+.hub-card.focused .hub-shine{opacity:1;animation:hubShine 2.2s ease-in-out .3s infinite}
+.hub-sel{position:absolute;z-index:4;top:12px;right:12px;padding:5px 11px;border-radius:999px;background:#ff343d;color:#fff;
+  font:900 .62rem 'Montserrat',sans-serif;letter-spacing:1.2px;opacity:0;transform:scale(.5);transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+.hub-card.focused .hub-sel{opacity:1;transform:scale(1);animation:hubBadge 1s ease-in-out infinite}
+@keyframes hubPop{0%{transform:scale(.95)}60%{transform:scale(1.2)}100%{transform:scale(1.13)}}
+@keyframes hubGlow{0%,100%{filter:drop-shadow(0 0 10px #ff343d88)}50%{filter:drop-shadow(0 0 28px #ff343dd0)}}
+@keyframes hubIcon{0%,100%{transform:rotate(-8deg) translateY(0) scale(1)}50%{transform:rotate(4deg) translateY(-9px) scale(1.12)}}
+@keyframes hubShine{0%{transform:translateX(-130%) skewX(-18deg)}60%,100%{transform:translateX(330%) skewX(-18deg)}}
+@keyframes hubBadge{0%,100%{box-shadow:0 0 0 0 #ff343d99}50%{box-shadow:0 0 0 7px #ff343d00}}
+@media(max-width:700px){#tv-game-hub .hub-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* ================= TELEFON KUMANDASI: D-PAD ================= */
+.remote-pad{display:flex!important;justify-content:center;align-items:center;padding:20px 10px!important}
+.dpad{--dp:clamp(60px,18vmin,88px);display:grid;grid-template-columns:repeat(3,var(--dp));grid-template-rows:repeat(3,var(--dp));gap:4px;
+  padding:12px;border-radius:50%;background:radial-gradient(circle,#1d1114 0 62%,transparent 63%)}
+#rem-up,#rem-down,#rem-left,#rem-right{width:var(--dp)!important;height:var(--dp)!important;font-size:1.5rem!important}
+#rem-up{grid-column:2;grid-row:1;border-radius:22px 22px 6px 6px!important}
+#rem-left{grid-column:1;grid-row:2;border-radius:22px 6px 6px 22px!important}
+#rem-right{grid-column:3;grid-row:2;border-radius:6px 22px 22px 6px!important}
+#rem-down{grid-column:2;grid-row:3;border-radius:6px 6px 22px 22px!important}
+#remote-ok-btn{grid-column:2!important;grid-row:2!important;width:var(--dp)!important;height:var(--dp)!important;border-radius:50%!important;margin:0!important;
+  align-self:center;justify-self:center;font-size:1.05rem!important}
+#rem-up:active,#rem-down:active,#rem-left:active,#rem-right:active{transform:scale(.93)!important;box-shadow:0 2px 0 #10090b!important}
+
+/* ================= TAM EKRAN KAPISI / OYUNCU YÖNETİMİ ================= */
+#fs-gate,#kick-screen{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(ellipse at 50% 0%,#3a1116,#050506 70%);color:#fff;font-family:'Montserrat','Nunito',sans-serif;text-align:center}
+#kick-screen{z-index:100001}
+.fs-card{width:min(420px,92vw);display:flex;flex-direction:column;align-items:center;gap:12px}
+.fs-ico{font-size:3rem}
+.fs-card h2{font-size:1.35rem;font-weight:900;letter-spacing:.5px}
+.fs-card p{color:#cdb7ba;font-weight:700;font-size:.92rem;line-height:1.4}
+#fs-btn,#kick-rejoin,#host-players-btn{padding:15px 26px;border-radius:16px;border:1px solid #ff9296;background:linear-gradient(135deg,#ff3d46,#a90f1c);color:#fff;
+  font:900 1rem 'Montserrat',sans-serif;letter-spacing:1px;box-shadow:0 6px 0 #5c0d16;touch-action:manipulation}
+#host-players-btn{padding:10px 18px;font-size:.8rem;background:#2a1417;border-color:#713039;box-shadow:0 4px 0 #10090b;margin-top:6px}
+#fs-ios{display:none;color:#ffd0d3;font-weight:800;font-size:.9rem;line-height:1.45;padding:12px 14px;border:1px dashed #8a3a42;border-radius:14px}
+#fs-err{color:#ff8a90;font-weight:800;font-size:.8rem;min-height:1em}
+#pl-panel{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;background:#000c;padding:14px}
+.pl-box{width:min(520px,94vw);max-height:90vh;overflow:auto;background:#140d0f;border:1px solid #6b2a32;border-radius:20px;padding:14px 16px;color:#fff;
+  font-family:'Montserrat',sans-serif;box-shadow:0 20px 60px #000}
+.pl-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:900}
+.pl-head button{padding:8px 12px;border-radius:10px;border:1px solid #713039;background:#2a1417;color:#fff;font:800 .72rem 'Montserrat',sans-serif}
+.pl-row{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;border:1px solid #3d1b20;border-radius:14px;background:#0d0809;font-weight:800}
+.pl-row i{width:14px;height:14px;border-radius:50%;flex:none}
+.pl-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-row button{padding:9px 14px;border-radius:10px;border:1px solid #ff9296;background:#7a1620;color:#fff;font:900 .72rem 'Montserrat',sans-serif;touch-action:manipulation}
+.pl-row button.arm{background:#ff3038}
+.pl-box small{display:block;margin-top:6px;color:#9c8083;font-weight:700;font-size:.7rem}
+.pl-empty{padding:14px;color:#b9a1a4;font-weight:700;text-align:center}
+
+
+/* QR taşmasını düzelt: QR boyutu bulunduğu sütuna göre ölçeklenir */
+@media(min-width:901px){
+ .pair-qr-panel{grid-template-columns:auto minmax(0,1fr)!important;gap:clamp(14px,1.6vw,26px)!important}
+ #qrcode{width:clamp(180px,12.5vw,250px)!important;height:clamp(180px,12.5vw,250px)!important;min-width:0!important;min-height:0!important}
+ .pair-qr-frame{padding:12px!important}
+}
+.pair-code-side h3{overflow-wrap:break-word!important;word-break:normal!important}
+.pair-code-side .tv-big-code{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;font-size:clamp(1.5rem,2.4vw,2.3rem)!important;letter-spacing:clamp(3px,.5vw,6px)!important}
+.pair-code-side .pair-kicker{white-space:nowrap}
+
+/* ===== FUTBOL 3D ===== */
+.hub-card[data-idx="7"]:before{background:radial-gradient(circle at 74% 30%,#fff 0 7%,#111 7.5% 9%,transparent 9.5%),repeating-linear-gradient(90deg,#1f7a3a 0 34px,#27904a 34px 68px)}
+.hub-card[data-idx="7"]:after{background:linear-gradient(0deg,#080a08 0%,#080a08df 20%,transparent 75%)}
+#ctrl-fb-actions{--u:clamp(62px,19vh,96px);--g:10px;display:none;position:absolute;right:clamp(14px,3vw,36px);bottom:clamp(12px,4vh,30px);z-index:20;gap:var(--g);
+ grid-template-columns:var(--u) var(--u) calc(var(--u)*2 + var(--g));grid-template-rows:var(--u) var(--u);
+ grid-template-areas:"thru lob shoot" "run pass shoot"}
+#ctrl-fb-actions .act-pad-btn{width:100%;height:100%;font-size:clamp(.72rem,2.7vh,1rem);touch-action:none}
+#fb-thru{grid-area:thru}#fb-lob{grid-area:lob}#fb-shoot{grid-area:shoot;font-size:clamp(1.2rem,5.4vh,2rem)!important}#fb-run{grid-area:run}#fb-pass{grid-area:pass}
+#fb-shoot{background:linear-gradient(145deg,#ff454d,#a80e1a)!important;border-color:#ff9a9e!important}
+#fb-pass{background:linear-gradient(145deg,#3b82f6,#1e3a8a)!important;border-color:#93c5fd!important}
+#fb-thru{background:linear-gradient(145deg,#06b6d4,#155e75)!important;border-color:#67e8f9!important}
+#fb-lob{background:linear-gradient(145deg,#a855f7,#581c87)!important;border-color:#d8b4fe!important}
+#fb-run{background:linear-gradient(145deg,#475569,#1e293b)!important;border-color:#94a3b8!important}
+#fb-run.on{background:linear-gradient(145deg,#fbbf24,#b45309)!important;border-color:#fde68a!important;box-shadow:0 0 0 4px #fbbf2466,0 0 22px #fbbf24!important}
+#ctrl-fb-actions .act-pad-btn.pressed{filter:brightness(1.35);transform:scale(.94)}
 </style>
 </head>
 <body>
@@ -1343,48 +1444,49 @@ button,.p-btn-main{accent-color:#ff3038}
 
             <div class="hub-cards">
                 <div class="hub-card focused" data-idx="0">
-                    <div class="hub-icon">🏝️</div>
+                    <i class="hub-shine"></i><span class="hub-sel">▶ SEÇİLİ</span><div class="hub-icon">🏝️</div>
                     <div class="hub-card-title">TANK SAVAŞI</div>
                     <div class="hub-card-desc">Kuş bakışı tank düellosu. Mermiler duvardan seker.</div>
                     <div class="hub-ctrl-pill">Joystick + Ateş/Turbo</div>
                 </div>
 
                 <div class="hub-card" data-idx="1">
-                    <div class="hub-icon">🏎️</div>
+                    <i class="hub-shine"></i><span class="hub-sel">▶ SEÇİLİ</span><div class="hub-icon">🏎️</div>
                     <div class="hub-card-title">3D YARIŞ</div>
                     <div class="hub-card-desc">Hayvanını ve arabanı seç, uzun pistlerde yarış.</div>
                     <div class="hub-ctrl-pill">Kumanda: Direksiyon + Gaz/Fren</div>
                 </div>
 
                 <div class="hub-card" data-idx="2">
-                    <div class="hub-icon">💣</div>
+                    <i class="hub-shine"></i><span class="hub-sel">▶ SEÇİLİ</span><div class="hub-icon">💣</div>
                     <div class="hub-card-title">BOMBA KİMDE?</div>
                     <div class="hub-card-desc">Bombayı dokunarak devret ya da fırlat.</div>
                     <div class="hub-ctrl-pill">Joystick + Atıl/Fırlat</div>
                 </div>
-                <div class="hub-card" data-idx="3">
-                    <div class="hub-icon">⚽</div>
-                    <div class="hub-card-title">FUTBOL</div>
-                    <div class="hub-card-desc">Mavi ve kırmızı takım, kaleciler hazır.</div>
-                    <div class="hub-ctrl-pill">Joystick + Şut/Koş</div>
-                </div>
                 <div class="hub-card" data-idx="4">
-                    <div class="hub-icon">🏐</div>
+                    <i class="hub-shine"></i><span class="hub-sel">▶ SEÇİLİ</span><div class="hub-icon">🏐</div>
                     <div class="hub-card-title">PLAJ VOLEYBOLU</div>
                     <div class="hub-card-desc">Tek kişi bilgisayara karşı, iki kişi karşı karşıya. Zıpla, smaç vur.</div>
                     <div class="hub-ctrl-pill">Joystick + Zıpla/Smaç</div>
                 </div>
                 <div class="hub-card" data-idx="5">
-                    <div class="hub-icon">🧠</div>
+                    <i class="hub-shine"></i><span class="hub-sel">▶ SEÇİLİ</span><div class="hub-icon">🧠</div>
                     <div class="hub-card-title">ZİRVE YARIŞMASI</div>
                     <div class="hub-card-desc">Soru TV'de, cevap telefonunda. Herkes aynı soruyu yanıtlar; doğru ve hızlı bilen kazanır.</div>
                     <div class="hub-ctrl-pill">Telefonda A · B · C · D</div>
                 </div>
                 <div class="hub-card" data-idx="6">
-                    <div class="hub-icon">⚔️</div>
+                    <i class="hub-shine"></i><span class="hub-sel">▶ SEÇİLİ</span><div class="hub-icon">⚔️</div>
                     <div class="hub-card-title">KÜL VADİSİ</div>
                     <div class="hub-card-desc">4 dalga yaratık, ardından Demir Golem ve Malakor. Birlikte yenin.</div>
                     <div class="hub-ctrl-pill">Joystick + Saldır/Takla</div>
+                </div>
+
+                <div class="hub-card" data-idx="7">
+                    <i class="hub-shine"></i><span class="hub-sel">▶ SEÇİLİ</span><div class="hub-icon">⚽</div>
+                    <div class="hub-card-title">FUTBOL 3D</div>
+                    <div class="hub-card-desc">11'e 11 arcade futbol. Pas ver, şarjlı şut çek, gol at. Telefonlar iki takıma bölünür; boş takımı bilgisayar oynar.</div>
+                    <div class="hub-ctrl-pill">Joystick + Şut/Pas/Ara/Hava/Koş</div>
                 </div>
             </div>
         </div>
@@ -1412,6 +1514,7 @@ button,.p-btn-main{accent-color:#ff3038}
             <div style="font-family:'Montserrat'; font-size:1.15rem; font-weight:900; color:var(--primary);">★ ODA SAHİBİ SENSİN</div>
             <div id="host-lobby-count" style="color:var(--muted); font-weight:800;">Odadaki Oyuncular: 1</div>
             <button type="button" id="host-open-tv-btn">BAŞLA</button>
+            <button type="button" id="host-players-btn">👥 OYUNCULARI YÖNET</button>
             <div style="font-size:0.82rem; color:var(--muted); font-weight:700;">Bastığında oyunlar TV'de açılır ve telefonun TV kumandası olur.</div>
         </div>
 
@@ -1425,17 +1528,15 @@ button,.p-btn-main{accent-color:#ff3038}
             <div class="remote-shell">
                 <div class="remote-screen-label"><span>OYUN MENÜSÜ</span><b>GEZİNME</b></div>
                 <div class="remote-pad">
-                    <div class="remote-vertical">
+                    <div class="dpad">
                         <button type="button" class="remote-arrow" id="rem-up" aria-label="Yukarı">▲</button>
+                        <button type="button" class="remote-arrow" id="rem-left" aria-label="Sola">◀</button>
+                        <button type="button" id="remote-ok-btn">OK</button>
+                        <button type="button" class="remote-arrow" id="rem-right" aria-label="Sağa">▶</button>
                         <button type="button" class="remote-arrow" id="rem-down" aria-label="Aşağı">▼</button>
                     </div>
-                    <div class="remote-horizontal">
-                        <button type="button" class="remote-arrow" id="rem-left" aria-label="Sola">◀</button>
-                        <button type="button" class="remote-arrow" id="rem-right" aria-label="Sağa">▶</button>
-                    </div>
-                    <button type="button" id="remote-ok-btn">OK</button>
                 </div>
-                <div class="remote-bottom-label"><span>▲ ▼ GEZ</span><span>OK SEÇ</span><span>TV MENÜ</span></div>
+                <div class="remote-bottom-label"><span>✚ YÖN TUŞLARI</span><span>OK · SEÇ</span></div>
             </div>
         </div>
 
@@ -1462,6 +1563,14 @@ button,.p-btn-main{accent-color:#ff3038}
                 <div class="act-pad-btn" id="btn-secondary-act">ZIPLA</div>
                 <div class="act-pad-btn" id="btn-primary-act">ATEŞ</div>
             </div>
+
+            <div id="ctrl-fb-actions">
+                <div class="act-pad-btn" id="fb-thru">ARA PAS</div>
+                <div class="act-pad-btn" id="fb-lob">HAVADAN</div>
+                <div class="act-pad-btn" id="fb-shoot">ŞUT</div>
+                <div class="act-pad-btn" id="fb-run">KOŞ</div>
+                <div class="act-pad-btn" id="fb-pass">PAS</div>
+            </div>
         </div>
 
         <div id="p-step-quiz">
@@ -1477,9 +1586,37 @@ button,.p-btn-main{accent-color:#ff3038}
         </div>
     </div>
 
+    <div id="fs-gate">
+        <div class="fs-card">
+            <div class="fs-ico">⛶</div>
+            <h2>TAM EKRAN GEREKLİ</h2>
+            <p id="fs-text">Kumandayı kullanabilmek için uygulamayı tam ekranda açman gerekiyor.</p>
+            <button type="button" id="fs-btn">TAM EKRANA GEÇ</button>
+            <div id="fs-ios">iPhone'da tam ekran için: <b>Paylaş ⬆️ → “Ana Ekrana Ekle”</b> de, sonra oyunu ana ekrandaki simgeden aç.</div>
+            <div id="fs-err"></div>
+        </div>
+    </div>
+
+    <div id="pl-panel">
+        <div class="pl-box">
+            <div class="pl-head"><b>👥 OYUNCULAR</b><button type="button" id="pl-close">KAPAT ✕</button></div>
+            <div id="pl-list"></div>
+            <small>Çıkarılan oyuncunun bağlantısı kesilir; isterse yeniden katılabilir.</small>
+        </div>
+    </div>
+
+    <div id="kick-screen">
+        <div class="fs-card">
+            <div class="fs-ico">🚪</div>
+            <h2>ODADAN ÇIKARILDIN</h2>
+            <p>Oda sahibi seni oyundan çıkardı.</p>
+            <button type="button" id="kick-rejoin">TEKRAR KATIL</button>
+        </div>
+    </div>
+
 <script>
 const TEAM_COLORS = ['#60a5fa', '#f87171', '#4ade80', '#fbbf24', '#c084fc', '#22d3ee'];
-const GAME_LIST = ['arena', 'race', 'bomb', 'foot', 'volley', 'quiz', 'elden'];
+const GAME_LIST = ['arena', 'race', 'bomb', 'volley', 'quiz', 'elden', 'futbol'];
 
 const urlParams = new URLSearchParams(window.location.search);
 const roomParam = urlParams.get('room');
@@ -1515,7 +1652,10 @@ let padInput = {
     yaw: 0,
     pitch: 0,
     primary: false,
-    secondary: false
+    secondary: false,
+    ara: false,
+    hava: false,
+    kos: false
 };
 
 function showPhoneScreen(id) {
@@ -1530,11 +1670,13 @@ function showPhoneScreen(id) {
 }
 
 function morphControllerForGame(mode) {
-    const $ = id => document.getElementById(id), race = mode === 'race';
+    const $ = id => document.getElementById(id), race = mode === 'race', fb = mode === 'futbol';
     $('ctrl-left-stick-zone').style.display = race ? 'none' : 'flex';
     $('ctrl-left-steer-zone').style.display = race ? 'flex' : 'none';
-    $('ctrl-right-actions').style.display = 'flex';
-    const [a, b] = mode === 'elden' ? ['SALDIR', 'TAKLA'] : race ? ['GAZ', 'FREN'] : mode === 'foot' ? ['ŞUT', 'KOŞ'] : mode === 'volley' ? ['ZIPLA', 'SMAÇ'] : mode === 'arena' ? ['ATEŞ', 'TURBO'] : ['ATIL', 'FIRLAT'];
+    $('ctrl-right-actions').style.display = fb ? 'none' : 'flex';
+    $('ctrl-fb-actions').style.display = fb ? 'grid' : 'none';
+    $('ctrl-look-surface').style.display = fb ? 'none' : 'flex';
+    const [a, b] = mode === 'elden' ? ['SALDIR', 'TAKLA'] : race ? ['GAZ', 'FREN'] : mode === 'volley' ? ['ZIPLA', 'SMAÇ'] : mode === 'arena' ? ['ATEŞ', 'TURBO'] : ['ATIL', 'FIRLAT'];
     $('btn-primary-act').innerText = a;
     $('btn-secondary-act').innerText = b;
     $('btn-secondary-act').style.display = b ? 'flex' : 'none';
@@ -1604,7 +1746,7 @@ let vibOn = true;
 function initPhoneMenu() {
     document.getElementById('phone-view').insertAdjacentHTML('beforeend', `<button id="m-open">☰</button><div id="m-box">
         <button data-a="close">⬅ Geri dön</button><button data-a="hub" class="h">🏠 Ana menü</button>
-        <button data-a="lobby" class="h">📺 Lobi ve QR kod</button><button data-a="quit">🚪 Oyundan ayrıl</button>
+        <button data-a="lobby" class="h">📺 Lobi ve QR kod</button><button data-a="players" class="h">👥 Oyuncuları yönet</button><button data-a="quit">🚪 Oyundan ayrıl</button>
         <b>⚙ Ayarlar</b>
         <button data-a="sound" class="h" id="m-sound">TV sesi: Açık</button><button data-a="length" class="h" id="m-length">Maç süresi: Normal</button>
         <button data-a="vib">Titreşim: Açık</button><button data-a="size">Tuş boyutu: Büyük</button></div>`);
@@ -1617,6 +1759,7 @@ function initPhoneMenu() {
         const b = e.target, a = b.dataset.a;
         if (!a) return;
         if (a === 'quit') return location.reload();
+        if (a === 'players') { box.style.display = 'none'; openPlayerPanel(); return; }
         if (a === 'vib') { vibOn = !vibOn; b.textContent = 'Titreşim: ' + (vibOn ? 'Açık' : 'Kapalı'); return; }
         if (a === 'size') { b.textContent = 'Tuş boyutu: ' + (document.body.classList.toggle('small') ? 'Normal' : 'Büyük'); return; }
         if (a !== 'close' && hostConn && hostConn.open) hostConn.send({ type: 'menu', cmd: a });
@@ -1625,17 +1768,14 @@ function initPhoneMenu() {
 }
 
 function initPhoneApp() {
+    initFullscreenGate();
     initPhoneMenu();
+    initPlayerPanel();
     bindQuizButtons();
     document.getElementById('phone-view').style.display = 'flex';
     showPhoneScreen('p-step-join');
 
     if (roomParam) document.getElementById('p-code').value = roomParam;
-
-    if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone) {
-        document.getElementById('p-step-join').insertAdjacentHTML('beforeend',
-            '<p style="font-size:0.8rem; font-weight:800; color:#c2410c; text-align:center;">Tam ekran için: Paylaş ⬆️ → “Ana Ekrana Ekle”, sonra oyunu ana ekrandaki simgeden aç.</p>');
-    }
 
     document.getElementById('p-join-btn').addEventListener('click', () => {
         const n = document.getElementById('p-name').value.trim();
@@ -1695,6 +1835,8 @@ function connectPhoneToTV(code) {
                 }
             }
             if (msg.type === 'players_sync') {
+                lastPlayers = Array.isArray(msg.list) ? msg.list : [];
+                renderPlayerPanel();
                 document.getElementById('host-lobby-count').innerText = `Odadaki Oyuncular (${msg.count}): ${msg.names.join(', ')}`;
             }
             if (msg.type === 'tv_vote') showPhoneScreen('p-step-tv-remote');
@@ -1722,6 +1864,8 @@ function connectPhoneToTV(code) {
                 padInput.steer = 0;
                 padInput.primary = false;
                 padInput.secondary = false;
+                padInput.ara = padInput.hava = padInput.kos = false;
+                resetFbPad();
                 padDirty = true;
                 openGameScreen(msg.gameMode);
                 if (navigator.vibrate) navigator.vibrate(60);
@@ -1729,11 +1873,12 @@ function connectPhoneToTV(code) {
             if (msg.type === 'vibrate' && vibOn && navigator.vibrate) {
                 navigator.vibrate(msg.ms || 140);
             }
+            if (msg.type === 'kicked') { onKicked(); return; }
             if (msg.type === 'quiz_q') quizQuestion(msg);
             if (msg.type === 'quiz_reveal') quizReveal(msg);
         });
 
-        hostConn.on('close', () => location.reload());
+        hostConn.on('close', () => { if (wasKicked) return; location.reload(); });
     });
 
     padPeer.on('error', () => {
@@ -1742,15 +1887,111 @@ function connectPhoneToTV(code) {
     });
 }
 
+/* ---- Tam ekran kapısı: telefonlarda tam ekran olmadan uygulama açılmaz ---- */
+function initFullscreenGate() {
+    const UA = navigator.userAgent;
+    const phone = /Android|iPhone|iPod|iPad/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+    const gate = document.getElementById('fs-gate');
+    if (!gate || !phone) return;
+    const de = document.documentElement;
+    const reqFS = de.requestFullscreen || de.webkitRequestFullscreen;
+    const mm = q => { try { return matchMedia(q).matches; } catch (_) { return false; } };
+    const isFS = () => !!(document.fullscreenElement || document.webkitFullscreenElement) || navigator.standalone === true ||
+        mm('(display-mode: fullscreen)') || mm('(display-mode: standalone)');
+    const btn = document.getElementById('fs-btn'), ios = document.getElementById('fs-ios'), err = document.getElementById('fs-err');
+    if (!reqFS) {
+        btn.style.display = 'none';
+        ios.style.display = 'block';
+        document.getElementById('fs-text').textContent = 'Bu tarayıcı tam ekran isteğine izin vermiyor. Uygulamayı ana ekrandan açman gerekiyor.';
+    }
+    const update = () => { gate.style.display = isFS() ? 'none' : 'flex'; };
+    btn.addEventListener('click', () => {
+        err.textContent = '';
+        try {
+            Promise.resolve(reqFS.call(de, { navigationUI: 'hide' })).then(update).catch(() => {
+                err.textContent = 'Tam ekrana geçilemedi. Tarayıcı menüsünden “Ana ekrana ekle” ile aç.';
+                update();
+            });
+        } catch (_) { err.textContent = 'Tam ekrana geçilemedi.'; }
+    });
+    document.addEventListener('fullscreenchange', update);
+    document.addEventListener('webkitfullscreenchange', update);
+    addEventListener('resize', update);
+    addEventListener('orientationchange', update);
+    setInterval(update, 800);
+    update();
+}
+
+/* ---- Yönetici: oyuncu listesi ve oyundan çıkarma ---- */
+let lastPlayers = [], wasKicked = false;
+function initPlayerPanel() {
+    const panel = document.getElementById('pl-panel');
+    document.getElementById('pl-close').onclick = () => { panel.style.display = 'none'; };
+    panel.addEventListener('pointerdown', e => { if (e.target === panel) panel.style.display = 'none'; });
+    document.getElementById('host-players-btn').onclick = openPlayerPanel;
+    document.getElementById('kick-rejoin').onclick = () => location.reload();
+}
+function openPlayerPanel() {
+    renderPlayerPanel();
+    document.getElementById('pl-panel').style.display = 'flex';
+}
+function renderPlayerPanel() {
+    const box = document.getElementById('pl-list');
+    if (!box) return;
+    box.innerHTML = '';
+    lastPlayers.forEach(p => {
+        const row = document.createElement('div'); row.className = 'pl-row';
+        const dot = document.createElement('i'); dot.style.background = p.color || '#fff';
+        const nm = document.createElement('span'); nm.textContent = (p.host ? '★ ' : '') + p.name;
+        row.append(dot, nm);
+        if (!p.host) {
+            const b = document.createElement('button'); b.type = 'button'; b.textContent = 'ÇIKAR';
+            let timer = 0;
+            b.onclick = () => {
+                if (!b.classList.contains('arm')) {
+                    b.classList.add('arm'); b.textContent = 'EMİN MİSİN?';
+                    timer = setTimeout(() => { b.classList.remove('arm'); b.textContent = 'ÇIKAR'; }, 3000);
+                    return;
+                }
+                clearTimeout(timer);
+                if (hostConn && hostConn.open) hostConn.send({ type: 'kick', id: p.id });
+            };
+            row.appendChild(b);
+        }
+        box.appendChild(row);
+    });
+    if (lastPlayers.filter(p => !p.host).length === 0) {
+        const e = document.createElement('div'); e.className = 'pl-empty'; e.textContent = 'Odada çıkarılabilecek başka oyuncu yok.';
+        box.appendChild(e);
+    }
+}
+function onKicked() {
+    wasKicked = true;
+    document.getElementById('pl-panel').style.display = 'none';
+    document.getElementById('kick-screen').style.display = 'flex';
+    try { hostConn && hostConn.close(); } catch (_) {}
+    try { padPeer && padPeer.destroy(); } catch (_) {}
+}
+
+/* ---- TV kumandası: D-pad (basılı tutunca tekrar eder) ---- */
 function bindHostRemoteButtons() {
     document.getElementById('host-open-tv-btn').addEventListener('click', () => {
         if (hostConn && hostConn.open) hostConn.send({ type: 'host_cmd', cmd: 'open_hub' });
     });
-    const sendRemoteNav = cmd => {
-        if (hostConn && hostConn.open) hostConn.send({ type: 'host_cmd', cmd });
-    };
-    ['rem-left', 'rem-up'].forEach(id => document.getElementById(id).addEventListener('click', () => sendRemoteNav('prev_game')));
-    ['rem-right', 'rem-down'].forEach(id => document.getElementById(id).addEventListener('click', () => sendRemoteNav('next_game')));
+    const sendRemote = cmd => { if (hostConn && hostConn.open) hostConn.send({ type: 'host_cmd', cmd }); };
+    const dirs = { 'rem-up': 'nav_up', 'rem-down': 'nav_down', 'rem-left': 'nav_left', 'rem-right': 'nav_right' };
+    Object.keys(dirs).forEach(id => {
+        const el = document.getElementById(id);
+        let t1 = 0, t2 = 0;
+        const stop = () => { clearTimeout(t1); clearInterval(t2); };
+        el.addEventListener('pointerdown', e => {
+            e.preventDefault(); stop();
+            sendRemote(dirs[id]);
+            if (vibOn && navigator.vibrate) navigator.vibrate(12);
+            t1 = setTimeout(() => { t2 = setInterval(() => sendRemote(dirs[id]), 170); }, 420);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => el.addEventListener(ev, stop));
+    });
     document.getElementById('remote-ok-btn').addEventListener('click', () => {
         if (hostConn && hostConn.open) hostConn.send({ type: 'host_cmd', cmd: 'select_game' });
     });
@@ -1893,6 +2134,30 @@ function bindDynamicGamepadControls() {
     bSec.addEventListener('touchcancel', () => { padInput.secondary = false; bSec.classList.remove('pressed'); markPadDirty(); });
     bSec.addEventListener('touchstart', (e) => { e.preventDefault(); e.stopPropagation(); padInput.secondary = true; bSec.classList.add('pressed'); markPadDirty(); }, { passive: false });
     bSec.addEventListener('touchend', (e) => { e.preventDefault(); e.stopPropagation(); padInput.secondary = false; bSec.classList.remove('pressed'); markPadDirty(); }, { passive: false });
+
+    /* ---- FUTBOL 3D tuşları: ŞUT=primary, PAS=secondary, ARA PAS=ara, HAVADAN=hava, KOŞ=kos (aç/kapa) ---- */
+    [['fb-shoot', 'primary'], ['fb-pass', 'secondary'], ['fb-thru', 'ara'], ['fb-lob', 'hava']].forEach(([id, key]) => {
+        const b = document.getElementById(id);
+        const set = v => e => {
+            e.preventDefault(); e.stopPropagation();
+            padInput[key] = v; b.classList.toggle('pressed', v); markPadDirty();
+            if (v && vibOn && navigator.vibrate) navigator.vibrate(8);
+        };
+        b.addEventListener('touchstart', set(true), { passive: false });
+        b.addEventListener('touchend', set(false), { passive: false });
+        b.addEventListener('touchcancel', set(false));
+    });
+    const runBtn = document.getElementById('fb-run');
+    runBtn.addEventListener('touchstart', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        padInput.kos = !padInput.kos; runBtn.classList.toggle('on', padInput.kos); markPadDirty();
+        if (vibOn && navigator.vibrate) navigator.vibrate(8);
+    }, { passive: false });
+}
+function resetFbPad() {
+    const r = document.getElementById('fb-run');
+    if (r) r.classList.remove('on');
+    document.querySelectorAll('#ctrl-fb-actions .pressed').forEach(b => b.classList.remove('pressed'));
 }
 
 /* ==================== TV / 3D DÜNYA (OPTİMİZE EDİLMİŞ) ==================== */
@@ -1990,7 +2255,7 @@ function endMatch() {
     document.getElementById('tv-timer').style.display = 'none';
     const box = document.getElementById('tv-results');
     const ranked = Array.from(players.values()).sort((a, b) => b.score - a.score || (b.prog || 0) - (a.prog || 0));
-    box.innerHTML = `<div>${activeGameMode === 'foot' ? `🔵 ${goals[0]} - ${goals[1]} 🔴` : activeGameMode === 'volley' ? `🔵 ${Volley.score[0]} - ${Volley.score[1]} 🔴` : activeGameMode === 'quiz' ? '🧠 YARIŞMA BİTTİ' : 'MAÇ BİTTİ'}</div>` + ranked.map((p, i) =>
+    box.innerHTML = `<div>${activeGameMode === 'volley' ? `🔵 ${Volley.score[0]} - ${Volley.score[1]} 🔴` : activeGameMode === 'futbol' ? `⚽ ${Futbol.names[0]} ${Futbol.score[0]} - ${Futbol.score[1]} ${Futbol.names[1]}` : activeGameMode === 'quiz' ? '🧠 YARIŞMA BİTTİ' : 'MAÇ BİTTİ'}</div>` + ranked.map((p, i) =>
         `<div class="rank" style="color:${p.color}"><span>${['🥇', '🥈', '🥉'][i] || i + 1} ${p.name}</span><span>${p.score}</span></div>`).join('');
     box.style.display = 'flex';
     [523, 659, 784].forEach((f, i) => setTimeout(() => beep(f, f, 0.3, 'triangle', 0.12), i * 160));
@@ -2093,10 +2358,8 @@ function buildDaylightWorld(mode) {
     sun.position.set(35, 60, 25).multiplyScalar(mode === 'race' ? 4 : 1);
     if (mode === 'race') {
         buildTrack(map);
-    } else if (mode === 'volley' || mode === 'quiz' || mode === 'elden') {
+    } else if (mode === 'volley' || mode === 'quiz' || mode === 'elden' || mode === 'futbol') {
         // 2D tuval (Volley) ve DOM katmanı (Quiz) kendi ekranlarını çizer
-    } else if (mode === 'foot') {
-        buildPitch(map);
     } else {
         const [, color, walls] = map;
         flat(new THREE.PlaneGeometry(400, 400), '#0284c7', -0.4);
@@ -2169,7 +2432,6 @@ function showModel(mesh) {
     u.kart.visible = activeGameMode === 'race';
     u.blob.visible = activeGameMode === 'bomb';
     u.bomb.visible = u.shield.visible = false;
-    if (u.foot) u.foot.visible = activeGameMode === 'foot';
 }
 function resetPlayer(p) {
     Object.assign(p, { score: 0, hp: 3, vy: 0, speed: 0, cooldown: 0, dash: -2, safe: 0, stun: 0, triple: 0, fast: 0, ghost: 0, warp: 0, throwCd: 0, vx: 0, vz: 0, shield: false, boost: 2, face: 0, out: false });
@@ -2620,6 +2882,7 @@ function drawPick() {
 }
 function pickCmd(p, cmd) {
     if (!p) return;
+    cmd = { nav_left: 'prev_game', nav_up: 'prev_game', nav_right: 'next_game', nav_down: 'next_game' }[cmd] || cmd;
     if (cmd === 'open_hub') { if (p.peerId === hostPeerId) openTVHub(); return; }
     p.step ??= 0;
     if (p.step > 1) return;
@@ -2636,175 +2899,6 @@ function finishPick() {
     clearTimeout(resultsTimer);
     document.getElementById('tv-results').style.display = 'none';
     randomStart();
-}
-
-MAPS.foot = [ // ad, zemin, engeller, top sürtünmesi
-    ['Büyük Stat', '#22c55e', [], 0.985],
-    ['Tamponlu Arena', '#a3e635', [[0, -11], [0, 11], [-18, 0], [18, 0]], 0.99],
-    ['Buz Sahası', '#bae6fd', [], 0.99]];
-let ball = null, bots = [], goals = [0, 0], lastTouch = null;
-
-function footballer(team, ringColor) {
-    const g = new THREE.Group(), jersey = team ? '#dc2626' : '#2563eb';
-    const box = (w, h, d, c, x, y, z) => part(g, new THREE.BoxGeometry(w, h, d), c, x, y, z);
-    box(1.3, 1.2, 0.9, jersey, 0, 1.85, 0);
-    box(0.35, 0.7, 0.05, '#ffffff', 0, 1.9, 0.48);
-    box(1.35, 0.45, 0.95, '#ffffff', 0, 1.1, 0);
-    g.userData.legs = [-0.35, 0.35].map(x => box(0.45, 0.85, 0.55, '#1e293b', x, 0.45, 0));
-    [-0.85, 0.85].forEach(x => box(0.3, 1, 0.35, '#fcd9b6', x, 1.85, 0));
-    part(g, new THREE.SphereGeometry(0.65, 16, 12), '#fcd9b6', 0, 3, 0);
-    part(g, new THREE.SphereGeometry(0.69, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2.4), '#422006', 0, 3.05, 0.05);
-    [-0.23, 0.23].forEach(x => box(0.14, 0.16, 0.08, '#0f172a', x, 3.05, -0.63));
-    part(g, new THREE.TorusGeometry(1.5, 0.16, 8, 32), ringColor, 0, 0.3, 0).rotation.x = Math.PI / 2;
-    g.scale.setScalar(1.15);
-    return g;
-}
-function dress(p) {
-    const u = p.mesh.userData;
-    if (u.foot) p.mesh.remove(u.foot);
-    u.foot = footballer(p.team, p.color);
-    p.mesh.add(u.foot);
-    showModel(p.mesh);
-}
-function buildPitch([, color, bumpers]) {
-    const stripe = '#' + new THREE.Color(color).multiplyScalar(0.85).getHexString();
-    const box = (w, h, d, c, x, y, z) => add(new THREE.BoxGeometry(w, h, d), c, x, y, z);
-    flat(new THREE.PlaneGeometry(400, 400), '#334155', -0.4);
-    for (let i = 0; i < 10; i++) box(8.2, 0.6, 46, i % 2 ? color : stripe, -36.9 + i * 8.2, -0.05, 0);
-    [-21.6, 0, 21.6].forEach(z => z && box(79, 0.05, 0.3, '#ffffff', 0, 0.28, z));
-    [-39.3, 0, 39.3].forEach(x => box(0.3, 0.05, 43, '#ffffff', x, 0.28, 0));
-    add(new THREE.TorusGeometry(7, 0.18, 6, 48), '#ffffff', 0, 0.28, 0).rotation.x = Math.PI / 2;
-    [-1, 1].forEach(s => {
-        const team = s < 0 ? '#2563eb' : '#dc2626';
-        box(9, 0.05, 0.3, '#ffffff', s * 34.8, 0.28, -12);
-        box(9, 0.05, 0.3, '#ffffff', s * 34.8, 0.28, 12);
-        box(0.3, 0.05, 24, '#ffffff', s * 30.3, 0.28, 0);
-        [-7, 7].forEach(z => box(0.6, 4, 0.6, '#ffffff', s * 40.2, 2, z));
-        box(0.6, 0.6, 14.6, '#ffffff', s * 40.2, 4, 0);
-        box(3, 0.1, 14, team, s * 42, 0.3, 0);
-    });
-    box(82, 1.2, 0.8, '#f8fafc', 0, 0.6, -23);
-    box(82, 1.2, 0.8, '#f8fafc', 0, 0.6, 23);
-    bumpers.forEach(([x, z]) => {
-        add(new THREE.CylinderGeometry(2, 2.3, 2, 20), '#f97316', x, 1.2, z);
-        solids.push({ x, z, hx: 1.8, hz: 1.8, top: 9 });
-    });
-}
-function setupFoot() {
-    goals = [0, 0];
-    [...players.values()].forEach((p, i) => { p.team = i % 2; dress(p); });
-    bots = [0, 1].map(team => { // bilgisayar kaleciler
-        const mesh = footballer(team, '#facc15');
-        scene.add(mesh); mapProps.push(mesh);
-        return { bot: true, team, mesh, ctrl: {}, cooldown: 0, face: 0 };
-    });
-    ball = new THREE.Group(); scene.add(ball); mapProps.push(ball);
-    part(ball, new THREE.SphereGeometry(1.1, 28, 20), '#ffffff', 0, 0, 0);
-    const phi = (1 + Math.sqrt(5)) / 2, up = new THREE.Vector3(0, 1, 0); // ikosahedron köşeleri = 12 beşgen yama
-    [[0, 1, phi], [0, -1, phi], [0, 1, -phi], [0, -1, -phi], [1, phi, 0], [-1, phi, 0], [1, -phi, 0], [-1, -phi, 0], [phi, 0, 1], [-phi, 0, 1], [phi, 0, -1], [-phi, 0, -1]].forEach(v => {
-        const patch = part(ball, new THREE.SphereGeometry(1.115, 5, 1, 0, Math.PI * 2, 0, 0.37), '#111827', 0, 0, 0);
-        patch.quaternion.setFromUnitVectors(up, new THREE.Vector3(...v).normalize());
-    });
-    kickoff();
-}
-function kickoff() {
-    ball.position.set(0, 1.35, 0);
-    ball.vx = ball.vz = 0;
-    players.forEach(p => p.fvx = p.fvz = 0); bots.forEach(b => b.fvx = b.fvz = 0);
-    lastTouch = null;
-    const n = [0, 0];
-    players.forEach(p => {
-        const k = n[p.team]++;
-        p.mesh.position.set((p.team ? 1 : -1) * (7 + Math.floor(k / 3) * 8), 0.2, [0, -9, 9][k % 3]);
-        p.face = p.mesh.rotation.y = p.team ? Math.PI / 2 : -Math.PI / 2;
-    });
-    bots.forEach(b => b.mesh.position.set(b.team ? 36 : -36, 0.2, 0));
-    beep(900, 900, 0.3, 'square', 0.1);
-}
-function shoot(p, angle, power) {
-    ball.vx = -Math.sin(angle) * power;
-    ball.vz = -Math.cos(angle) * power;
-    p.cooldown = 0.5; lastTouch = p;
-    beep(250, 80, 0.12, 'triangle', 0.2);
-}
-function stepFoot(dt) {
-    document.getElementById('tv-timer').textContent = `🔵 ${goals[0]}   ${document.getElementById('tv-timer').textContent.match(/\d+:\d+/)}   ${goals[1]} 🔴`;
-    if (pause > 0) { pause -= dt; if (pause <= 0) kickoff(); return; }
-    const actors = [...players.values(), ...bots], b = ball.position;
-    const clamp = v => Math.max(-1, Math.min(1, v));
-    let holder = null, hd = 3.2; // topu ayağında tutan oyuncu (en yakın)
-    players.forEach(p => {
-        if (p.cooldown > 0) return;
-        const d = Math.hypot(b.x - p.mesh.position.x, b.z - p.mesh.position.z) - (p === lastTouch ? 0.6 : 0);
-        if (d < hd) { hd = d; holder = p; }
-    });
-    actors.forEach(p => {
-        const c = p.ctrl, pos = p.mesh.position, jx = c.mx || 0, jy = c.my || 0;
-        let mx = (jx + jy) * 0.707, my = (jy - jx) * 0.707, speed = 13;
-        p.cooldown -= dt;
-        if (p.bot) {
-            const home = p.team ? 36 : -36, inZone = Math.abs(b.x - home) < 14; // kaleci çizgide kalır, dışarı çıkmaz
-            mx = clamp(((inZone ? home + (b.x - home) * 0.2 : home) - pos.x) / 2);
-            my = clamp((Math.max(-5, Math.min(5, b.z * 0.85)) - pos.z) / 2);
-            speed = 9.5;
-        } else if (c.secondary && p.boost > 0) { speed = 19; p.boost -= dt; }
-        else p.boost = Math.min(2, p.boost + dt * 0.4);
-        const inputOn = Math.hypot(mx, my) > 0.2;
-        if (inputOn) p.face = Math.atan2(-mx, -my);
-        // kayma: hız hedef hıza yumuşakça yaklaşır (buzda daha uzun kayar)
-        p.fvx ??= 0; p.fvz ??= 0;
-        const slip = p.bot ? 10 : mapIndex === 2 ? 2.2 : 6, tvx = inputOn ? mx * speed : 0, tvz = inputOn ? my * speed : 0, k = Math.min(1, slip * dt);
-        p.fvx += (tvx - p.fvx) * k; p.fvz += (tvz - p.fvz) * k;
-        const moving = Math.hypot(p.fvx, p.fvz) > 1.5;
-        p.mesh.rotation.y = p.face;
-        (p.bot ? p.mesh : p.mesh.userData.foot).userData.legs.forEach((leg, i) => leg.position.z = moving ? Math.sin(performance.now() / 70 + i * Math.PI) * 0.6 : 0);
-        if (Math.hypot(p.fvx, p.fvz) > 0.05) move(p, p.fvx * dt, p.fvz * dt);
-        const dx = b.x - pos.x, dz = b.z - pos.z, d = Math.hypot(dx, dz) || 0.01;
-        if (p.bot) {
-            // Kaleci, topu süren rakibe de çıkar ve topu ayağından sökerek uzaklaştırır.
-            const attacker = [...players.values()].find(q => q.team !== p.team &&
-                Math.hypot(q.mesh.position.x - pos.x, q.mesh.position.z - pos.z) < 3.5);
-            const canClaim = d < 3.7 || (attacker && Math.hypot(b.x - pos.x, b.z - pos.z) < 4.8);
-            if (canClaim && p.cooldown <= 0) {
-                const tx = (p.team ? -1 : 1) * 10;
-                const tz = Math.max(-16, Math.min(16, b.z * 0.65 + (Math.random() - 0.5) * 5));
-                const angle = Math.atan2(-(tx - pos.x), -(tz - pos.z));
-                ball.vx = -Math.sin(angle) * 24;
-                ball.vz = -Math.cos(angle) * 24;
-                p.cooldown = 1.15;
-                lastTouch = p;
-                beep(220, 100, 0.12, 'triangle', 0.12);
-            }
-        } else if (c.primary && d < 4 && p.cooldown <= 0) shoot(p, p.face, 46);
-        else if (p === holder) { // top sürme: top ayağın önüne yapışır
-            const tx = pos.x - Math.sin(p.face) * 2.1, tz = pos.z - Math.cos(p.face) * 2.1, g = Math.min(12, 0.7 / dt);
-            ball.vx = p.fvx + (tx - b.x) * g; ball.vz = p.fvz + (tz - b.z) * g;
-            lastTouch = p;
-        }
-    });
-    actors.forEach((a, i) => actors.slice(i + 1).forEach(o => {
-        const u = a.mesh.position, v = o.mesh.position, dx = v.x - u.x, dz = v.z - u.z, d = Math.hypot(dx, dz);
-        if (d > 0 && d < 2) { const k = (2 - d) / 2 / d; u.x -= dx * k; u.z -= dz * k; v.x += dx * k; v.z += dz * k; }
-    }));
-    const drag = Math.pow(MAPS.foot[mapIndex][3], dt * 60);
-    ball.vx *= drag; ball.vz *= drag;
-    b.x += ball.vx * dt;
-    if (solidAt(b.x, b.z, 0.9)) { b.x -= ball.vx * dt; ball.vx *= -1.1; }
-    b.z += ball.vz * dt;
-    if (solidAt(b.x, b.z, 0.9)) { b.z -= ball.vz * dt; ball.vz *= -1.1; }
-    ball.rotation.x += ball.vz * dt; ball.rotation.z -= ball.vx * dt;
-    if (Math.abs(b.z) > 21.5) { b.z = Math.sign(b.z) * 21.5; ball.vz *= -0.85; }
-    if (Math.abs(b.x) <= 39) return;
-    if (Math.abs(b.z) > 6.5) { b.x = Math.sign(b.x) * 39; ball.vx *= -0.85; return; }
-    const team = b.x > 0 ? 0 : 1, by = lastTouch && !lastTouch.bot ? lastTouch : null;
-    goals[team]++;
-    if (by && by.team === team) by.score++;
-    toast(`⚽ GOL! ${by ? by.name + (by.team === team ? '' : ' (kendi kalesine)') : ''}`);
-    [523, 659, 784].forEach((f, i) => setTimeout(() => beep(f, f, 0.25, 'square', 0.1), i * 130));
-    players.forEach(p => buzz(p, 300));
-    for (let i = 0; i < 4; i++) spawnBurst(b, team ? '#dc2626' : '#2563eb');
-    pause = 2.5;
-    if (goals[team] >= 5) matchLeft = 0;
 }
 
 /* ==================== PLAJ VOLEYBOLU (2D tuval, TV ekranında) ==================== */
@@ -3034,6 +3128,97 @@ const Volley = (() => {
     }
     V.setup = setup; V.show = show; V.sync = sync; V.step = step; V.draw = draw;
     return V;
+})();
+
+
+/* ==================== FUTBOL 3D (TV'de gömülü 3B oyun, telefonlar kumanda) ==================== */
+MAPS.futbol = [['Türkiye – Brezilya'], ['Almanya – Arjantin'], ['Fransa – İtalya']];
+const FUTBOL_SRC = "<!DOCTYPE html><html lang=\"tr\"><head><meta charset=\"utf-8\"><title>Futbol 3D (KD Console)<\/title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<link href=\"https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Barlow+Condensed:ital,wght@1,800&display=swap\" rel=\"stylesheet\">\n<style>\n:root{--panel:rgba(246,248,255,.86);--ink:#0b1530;--paper:#fff;--line:rgba(11,21,48,.14);--acc:#ff4d2e}\n@media(prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){--panel:rgba(9,15,32,.72);--ink:#f3f6ff;--paper:#0b1530;--line:rgba(255,255,255,.14)}}\n:root[data-theme=\"dark\"]{--panel:rgba(9,15,32,.72);--ink:#f3f6ff;--paper:#0b1530;--line:rgba(255,255,255,.14)}\nbody{margin:0;overflow:hidden;background:#07101f;color:#fff;font:500 14px Barlow,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}\ncanvas{position:fixed;inset:0}[hidden]{display:none!important}\nbutton{font:600 14px Barlow,system-ui,sans-serif;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;cursor:pointer}\nbutton:focus-visible{outline:3px solid var(--acc);outline-offset:2px}\nh1,#go,#hud,#big{font-family:\"Barlow Condensed\",Impact,sans-serif;font-style:italic;font-weight:800}\n#ov{position:fixed;inset:0;display:flex;z-index:5}\n#menu{width:min(100%,390px);box-sizing:border-box;padding:24px 26px;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:10px;background:var(--panel);color:var(--ink);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px);border-right:1px solid var(--line);touch-action:pan-y;animation:in .5s cubic-bezier(.2,.8,.2,1)}\n#menu>*{flex-shrink:0}h1{font-size:68px;line-height:.85;margin:0}\n#msg{margin:0;padding-left:10px;border-left:4px solid var(--acc)}\n#menu>button{padding:10px}#menu #go{background:var(--acc);color:#fff;border:0;font-size:25px;box-shadow:0 10px 24px #ff4d2e66}\n#opts{display:flex;flex-direction:column;gap:9px}\n.row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:9px}\n.row>div{display:flex;gap:6px}.row button{padding:6px 10px}\n.row button[aria-pressed=true]{background:var(--ink);color:var(--paper)}\n.row .sw{width:28px;height:28px;padding:0;border-radius:50%}.row .sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}\nsmall{line-height:2;opacity:.8}kbd{border:1px solid var(--line);border-radius:5px;padding:1px 5px;font:600 11px system-ui}\n@media(orientation:portrait){#ov{align-items:flex-end}#menu{width:100%;max-height:62%;justify-content:flex-start;border-radius:22px 22px 0 0;padding-top:18px}h1{font-size:44px}}\n#hud{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:flex;background:#090f20d9;border-radius:10px;overflow:hidden;font-size:21px;white-space:nowrap;z-index:2;pointer-events:none;box-shadow:0 8px 24px #0006}\n#hud i{width:7px}#hud b{padding:6px 12px}#hud strong{background:#fff;color:#0b1530;padding:6px 14px}#hud em{background:var(--acc);padding:6px 10px}\n@media(max-width:520px){#hud{left:8px;transform:none;font-size:17px}#hud b{padding:6px 7px}}\n#big{position:fixed;left:0;right:0;top:32%;text-align:center;font-size:min(15vw,104px);background:linear-gradient(90deg,transparent,#ff4d2eee 22%,#ff4d2eee 78%,transparent);z-index:2;pointer-events:none;animation:in .4s}\n#big:empty{display:none}@keyframes in{from{opacity:0;translate:-40px 0}}\n@media(prefers-reduced-motion:reduce){*{animation:none!important}}\n#bar{position:fixed;left:50%;bottom:132px;width:180px;margin-left:-90px;height:8px;border-radius:8px;overflow:hidden;background:#000a;display:none;z-index:2}#bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd43b,#ff4d2e)}\n#radar{top:auto;right:auto;left:50%;bottom:10px;margin-left:-84px;background:#090f2099;border:1px solid #fff3;border-radius:10px;z-index:2;pointer-events:none}\n#pz{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:40px;height:40px;background:#090f20d9;color:#fff;z-index:4}\nbody:not(.play) :is(#hud,#radar,#pz,#big,#bar,#zone,#bt){display:none!important}\n#zone,#bt,#knob{display:none}\n#knob{position:fixed;width:60px;height:60px;border-radius:50%;background:#fff4;border:2px solid #fffb;z-index:4;pointer-events:none}\n@media(pointer:coarse){#zone{display:block;position:fixed;left:0;bottom:0;width:45%;height:65%;z-index:3}\n#bt{display:grid;position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));grid-template-columns:repeat(3,62px);gap:9px;z-index:3}\n#bt button{height:62px;border-radius:50%;background:#090f208c;color:#fff;border-color:#fff6}\n#bt .big{grid-column:2/4;grid-row:1/3;height:auto;font-size:20px;background:#ff4d2ecc}\n#radar{bottom:auto;top:60px;left:10px;margin:0;transform:scale(.75);transform-origin:0 0}}\n.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.tc{display:grid;grid-template-columns:28px 1fr 28px;gap:4px;align-items:center;text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px 4px}\n.tc small,.tc b{grid-column:1/4;line-height:1.3}.tc img{width:60px;height:40px;justify-self:center;border-radius:5px;box-shadow:0 3px 8px #0006}.tc button{border:0;font-size:24px;padding:0}\n#hud img{width:30px;height:20px;align-self:center;margin:0 7px;border-radius:3px}\nbody.cm :is(#ov,#pz,#zone,#bt,#knob,#bar){display:none!important}\n.tag{position:fixed;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;z-index:3;display:none;font:700 15px Barlow,system-ui,sans-serif;padding:3px 9px 4px;border-radius:9px;background:#090f20d0;white-space:nowrap;text-align:center;box-shadow:0 4px 12px #0006}\n.tag i{display:none;height:5px;margin-top:3px;border-radius:4px;background:linear-gradient(90deg,#ffd43b,#ff4d2e);width:0}\n<\/style><\/head><body class=\"cm\">\n<div id=\"zone\"><\/div><div id=\"knob\"><\/div>\n<div id=\"bt\"><button class=\"big\" data-a=\"k\">ŞUT<\/button><button data-a=\"j\">PAS<\/button><button data-a=\"l\">ARA<\/button><button data-a=\"i\">HAVA<\/button><button data-a=\"r\">KOŞ<\/button><\/div>\n<div id=\"hud\"><\/div><div id=\"big\"><\/div><div id=\"bar\"><i><\/i><\/div><canvas id=\"radar\" width=\"168\" height=\"108\"><\/canvas><button id=\"pz\" aria-label=\"Duraklat\">II<\/button>\n<div id=\"ov\"><div id=\"menu\"><h1>FUTBOL<br>3D<\/h1><p id=\"msg\"><\/p>\n<button id=\"res\" hidden>Devam et<\/button><button id=\"go\">Maça başla<\/button><button id=\"home\" hidden>Ana menü<\/button><div id=\"opts\"><\/div>\n<small><kbd>WASD<\/kbd> hareket <kbd>Shift<\/kbd> koş <kbd>J<\/kbd> pas <kbd>K<\/kbd> şut <kbd>L<\/kbd> ara pas <kbd>I<\/kbd> havadan <kbd>Esc<\/kbd> duraklat<br>Savunmada J/K müdahale, L/I oyuncu değiştir<\/small><\/div><\/div>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js\"><\/script>\n<script>\nconst $=s=>document.querySelector(s);\nconst PL=40,PT=40,PW=1400,PH=900,CY=PT+PH/2,GH=75,GD=35,SPD=155;\nlet paused=false,scorer;\nconst cl=(v,a,b)=>Math.max(a,Math.min(b,v)),R=Math.random,dst=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);\nlet S='menu',half=1,th=0,P=[],ball,sc=[0,0],AIS=.95,DT=.016,txt='',tt=0,cc=0,diff=1;\nlet HALF=60;const CS=[],ctrlOf=p=>CS.find(c=>c.p===p),aiF=t=>CS.some(c=>c.t===t)?1:CS.length?AIS:1,\n ping=m=>{try{parent.postMessage(m,'*')}catch(_){}};\nconst atk=t=>(t===0)===(half===1)?1:-1;\nconst F=[[.02,.5],[.2,.13],[.17,.37],[.17,.63],[.2,.87],[.45,.11],[.38,.37],[.38,.63],[.45,.89],[.68,.38],[.68,.62]];\nfunction init(){P=[];for(let t=0;t<2;t++)F.forEach((f,i)=>P.push({t,i,gk:i===0,fx:f[0],fy:f[1],x:0,y:0,vx:0,vy:0,fa:0,st:0,cd:0,tk:0,th:0,hd:0,ax:0,ay:0,sf:1,rk:0}));\nball={x:0,y:0,vx:0,vy:0,z:0,vz:0,o:null,last:0}}\nconst hx=(p,fx)=>atk(p.t)>0?PL+fx*PW:PL+PW-fx*PW;\nfunction kickoff(t){\n for(const p of P){p.x=hx(p,Math.min(p.fx,p.t===t?.48:.42));p.y=PT+p.fy*PH;p.vx=p.vy=0;p.st=0;p.cd=0;p.fa=atk(p.t)>0?0:Math.PI}\n const k=P.find(p=>p.t===t&&p.i===9);k.x=PL+PW/2-atk(t)*14;k.y=CY;\n Object.assign(ball,{x:PL+PW/2,y:CY,vx:0,vy:0,z:0,vz:0,o:k,last:t});\n assignAll();S='ko';tt=1.3;txt=''}\n// --- aksiyonlar\nfunction kick(p,vx,vy,vz){ball.o=null;ball.vx=vx;ball.vy=vy;ball.vz=vz;ball.last=p.t;p.cd=.35;p.kt=.4;scorer=p;ping({fb:'kick',v:Math.hypot(vx,vy)})}\nfunction doPass(p,m,k){const a=atk(p.t),d=dst(p,m);let tx=m.x+m.vx*d/450,ty=m.y+m.vy*d/450;if(k==='t')tx+=a*110;\n const dx=tx-p.x,dy=ty-p.y,L=Math.hypot(dx,dy)||1,e=p.gk?0:(R()-.5)*(ctrlOf(p)?.03:p.t?.08:.03),c=Math.cos(e),s=Math.sin(e),ux=(dx*c-dy*s)/L,uy=(dx*s+dy*c)/L;\n if(k==='l'){const T=.6+L/1500;kick(p,ux*L/T,uy*L/T,400*T)}else{const v=cl(L*2+220,280,780);kick(p,ux*v,uy*v,0)}\n {const c=ctrlOf(p);if(c&&!ctrlOf(m))give(c,m,.6)}}\nfunction pass(ct,k){const p=ct.p,inp=ct.inp;let dx=inp.mx,dy=inp.my;if(Math.hypot(dx,dy)<.2){dx=Math.cos(p.fa);dy=Math.sin(p.fa)}const n=Math.hypot(dx,dy);dx/=n;dy/=n;\n let b=null,bs=-9;for(const m of P){if(m.t!==p.t||m===p||(m.gk&&k!=='g'))continue;const vx=m.x-p.x,vy=m.y-p.y,d=Math.hypot(vx,vy)||1,c=(vx*dx+vy*dy)/d;if(c<-.1)continue;let s=c*2-d/700;if(k==='t')s+=(m.x-p.x)*atk(p.t)/700;if(k==='l')s+=d/800-.3;if(s>bs){bs=s;b=m}}\n if(b)doPass(p,b,k);else kick(p,dx*500,dy*500,0)}\nfunction passAI(p){let b=null,bs=-1e9;const a=atk(p.t);for(const m of P){if(m.t!==p.t||m===p||(m.gk&&!p.gk))continue;let no=999;for(const o of P)if(o.t!==p.t)no=Math.min(no,dst(o,m));const d=dst(p,m),s=(m.x-p.x)*a*.5-d*.25+Math.min(no,120)*1.3;if(d>60&&s>bs){bs=s;b=m}}\n if(b)doPass(p,b,p.gk||dst(p,b)>420?'l':'g');else kick(p,atk(p.t)*500,0,0)}\nfunction shoot(p,pw,ay){const gx=atk(p.t)>0?PL+PW:PL,dx=gx-p.x,dy=CY+cl(ay,-1,1)*55-p.y,an=Math.atan2(dy,dx)+(R()-.5)*(.05+Math.max(0,pw-.85)*.6+(ctrlOf(p)?0:p.t?.04:0)),v=380+pw*560;\n kick(p,Math.cos(an)*v,Math.sin(an)*v,30+pw*90+(pw>.9?110:0))}\nfunction tackle(p){if(p.tk>0||p.st>0)return;p.tk=.8;const o=ball.o;\n if(o&&o.t!==p.t&&dst(p,o)<28){if(R()<(ctrlOf(p)?.55:p.t?.4:.55)){ball.o=p;p.cd=.2;o.st=.5;o.cd=.8}else p.st=.35}else p.st=.3}\nfunction give(c,p,l){for(const o of CS)if(o!==c&&o.p===p){o.p=null;o.sl=0}c.p=p;c.sl=l}\nfunction sw(c){const T=P.filter(p=>p.t===c.t&&!p.gk&&p!==c.p&&!ctrlOf(p)).sort((a,b)=>dst(a,ball)-dst(b,ball));if(T[0])give(c,T[0],1)}\nfunction pickC(c){const tk=new Set();for(const o of CS)if(o!==c&&o.p)tk.add(o.p);const o=ball.o;if(o&&o.t===c.t&&!o.gk&&!tk.has(o))return o;\n let b=null;for(const p of P)if(p.t===c.t&&!p.gk&&!tk.has(p)&&(!b||dst(p,ball)<dst(b,ball)))b=p;return b}\nfunction assignAll(){for(const c of CS){c.p=null;c.sl=0;c.inp.ch=0;c.inp.pw=0}for(const c of CS)c.p=pickC(c)}\n// --- yapay zeka\nfunction carry(p){const a=atk(p.t),gx=a>0?PL+PW:PL,d=Math.abs(gx-p.x);let ty=CY,no=null,nd=999;\n for(const o of P)if(o.t!==p.t){const q=dst(o,p);if(q<nd&&(o.x-p.x)*a>-20){nd=q;no=o}}\n if(no&&nd<90)ty=cl(p.y+(p.y<no.y?-1:1)*130,PT+30,PT+PH-30);else if(d>350)ty=cl(p.y+(CY-p.y)*.3,PT+20,PT+PH-20);\n p.ax=d<350?gx:p.x+a*200;p.ay=d<350&&nd>=90?CY+(p.y-CY)*.5:ty;p.sf=.95;\n p.th-=DT;if(p.th<=0){p.th=.3+R()*.3;if(d<330&&R()<.5)shoot(p,.55+R()*.4,(R()-.5)*1.6);else if(nd<50&&R()<.7)passAI(p)}}\nfunction gkAI(p){const a=atk(p.t),gl=a>0?PL:PL+PW;\n if(ball.o===p){p.ax=p.x;p.ay=p.y;p.hd-=DT;if(p.hd<=0)passAI(p);return}\n let ty=CY+cl((ball.y-CY)*.45,-60,60),sf=.8;\n if(!ball.o&&ball.vx*a<-60){const t=(gl+a*20-ball.x)/ball.vx;if(t>0&&t<1.2){ty=cl(ball.y+ball.vy*t,CY-GH,CY+GH);sf=1.9}}\n p.ax=gl+a*22;p.ay=ty;p.sf=sf*aiF(p.t)}\nfunction ai(p){if(p.gk)return gkAI(p);if(ball.o===p)return carry(p);\n const t=p.t,a=atk(t),bo=ball.o,own=bo&&bo.t===t,bf=(a>0?ball.x-PL:PL+PW-ball.x)/PW,\n fx=cl(p.fx+(bf-.5)*(own?.55:.4)+(own&&p.fx>.4?.08:0),.08,.95);\n let tx=hx(p,fx),ty=CY+(p.fy-.5)*PH*.9+(ball.y-CY)*.25,sf=.8;\n if(!own&&p.rk<2){tx=ball.x+(bo?bo.vx*.15:ball.vx*.3);ty=ball.y+(bo?bo.vy*.15:ball.vy*.3);sf=1;if(bo&&p.rk===0&&dst(p,bo)<26&&R()<DT*3)tackle(p)}\n p.ax=tx;p.ay=ty;p.sf=sf*aiF(t)}\n// --- dışarı çıkma\nfunction restart(t,x,y){let c=null;for(const p of P)if(p.t===t&&!p.gk&&(!c||Math.hypot(p.x-x,p.y-y)<Math.hypot(c.x-x,c.y-y)))c=p;\n c.x=x;c.y=y;c.vx=c.vy=0;c.fa=Math.atan2(CY-y,PL+PW/2-x+.001);c.st=.5;ball.o=c;{const h=CS.filter(q=>q.t===t).sort((a,b)=>dst(a.p||c,c)-dst(b.p||c,c))[0];if(h&&!ctrlOf(c))give(h,c,1)}}\nfunction out(){const b=ball,l=b.last;b.vx=b.vy=b.vz=0;b.z=0;\n if(b.x<PL||b.x>PL+PW){const left=b.x<PL,def=P.find(p=>p.gk&&(atk(p.t)>0)===left).t;\n  if(l===def)restart(1-def,left?PL+4:PL+PW-4,b.y<CY?PT+4:PT+PH-4);\n  else{const g=P.find(p=>p.gk&&p.t===def);g.x=hx(g,.05);g.y=CY;b.o=g;g.hd=1.3;g.cd=0;g.fa=atk(def)>0?0:Math.PI}}\n else restart(1-l,cl(b.x,PL+10,PL+PW-10),b.y<CY?PT+2:PT+PH-2)}\n// --- güncelle\nfunction celebrate(p){if(S!=='goal'||!scorer||scorer.t===cc||p.t===cc||p.gk)return;p.sf=1.15;\n if(p===scorer){if(tt>2.8){p.ax=ball.x>PL+PW/2?PL+PW-120:PL+120;p.ay=PT+PH-90}}else{p.ax=scorer.x+Math.cos(p.i*2.4)*55;p.ay=scorer.y+Math.sin(p.i*2.4)*55}}\nfunction upd(dt){DT=dt;\n if(S==='menu'||S==='end')return;\n if(S==='half'){tt-=dt;if(tt<=0){half=2;th=0;kickoff(1)}return}\n if(S==='ko'){tt-=dt;if(tt<=0){S='play';ping({fb:'whistle'})}return}\n for(const t of[0,1])P.filter(p=>p.t===t&&!p.gk).sort((a,b)=>dst(a,ball)-dst(b,ball)).forEach((p,i)=>p.rk=i);\n const pl=S==='play';\n if(pl){for(const c of CS){c.sl-=dt;if(c.sl<=0||!c.p||c.p.t!==c.t)c.p=pickC(c)}th+=dt;\n  if(th>=HALF){if(half===1){S='half';tt=3;ping({fb:'whistle'});txt='İLK YARI BİTTİ';return}S='end';ping({fb:'whistle'});showEnd();return}}\n for(const c of CS){let mx=c.mx,my=c.my;const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m}c.inp.mx=mx;c.inp.my=my;const i=c.inp;\n  if(i.ch){if(c.p&&ball.o===c.p)i.pw=Math.min(1,i.pw+dt*1.3);else i.ch=0}}\n for(const p of P){p.cd-=dt;p.st-=dt;p.tk-=dt;let tx=0,ty=0,sp=SPD;\n  const hc=ctrlOf(p);if(hc&&pl){tx=hc.inp.mx;ty=hc.inp.my;sp=SPD*(hc.inp.sp?1.38:1)*(ball.o===p?.94:1);if(Math.hypot(tx,ty)>.15)p.fa=Math.atan2(ty,tx)}\n  else{if(pl)ai(p);else{p.ax=p.x;p.ay=p.y;celebrate(p)}const dx=p.ax-p.x,dy=p.ay-p.y,d=Math.hypot(dx,dy);if(d>5){tx=dx/d;ty=dy/d}sp=SPD*p.sf*(d<40?d/40*.8+.2:1);\n   if(Math.hypot(p.vx,p.vy)>30)p.fa=Math.atan2(p.vy,p.vx)}\n  if(p.st>0)tx=ty=0;\n  const k=Math.min(1,dt*8);p.vx+=(tx*sp-p.vx)*k;p.vy+=(ty*sp-p.vy)*k;\n  p.x=cl(p.x+p.vx*dt,PL,PL+PW);p.y=cl(p.y+p.vy*dt,PT,PT+PH)}\n for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<18&&d>0){const f=(18-d)/2/d;a.x-=dx*f;a.y-=dy*f;b.x+=dx*f;b.y+=dy*f}}\n const b=ball,o=b.o;\n if(o){b.x=o.x+Math.cos(o.fa)*19;b.y=o.y+Math.sin(o.fa)*19;b.vx=o.vx;b.vy=o.vy;b.z=0;b.vz=0;b.last=o.t}\n else{b.vz-=800*dt;b.z+=b.vz*dt;if(b.z<0){b.z=0;b.vz=Math.abs(b.vz)>60?-b.vz*.45:0}\n  const fr=Math.exp(-dt*(b.z>0?.15:1.1));b.vx*=fr;b.vy*=fr;b.x+=b.vx*dt;b.y+=b.vy*dt;\n  if(pl)for(const p of P){const d=dst(p,b);\n   if(p.gk){if(d<24&&b.z<50&&p.cd<=0){const v=Math.hypot(b.vx,b.vy);if(v>600&&R()<.2)continue;\n     if(R()<(v-300)/900){b.vx*=-.5;b.vy=(R()-.5)*400;b.vz=100;b.last=p.t;p.cd=.5}else{b.o=p;p.hd=1.1;p.fa=atk(p.t)>0?0:Math.PI}break}}\n   else if(d<15&&b.z<14&&p.cd<=0&&p.st<=0){b.o=p;break}}\n  if(pl){\n   if(b.x<PL||b.x>PL+PW){\n    if(Math.abs(b.y-CY)<GH&&b.z<50){const s=(b.x>PL+PW)===(atk(0)>0)?0:1;sc[s]++;cc=1-s;S='goal';tt=5;txt='GOOOL!';const gc=scorer&&scorer.t===s?ctrlOf(scorer):null;ping({fb:'goal',s,sc:sc.slice(),by:gc?gc.id:null})}\n    else out()}\n   else if(b.y<PT||b.y>PT+PH)out()}\n  if(S==='goal'){b.x=cl(b.x,PL-GD,PL+PW+GD);b.y=cl(b.y,CY-GH,CY+GH);b.vx*=.92}}\n if(S==='goal'){tt-=dt;if(tt<=0)kickoff(cc)}}\n// --- giriş\nfunction down(c,a){if(a==='r'){c.inp.sp=1;return}if(S!=='play'||!c.p)return;const p=c.p,own=ball.o===p;\n if(a==='k'){if(own){c.inp.ch=1;c.inp.pw=0}else tackle(p)}\n else if(a==='j'){if(own)pass(c,'g');else tackle(p)}\n else if(a==='l'){if(own)pass(c,'t');else sw(c)}\n else if(a==='i'){if(own)pass(c,'l');else sw(c)}}\nfunction up(c,a){if(a==='r')c.inp.sp=0;if(a==='k'&&c.inp.ch){c.inp.ch=0;if(c.p&&ball.o===c.p)shoot(c.p,Math.max(.25,c.inp.pw),c.inp.my);c.inp.pw=0}}\nfunction setIn(c,st){let x=+st.mx||0,y=+st.my||0;if(Math.hypot(x,y)<.12)x=y=0;c.mx=x;c.my=y;\n for(const a of'kjlir'){const v=!!st[a];if(v!==!!c.pv[a]){c.pv[a]=v;v?down(c,a):up(c,a)}}}\n\nconst TM=[['Türkiye',0xe30a17,0xf4f6ff],['Brezilya',0xffdf00,0x1d4ed8],['Arjantin',0x75aadb,0x111827,1],['Almanya',0xf4f6ff,0x111827],['Fransa',0x21307a,0xf4f6ff],['İspanya',0xc60b1e,0x1e2a5a],['İtalya',0x1a66cc,0xf4f6ff],['İngiltere',0xeef1f8,0x1e2a5a],['Portekiz',0x8f0d22,0x046a38],['Hollanda',0xf36c21,0xf4f6ff]],names=TM.map(t=>t[0]);\nconst FC=TM.map((_,i)=>{const c=document.createElement('canvas');c.width=60;c.height=40;const g=c.getContext('2d'),\n rect=(k,x,y,w,h)=>{g.fillStyle=k;g.fillRect(x,y,w,h)},dot=(k,x,y,r)=>{g.fillStyle=k;g.beginPath();g.arc(x,y,r,0,7);g.fill()},\n hor=(...a)=>a.forEach((k,j)=>rect(k,0,j*40/a.length,60,40/a.length+1)),ver=(...a)=>a.forEach((k,j)=>rect(k,j*20,0,20,40)),\n poly=(k,pts)=>{g.fillStyle=k;g.beginPath();pts.forEach(([x,y])=>g.lineTo(x,y));g.fill()};\n [()=>{hor('#e30a17');dot('#fff',22,20,11);dot('#e30a17',25,20,9);poly('#fff',[0,1,2,3,4].map(k=>[39+6*Math.cos(Math.PI+k*Math.PI*.8),20+6*Math.sin(Math.PI+k*Math.PI*.8)]))},\n ()=>{hor('#009739');poly('#fedd00',[[30,4],[55,20],[30,36],[5,20]]);dot('#012169',30,20,9)},\n ()=>{hor('#75aadb','#fff','#75aadb');dot('#f6b40e',30,20,5)},()=>hor('#000','#d00','#ffce00'),()=>ver('#002395','#fff','#ed2939'),\n ()=>hor('#c60b1e','#ffc400','#ffc400','#c60b1e'),()=>ver('#009246','#fff','#ce2b37'),\n ()=>{hor('#fff');rect('#ce1124',26,0,8,40);rect('#ce1124',0,16,60,8)},\n ()=>{rect('#046a38',0,0,24,40);rect('#da291c',24,0,36,40);dot('#ffcc29',24,20,8)},()=>hor('#ae1c28','#fff','#21468b')][i]();return c}),FL=FC.map(c=>c.toDataURL());\nconst OP=[['Takımın',names,0],['Rakip',names,1],['Zorluk',['Kolay','Normal','Zor'],1],['Devre',['1 dk','2 dk','4 dk'],0],['Kamera',['TV','Yakın','Taktik'],0]].map(([n,v,i])=>({n,v,i}));\nif(!window.THREE){ping({fb:'err'});throw 0}\nconst Q=THREE,M=c=>new Q.MeshPhongMaterial({color:c,shininess:14}),B=c=>new Q.MeshBasicMaterial({color:c});\nconst rd=new Q.WebGLRenderer({antialias:true});rd.setPixelRatio(Math.min(devicePixelRatio,1.5));document.body.prepend(rd.domElement);rd.shadowMap.enabled=!matchMedia('(pointer:coarse)').matches;rd.shadowMap.type=Q.PCFSoftShadowMap;\nconst world=new Q.Scene();world.background=new Q.Color(0x0a1430);world.fog=new Q.Fog(0x0a1430,1800,4200);\nconst cam=new Q.PerspectiveCamera(42,1,5,6000),look=new Q.Vector3(),tmp=new Q.Vector3();cam.position.set(0,390,470);\nworld.add(new Q.HemisphereLight(0xdde8ff,0x1c3b22,.72));const dl=new Q.DirectionalLight(0xffffff,.75);world.add(dl,dl.target);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);Object.assign(dl.shadow.camera,{left:-520,right:520,top:420,bottom:-420,far:2200});dl.shadow.camera.updateProjectionMatrix();dl.shadow.bias=-.0008;\nconst mesh=(g,m,x=0,y=0,z=0,par=world)=>{const o=new Q.Mesh(g,m);o.position.set(x,y,z);par.add(o);return o};\nconst box=(w,h,d)=>new Q.BoxGeometry(w,h,d),plane=(w,h)=>new Q.PlaneGeometry(w,h);\nconst tex=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'));const t=new Q.CanvasTexture(c);t.anisotropy=8;return t};\nconst FW=PW+200,FH=PH+200;\nmesh(plane(FW,FH),new Q.MeshLambertMaterial({map:tex(FW,FH,g=>{g.fillStyle='#1c6b33';g.fillRect(0,0,FW,FH);g.translate(100,100);\n for(let i=0;i<14;i++){g.fillStyle=i%2?'#2c9147':'#258440';g.fillRect(i*100,0,100,PH)}\n g.strokeStyle='#fff';g.lineWidth=4;g.strokeRect(0,0,PW,PH);g.strokeRect(PW/2,0,0,PH);g.beginPath();g.arc(PW/2,PH/2,110,0,7);g.stroke();\n for(const[w,h]of[[210,480],[70,220]]){g.strokeRect(0,(PH-h)/2,w,h);g.strokeRect(PW-w,(PH-h)/2,w,h)}})})).rotation.x=-Math.PI/2;\nconst white=B(0xffffff),net=new Q.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.3});\nfor(const s of[-1,1]){const x=s*PW/2;for(const z of[-GH,GH])mesh(new Q.CylinderGeometry(3,3,72,12),white,x,36,z);mesh(new Q.CylinderGeometry(3,3,GH*2+6,12),white,x,72,0).rotation.x=Math.PI/2;mesh(new Q.BoxGeometry(GD,70,GH*2,4,8,14),net,x+s*GD/2,35,0)}\nconst crowd=new Q.MeshBasicMaterial({map:tex(512,128,g=>{g.fillStyle='#1b2547';g.fillRect(0,0,512,128);const c=['#e11d48','#2563eb','#facc15','#e2e8f0','#f1c7a3','#475569'];for(let y=4;y<128;y+=8)for(let x=2;x<512;x+=6){g.fillStyle=c[Math.random()*6|0];g.fillRect(x,y+Math.random()*2,4,5)}})});\nconst ad=new Q.MeshBasicMaterial({map:tex(2048,32,g=>{g.fillStyle='#ffb400';g.fillRect(0,0,2048,32);g.fillStyle='#0a1430';g.font='24px \"Barlow Condensed\",sans-serif';for(let x=20;x<2048;x+=256)g.fillText('FUTBOL 3D',x,25)})});\nfunction stand(len,d,ry){const q=new Q.Group();q.rotation.y=ry;world.add(q);mesh(plane(len,300),crowd,0,110,-d,q).rotation.x=-.6;mesh(plane(len-200,22),ad,0,11,-d+95,q);mesh(box(len,8,90),M(0x1e293b),0,262,-d-90,q);mesh(box(len,4,4),white,0,256,-d-45,q);return q}\nstand(FW+300,FH/2+110,0);stand(FH+200,FW/2+110,Math.PI/2);stand(FH+200,FW/2+110,-Math.PI/2);const near=stand(FW+300,FH/2+110,Math.PI);\nconst glow=new Q.SpriteMaterial({blending:Q.AdditiveBlending,depthWrite:false,map:tex(128,128,g=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'#fff');r.addColorStop(.2,'#bcd4ff88');r.addColorStop(1,'#0000');g.fillStyle=r;g.fillRect(0,0,128,128)})});\nfor(const x of[-PW/2,PW/2])for(const z of[-PH/2,PH/2]){mesh(box(2,34,2),white,x,17,z);mesh(box(12,8,1),M(0xff4d2e),x+6,30,z)}\nfor(const x of[-1,1])for(const z of[-1,1]){const px=x*(FW/2+220),pz=z*(FH/2+200);mesh(box(12,440,12),M(0x64748b),px,220,pz);mesh(box(100,50,14),white,px,450,pz).lookAt(0,0,0);const f=new Q.Sprite(glow);f.position.set(px,450,pz);f.scale.setScalar(340);world.add(f)}\nconst kit=[M(),M()],trs=[M(),M()],keep=[M(0x10b981),M(0xf97316)],skin=[0xf1c7a3,0xc68c5f,0x8d5a3b].map(M),dark=M(0x111827);\nconst shm=new Q.MeshBasicMaterial({color:0,transparent:true,opacity:.3,depthWrite:false});\nconst orb=r=>new Q.SphereGeometry(r,16,14),cyl=(a,b,h)=>new Q.CylinderGeometry(a,b,h,14),lathe=(...a)=>new Q.LatheGeometry(a.map(([r,y])=>new Q.Vector2(r,y)),18);\nconst G={torso:lathe([4.4,0],[4.3,3],[5.6,8],[6.5,11],[5.8,13],[3.4,14.2],[1.8,14.6]),hips:lathe([0,-3.2],[4.2,-3],[5,0],[4.4,2.5]),collar:cyl(2.4,2.7,.9),neck:cyl(1.7,2,3.4),head:orb(4.6),ear:orb(1),nose:orb(.8),hair:new Q.SphereGeometry(5,16,10,0,Math.PI*2,0,Math.PI*.52),curl:orb(5.3),tail:orb(2),\n short:lathe([3.2,-5],[3,0],[2,1.5]),thigh:lathe([0,-8.8],[1.5,-8.5],[2,-7],[2.8,-3],[2.4,0],[0,1]),calf:lathe([0,-7.8],[1.1,-7.4],[1.35,-5.5],[2.35,-2.6],[2,-.3],[0,.9]),band:cyl(2.4,2.3,1.2),boot:orb(2.3),stripe:box(1.2,.7,4.8),\n sleeve:lathe([2,-4],[2.4,-1],[2.1,1],[0,2]),arm:lathe([0,-7.6],[1.35,-7.2],[1.6,-3],[1.9,0],[0,1.2]),fore:lathe([0,-6.4],[1,-6],[1.45,-2],[1.5,0],[0,1]),hand:orb(1.5),shadow:new Q.CircleGeometry(12,20)};\nconst hairs=[0x14100e,0x4a2c17,0xc8953c].map(M),glove=M(0xf8fafc),boots=[0x111827,0xf8fafc,0xc6ff00,0xff2d6f].map(M);\nconst faces=[0,1,2,3,4,5].map(n=>new Q.MeshPhongMaterial({shininess:8,map:tex(128,64,g=>{const r=(k,x,y,w,h)=>{g.fillStyle=k;g.fillRect(x,y,w,h)};r(['#f1c7a3','#c68c5f','#8d5a3b'][n%3],0,0,128,64);\n for(const x of[55,68]){r('#fff',x,29,5,3);r('#1c1008',x+1.5,29,2.5,3);r('#2a170b',x-1,25,7,2)}r('#7a2e2e',59,43,10,2);if(n>2)r('#1c100888',52,46,24,9)})}));\nfunction man(t,i){const r=new Q.Group(),b=new Q.Group();world.add(r);r.add(b);r.scale.set(1.4,1.4*(i?.95+(i*7%5)*.025:1.06),1.4);\n const k=i?kit[t]:keep[t],sn=(i*7+t)%3,sk=skin[sn],hr=hairs[(i*5+t)%3],style=(i*3+t)%5,bt=boots[(i+t*2)%4];\n const add=(g,m,x,y,z,q,sx=1,sy=1,sz=1)=>{const o=mesh(g,m,x,y,z,q);o.scale.set(sx,sy,sz);o.castShadow=true;return o};\n const joint=(y,z,q)=>{const j=new Q.Group();j.position.set(0,y,z);q.add(j);return j};\n const tx=tex(256,128,()=>{}),sp=joint(17,0,b),head=joint(16,0,sp);\n add(G.torso,new Q.MeshPhongMaterial({map:tx,shininess:18}),0,.2,0,sp,.75,1,1.18);add(G.hips,trs[t],0,16.5,0,b,.8,1,1.1);add(G.collar,trs[t],0,14.6,0,sp);add(G.neck,sk,0,16,0,sp);\n add(G.head,faces[sn+(i%3?0:3)],0,4,0,head,1,1.13,.95);add(G.nose,sk,4.6,3.6,0,head);for(const z of[-4.5,4.5])add(G.ear,sk,0,3.8,z,head,1,1.4,.6);\n if(style===2)add(G.curl,hr,-1.8,5.6,0,head,1,.85,1);else if(style!==3){add(G.hair,hr,-.4,4.8,0,head,1,style===1?1.35:1,1).rotation.z=.4;if(style===4)add(G.tail,hr,-5.4,3,0,head,1,1.7,1)}\n const legs=[-3.6,3.6].map(z=>{const h=joint(16,z,b);add(G.short,trs[t],0,0,0,h);add(G.thigh,sk,0,0,0,h);const knee=joint(-8,0,h);add(G.calf,k,0,0,0,knee);add(G.band,trs[t],0,-1.6,0,knee);const foot=joint(-7,0,knee);add(G.boot,bt,1.8,-.4,0,foot,1.9,.78,1);add(G.stripe,glove,2,-.2,0,foot);return{h,knee,foot}});\n const arms=[-8.2,8.2].map(z=>{const a=joint(12,z,sp);add(G.sleeve,k,0,0,0,a);add(G.arm,sk,0,0,0,a);const e=a.elbow=joint(-7,0,a);add(G.fore,sk,0,0,0,e);add(G.hand,i?sk:glove,0,-7,0,e,1,i?1.2:1.8,i?.8:1.6);return a});\n if(i===9)add(G.band,glove,0,-3,0,arms[0],.95,1.2,.95);\n mesh(G.shadow,shm,0,.6,0,r).rotation.x=-Math.PI/2;\n return{r,b,sp,head,legs,arms,tx,ph:0,tk:0,st:0,side:1}}\nconst D={l:0,r:0,kl:-.1,kr:-.1,fl:0,fr:0,al:0,ar:0,ax:.16,el:.3,er:.3,lean:0,roll:0,h:0,tw:0,bend:0,flip:0,side:0},po=o=>({...D,...o});\nconst CL={\nkick:[[0,{r:-1.1,kr:-1.9,fr:-.5,al:1.1,ar:-.8,ax:.9,lean:.1,tw:-.4}],[.1,{r:1.1,kr:-.1,fr:-.7,al:.6,ar:-1,ax:1,lean:.2,tw:.3}],[.28,{r:1.9,kr:-.2,al:.2,ar:-1.2,ax:.9,lean:.3,tw:.55,h:6}],[.55,{}]],\npass:[[0,{r:-.6,kr:-.9,al:.4,ar:-.3,ax:.5}],[.1,{r:.8,kr:-.2,fr:.2,al:-.3,ar:.3,ax:.6,tw:.2}],[.35,{}]],\nslide:[[0,{lean:.3,r:.6}],[.12,{lean:1.15,l:.5,r:-.3,kr:-1.6,al:-.7,ar:.5,ax:1.1,h:-5}],[.5,{lean:1.2,l:.45,r:-.3,kr:-1.7,al:-.9,ax:1.2,h:-6}],[.68,{lean:-.2,l:.9,r:-.2,kl:-1.6,kr:-1.5,h:-4}],[.85,{}]],\nfall:[[0,{lean:-.3,al:1,ar:1.4}],[.2,{lean:-1.4,al:2.7,ar:2.5,ax:.5,kr:-1,h:3,tw:.3}],[.6,{lean:-1.45,al:2.8,ar:2.6,ax:.6,kl:-.7,h:2}],[.85,{lean:-.6,l:1.1,kl:-1.9,r:-.2,kr:-1.5,al:.8,h:-5}],[1.1,{}]],\ndive:[[0,{kl:-1,kr:-1,h:-3,ax:.9}],[.16,{al:2.9,ar:2.9,ax:.25,side:1,h:14,kr:-.6}],[.45,{al:3,ar:3,ax:.2,side:1.3,l:.2,r:-.3}],[.65,{al:2,ar:2,side:1.1}],[.95,{}]],\nheader:[[0,{kl:-1.2,kr:-1.2,h:-3}],[.15,{lean:.4,kl:-.9,kr:-1.3,al:-.6,ar:-.6,ax:.9,h:17}],[.25,{lean:-.5,kl:-.4,kr:-.8,al:.5,ar:.5,ax:.7,h:16}],[.55,{}]],\nknee:[[0,{lean:.2}],[.25,{kl:-2.2,kr:-2.2,l:.4,r:.3,lean:.4,al:2.8,ar:2.8,ax:.6,h:-8}],[9,{kl:-2.2,kr:-2.2,l:.4,r:.3,lean:.45,al:2.9,ar:2.9,ax:.7,h:-8}]],\nflip:[[0,{kl:-1.5,kr:-1.5,h:-4}],[.2,{al:2.8,ar:2.8,h:14}],[.5,{l:1.8,r:1.8,kl:-2.1,kr:-2.1,h:34,flip:3.14}],[.8,{h:8,flip:6.283,ax:.8}],[.95,{kl:-1.2,kr:-1.2,h:-3,flip:6.283}],[9,{al:2.9,ar:2.9,ax:.5,flip:6.283}]],\npump:[[0,{kl:-1,kr:-1,ar:.5,er:1.8}],[.3,{h:18,ar:2.7,er:.2,al:-.4,kl:-1.4,lean:.15}],[.6,{kl:-.9,kr:-.9,h:-3,ar:1,er:2}],[.9,{h:18,ar:2.8,er:.2,kr:-1.4}],[9,{ar:2.8}]]};\nfunction sample(f,t){let i=1;while(i<f.length-1&&t>f[i][0])i++;const[a,x]=f[i-1],[b,y]=f[i];let u=Math.max(0,Math.min(1,(t-a)/(b-a)));u=u*u*(3-2*u);const X=po(x),Y=po(y);for(const k in X)X[k]+=(Y[k]-X[k])*u;return X}\nconst MS=[];for(let t=0;t<2;t++)for(let i=0;i<11;i++)MS.push(man(t,i));\nconst bm=mesh(new Q.SphereGeometry(6,16,12),new Q.MeshLambertMaterial({map:tex(128,64,g=>{g.fillStyle='#fff';g.fillRect(0,0,128,64);g.fillStyle='#111';for(let i=0;i<10;i++){g.beginPath();for(let a=0;a<5;a++)g.lineTo(i*26%128+8+7*Math.cos(a*1.257),i%3*20+12+7*Math.sin(a*1.257));g.fill()}})}));\nconst bs=mesh(new Q.CircleGeometry(7,12),shm);bs.rotation.x=-Math.PI/2;\nconst RGm=new Q.RingGeometry(15,19,24),AGm=new Q.ConeGeometry(7,13,4),vp=new Q.Vector3();\nfunction upCtrl(c,r){c.name=String(r.name||'').slice(0,12);c.col=r.col||'#ffffff';c.t=r.t|0;c.nb.textContent=c.name;c.nb.style.color=c.col;c.ring.material.color.set(c.col);c.arrow.material.color.set(c.col)}\nfunction mkCtrl(r){const c={id:r.id,name:'',col:'#fff',t:0,p:null,sl:0,mx:0,my:0,inp:{mx:0,my:0,sp:0,ch:0,pw:0},pv:{}};\n const tg=c.tag=document.createElement('div');tg.className='tag';tg.innerHTML='<b><\/b><i><\/i>';document.body.appendChild(tg);c.nb=tg.firstChild;c.bar=tg.lastChild;\n c.ring=mesh(RGm,B(0xffffff));c.ring.rotation.x=-Math.PI/2;c.arrow=mesh(AGm,B(0xffffff));c.arrow.rotation.x=Math.PI;c.ring.visible=c.arrow.visible=false;\n upCtrl(c,r);return c}\nfunction dropCtrl(c){c.tag.remove();world.remove(c.ring);world.remove(c.arrow)}\nfunction setRoster(list){const ids=new Set(list.map(r=>r.id));\n for(let i=CS.length-1;i>=0;i--)if(!ids.has(CS[i].id)){dropCtrl(CS[i]);CS.splice(i,1)}\n for(const r of list){const c=CS.find(x=>x.id===r.id);if(c)upCtrl(c,r);else CS.push(mkCtrl(r))}\n if(S==='play'||S==='ko')for(const c of CS)if(!c.p||c.p.t!==c.t)c.p=pickC(c)}\nconst rg=$('#radar').getContext('2d');\nconst cp=new Float32Array(1200),cg=new Q.BufferGeometry();cg.setAttribute('position',new Q.BufferAttribute(cp,3));\nconst conf=new Q.Points(cg,new Q.PointsMaterial({size:7}));conf.frustumCulled=false;conf.visible=false;world.add(conf);\nlet hudKey;const hex=c=>'#'+c.toString(16).padStart(6,'0'),rgb=c=>[c>>16&255,c>>8&255,c&255],lum=c=>rgb(c)[0]+rgb(c)[1]+rgb(c)[2];\nfunction paint(){const A=TM[OP[0].i][1],Z=TM[OP[1].i][1],clash=Math.hypot(...rgb(A).map((v,k)=>v-rgb(Z)[k]))<110,shirt=[A,clash?(lum(A)>380?0x1a2340:0xf4f6ff):Z];\n for(let t=0;t<2;t++){kit[t].color.setHex(shirt[t]);trs[t].color.setHex(TM[OP[t].i][2])}\n MS.forEach((m,n)=>{const t=n/11|0,i=n%11,g=m.tx.image.getContext('2d'),T=TM[OP[t].i],base=i?shirt[t]:t?0xf97316:0x10b981,light=lum(base)>420;\n  g.fillStyle=hex(base);g.fillRect(0,0,256,128);if(i&&T[3]&&!(t&&clash)){g.fillStyle='#fff';for(let x=8;x<256;x+=32)g.fillRect(x,0,16,128)}\n  g.fillStyle=hex(T[2]);g.fillRect(0,0,256,14);\n  g.font='italic 800 50px \"Barlow Condensed\",sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=7;g.strokeStyle=light?'#fff':'#0008';g.fillStyle=light?'#0b1530':'#fff';\n  g.strokeText(i+1,192,70);g.fillText(i+1,192,70);g.drawImage(FC[OP[t].i],70,46,24,18);m.tx.needsUpdate=true});\n const vs=document.createElement('div');vs.className='vs';\n [0,1].forEach(n=>{const o=OP[n],d=document.createElement('div');d.className='tc';d.innerHTML=`<small>${o.n}<\/small><button aria-label=\"Önceki takım\">‹<\/button><img src=\"${FL[o.i]}\" alt=\"\"><button aria-label=\"Sonraki takım\">›<\/button><b>${names[o.i]}<\/b>`;\n  d.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{const st=j?1:9;o.i=(o.i+st)%10;if(o.i===OP[1-n].i)o.i=(o.i+st)%10;paint();$('#opts .vs').children[n].querySelectorAll('button')[j].focus()});vs.append(d)});\n $('#opts').replaceChildren(vs,...OP.slice(2).map((o,n)=>{const row=document.createElement('div'),g=document.createElement('div');row.className='row';row.append(o.n,g);\n  o.v.forEach((v,j)=>{const b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',o.i===j);b.onclick=()=>{o.i=j;paint();$('#opts').children[n+1].lastChild.children[j].focus()};g.append(b)});return row}))}\nfunction show(m){document.body.classList.toggle('play',!m)}\nfunction reset(){half=1;th=0;sc=[0,0];init();kickoff(0)}\nfunction toMenu(){paused=false;reset();S='menu';show('menu')}\nfunction showEnd(){ping({fb:'end',sc:sc.slice(),n:[names[OP[0].i],names[OP[1].i]]})}\nfunction draw(dt,time){const ox=PL+PW/2,menu=S==='menu';\n P.forEach((p,n)=>{const m=MS[n],v=Math.hypot(p.vx,p.vy),run=Math.min(1.25,v/130),w=Math.min(1,run),adt=paused?0:dt;m.ph+=v*adt*.078;\n  const dx=ball.x-p.x,dy=ball.y-p.y,d=Math.hypot(dx,dy),lat=-Math.sin(p.fa)*dx+Math.cos(p.fa)*dy,fwd=Math.cos(p.fa)*dx+Math.sin(p.fa)*dy,play=c=>{m.clip=c;m.ct=0};\n  if(S==='ko')m.clip=null;\n  if(p.tk>m.tk+.1)play('slide');m.tk=p.tk;\n  if(p.st>m.st+.1&&p.cd>.5)play('fall');m.st=p.st;\n  if(p.kt>0){p.kt=0;play(ball.vz>1?'kick':'pass')}\n  if(S==='play'&&!ball.o){if(p.gk&&m.clip!=='dive'&&d<190&&Math.abs(lat)>8&&Math.hypot(ball.vx,ball.vy)>260&&ball.vx*dx+ball.vy*dy<0){play('dive');m.side=Math.sign(lat)}else if(!m.clip&&ball.z>14&&ball.z<60&&d<34)play('header')}\n  const cel=['knee','flip','pump'][(sc[0]+sc[1])%3];if(S==='goal'&&p===scorer&&p.t!==cc&&tt<2.8&&m.clip!==cel)play(cel);\n  const s=Math.sin(m.ph),c=Math.cos(m.ph),br=Math.sin(time*2.2+n);\n  let A=po({l:s*w,r:-s*w,kl:-Math.max(0,c)*1.8*run-.12,kr:-Math.max(0,-c)*1.8*run-.12,fl:-Math.max(0,-s)*.6*w,fr:-Math.max(0,s)*.6*w,al:-s*1.1*w,ar:s*1.1*w,ax:.18+br*.03,el:.35+run*1.1+s*.25*w,er:.35+run*1.1-s*.25*w,lean:-.05-run*.2,h:Math.abs(c)*2.4*run,tw:s*.28*w,bend:br*.02});\n  if(run<.12&&d<260&&!menu){A.kl=A.kr=-.45;A.l=A.r=.2;A.h=-1;A.ax=.45;A.lean=-.2}\n  if(p.gk&&ball.o===p){A.al=A.ar=1.2;A.el=A.er=.9}\n  if(S==='goal'){if(p.t===cc)A=po({lean:-.28,al:.2,ar:.2,el:.1,er:.1});else if(run>.3){A.al=A.ar=0;A.ax=1.5;A.el=A.er=.15}else{const j=Math.abs(Math.sin(time*7+n));A=po({al:2.9,ar:2.9,ax:.4,h:j*14,kl:j-1,kr:j-1})}}\n  if(menu&&n===9){const j=Math.max(0,1-Math.abs(Math.sin(time*4))*3);A=po({r:j*1.1,kr:-.25,fr:-.3*j,ax:.6,el:.5,er:.5,al:.3,ar:-.3})}\n  if(m.clip){const f=CL[m.clip];m.ct+=adt;A=sample(f,m.ct);if(m.ct>=f[f.length-1][0])m.clip=null}\n  const q=m.q||(m.q={...A}),e=Math.min(1,dt*(m.clip?30:18));for(const k in A)q[k]+=(A[k]-q[k])*e;q.flip=A.flip;\n  m.r.position.set(p.x-ox,0,p.y-CY);const diff=-p.fa-m.r.rotation.y,turn=Math.atan2(Math.sin(diff),Math.cos(diff));m.r.rotation.y+=turn*Math.min(1,dt*12);\n  [0,1].forEach(j=>{const l=m.legs[j],a=m.arms[j];l.h.rotation.z=j?q.r:q.l;l.knee.rotation.z=j?q.kr:q.kl;l.foot.rotation.z=j?q.fr:q.fl;a.rotation.z=j?q.ar:q.al;a.rotation.x=(j?-1:1)*q.ax;a.elbow.rotation.z=j?q.er:q.el});\n  m.sp.rotation.set(0,q.tw,q.bend);\n  const ang=Math.max(-1.2,Math.min(1.2,Math.atan2(lat,fwd)));m.head.rotation.set(0,S==='goal'||m.clip?0:-ang-q.tw,S==='goal'&&p.t===cc?-.5:Math.min(.6,ball.z/(d+20)));\n  const F=q.flip;m.b.rotation.set(q.roll+q.side*m.side-Math.max(-.3,Math.min(.3,turn*run*.6)),0,q.lean+F);\n  m.b.position.set(22*Math.sin(F),q.h+22-22*Math.cos(F),m.side*q.side*8)});\n if(S==='goal'){if(!conf.visible){for(let i=0;i<cp.length;i+=3){cp[i]=Math.max(-PW/2,Math.min(PW/2,ball.x-ox))+(Math.random()-.5)*340;cp[i+1]=60+Math.random()*260;cp[i+2]=ball.y-CY+(Math.random()-.5)*340}conf.material.color.copy(kit[1-cc].color)}\n  for(let i=1;i<cp.length;i+=3)cp[i]=Math.max(2,cp[i]-dt*(50+i%70));cg.attributes.position.needsUpdate=true}\n conf.visible=S==='goal';\n const h=P[9],bx=menu?h.x-ox+19:ball.x-ox,bz=menu?h.y-CY+4:ball.y-CY;\n bm.position.set(bx,6+(menu?Math.abs(Math.sin(time*4))*28:ball.z),bz);bs.position.set(bx,.8,bz);\n bm.rotation.z-=ball.vx*dt/6;bm.rotation.x+=ball.vy*dt/6;\n const live=S==='play'||S==='ko';\n for(const c of CS){const on=live&&!!c.p;c.ring.visible=c.arrow.visible=on;if(on){c.ring.position.set(c.p.x-ox,1,c.p.y-CY);c.arrow.position.set(c.p.x-ox,84+Math.sin(time*6+c.t)*3,c.p.y-CY)}}\n near.visible=menu;const w=innerWidth,H=innerHeight;\n if(menu){const a=time*.25+.8;look.set(h.x-ox,26,h.y-CY);cam.position.set(look.x+Math.cos(a)*200,80,look.z+Math.sin(a)*200);cam.setViewOffset(w,H,w>H?-w*.2:0,w>H?0:H*.25,w,H)}\n else{cam.clearViewOffset();const mode=OP[4].i,[f,y,d]=[[.85,290,380],[1,160,260],[.3,900,620]][mode],k=Math.max(1,1.35/cam.aspect),\n  x=cl(bx,150-PW/2,PW/2-150)*f,z=bz*(mode===2?.2:.6);\n  const q=S==='goal'&&scorer&&scorer.t!==cc,X=q?scorer.x-ox:x,Z=q?scorer.y-CY:z;\n  cam.position.lerp(tmp.set(X,q?100:y*k,Z+(q?230:d*k)),Math.min(1,dt*(q?2.5:4)));look.lerp(tmp.set(X,q?25:0,Z),Math.min(1,dt*5))}\n cam.lookAt(look);cam.updateMatrixWorld();\n for(const c of CS){const tg=c.tag.style;if(!live||!c.p){tg.display='none';continue}vp.set(c.p.x-ox,108,c.p.y-CY).project(cam);\n  tg.display='block';tg.left=(vp.x*.5+.5)*innerWidth+'px';tg.top=(-vp.y*.5+.5)*innerHeight+'px';c.bar.style.display=c.inp.ch?'block':'none';c.bar.style.width=c.inp.pw*100+'%'}\n const mn=Math.floor(((half-1)*HALF+Math.min(th,HALF))/(2*HALF)*90);\n const a=OP[0].i,z2=OP[1].i,key=[sc,mn,a,z2].join();\n if(key!==hudKey){hudKey=key;const code=k=>names[k].slice(0,3).toLocaleUpperCase('tr');$('#hud').innerHTML=`<img src=\"${FL[a]}\" alt=\"\"><b>${code(a)}<\/b><strong>${sc[0]} : ${sc[1]}<\/strong><b>${code(z2)}<\/b><img src=\"${FL[z2]}\" alt=\"\"><em>${mn}'<\/em>`}\n $('#big').textContent=S==='goal'||S==='half'?txt:'';\n rg.clearRect(0,0,168,108);const dot=(o,c,r)=>{rg.fillStyle=c;rg.fillRect((o.x-PL)/PW*164,(o.y-PT)/PH*104,r,r)};\n for(const p of P){const c=ctrlOf(p);dot(p,c?c.col:'#'+kit[p.t].color.getHexString(),c?7:5)}dot(ball,'#f0f',4);\n dl.target.position.set(look.x,0,look.z);dl.position.set(look.x+250,700,look.z+380);rd.render(world,cam)}\nconst size=()=>{rd.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};addEventListener('resize',size);size();\nworld.children.find(o=>o.geometry&&o.geometry.parameters&&o.geometry.parameters.width===FW).receiveShadow=true;paint();toMenu();\nlet lt=0;function loop(t){const dt=Math.min(.033,(t-lt)/1000||.016);lt=t;const z=S==='goal'&&tt>4.1?.35:1;if(!paused)upd(dt*z);draw(dt*z,t/1000);requestAnimationFrame(loop)}requestAnimationFrame(loop);\naddEventListener('message',e=>{const m=e.data;if(!m||!m.fb)return;\n if(m.fb==='in'){const c=CS.find(x=>x.id===m.id);if(c&&m.st)setIn(c,m.st)}\n else if(m.fb==='roster')setRoster(m.list||[]);\n else if(m.fb==='start'){OP[0].i=m.teams[0];OP[1].i=m.teams[1];OP[2].i=1;OP[3].i=m.len|0;paint();AIS=.95;HALF=[60,120,240][OP[3].i]||120;paused=false;setRoster(m.roster||[]);reset();show(null)}\n else if(m.fb==='stop')toMenu()\n else if(m.fb==='size')size()});\nping({fb:'ready'});\n<\/script><\/body><\/html>\n";
+const Futbol = (() => {
+    const FIX = [[0, 1], [3, 2], [4, 6]];                       // eşleşmeler: mapIndex'e göre
+    const NAMES = ['Türkiye', 'Brezilya', 'Arjantin', 'Almanya', 'Fransa', 'İspanya', 'İtalya', 'İngiltere', 'Portekiz', 'Hollanda'];
+    const F = { on: false, score: [0, 0], names: ['', ''] };
+    let fr = null, ready = false;
+    const sent = new Map();
+    const post = m => { if (fr && ready && fr.contentWindow) fr.contentWindow.postMessage(m, '*'); };
+
+    function frame() {
+        if (fr) return;
+        fr = document.createElement('iframe');
+        fr.srcdoc = FUTBOL_SRC;
+        fr.title = 'Futbol 3D';
+        fr.tabIndex = -1;
+        fr.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2;background:#07101f;pointer-events:none';
+        document.getElementById('tv-view').appendChild(fr);
+    }
+    function assign() {                                           // takımları dengeli dağıt: 0,1,0,1…
+        const cnt = [0, 0];
+        players.forEach(p => { if (p.team === 0 || p.team === 1) cnt[p.team]++; });
+        players.forEach(p => {
+            if (p.team === 0 || p.team === 1) return;
+            p.team = cnt[1] < cnt[0] ? 1 : 0; cnt[p.team]++;
+        });
+    }
+    const roster = () => [...players.values()].map(p => ({ id: p.peerId, name: p.name, col: p.color, t: p.team }));
+    function scores() { players.forEach(p => { p.score = F.score[p.team] || 0; }); }
+
+    function begin() {
+        const fx = FIX[mapIndex % 3];
+        F.names = [NAMES[fx[0]], NAMES[fx[1]]];
+        sent.clear();
+        post({ fb: 'start', teams: fx, len: lenIdx, roster: roster() });
+    }
+    function setup() {
+        F.on = true; F.score = [0, 0];
+        players.forEach(p => { p.team = undefined; });
+        assign(); scores();
+        players.forEach(p => { p.mesh.visible = false; });
+        frame();
+        fr.style.display = 'block';
+        if (ready) { begin(); post({ fb: 'size' }); }
+    }
+    function sync() {
+        if (!F.on) return;
+        for (const id of [...sent.keys()]) if (!players.has(id)) sent.delete(id);
+        assign(); scores();
+        players.forEach(p => { p.mesh.visible = false; });
+        post({ fb: 'roster', list: roster() });
+    }
+    function show(on) {
+        if (!fr) return;
+        fr.style.display = on ? 'block' : 'none';
+        if (!on && F.on) { F.on = false; post({ fb: 'stop' }); }
+    }
+    function step() {                                             // telefon girdisini değiştikçe TV'deki oyuna ilet
+        if (!F.on || !ready) return;
+        players.forEach(p => {
+            const c = p.ctrl || {};
+            const st = { mx: +c.mx || 0, my: +c.my || 0, k: !!c.primary, j: !!c.secondary, l: !!c.ara, i: !!c.hava, r: !!c.kos };
+            const key = [st.mx, st.my, +st.k, +st.j, +st.l, +st.i, +st.r].join();
+            if (sent.get(p.peerId) !== key) { sent.set(p.peerId, key); post({ fb: 'in', id: p.peerId, st }); }
+        });
+    }
+
+    addEventListener('message', e => {
+        if (!fr || e.source !== fr.contentWindow) return;
+        const m = e.data;
+        if (!m || !m.fb) return;
+        if (m.fb === 'ready') { ready = true; if (F.on) begin(); }
+        else if (m.fb === 'err') toast('⚽ 3B kütüphane yüklenemedi — internet bağlantısını kontrol et');
+        else if (m.fb === 'kick') beep(m.v > 520 ? 170 : 260, 70, 0.08, 'triangle', 0.09);
+        else if (m.fb === 'whistle') beep(1800, 1650, 0.28, 'square', 0.04);
+        else if (m.fb === 'goal') {
+            F.score = m.sc.slice(); scores();
+            [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, f, 0.25, 'triangle', 0.1), i * 130));
+            players.forEach(p => { if (p.team === m.s) buzz(p, p.peerId === m.by ? 260 : 90); });
+        } else if (m.fb === 'end' && F.on && tvState === 'playing') {
+            F.score = m.sc.slice(); F.names = m.n.slice(); scores();
+            matchLeft = 0;
+        }
+    });
+
+    F.setup = setup; F.show = show; F.sync = sync; F.step = step;
+    return F;
 })();
 
 
@@ -5906,9 +6091,30 @@ const Elden = (() => {
 })();
 
 function updateTVHubHighlight() {
-    document.querySelectorAll('.hub-card').forEach((card, idx) => {
-        card.classList.toggle('focused', idx === selectedHubIndex);
-    });
+    const cards = document.querySelectorAll('.hub-card');
+    cards.forEach((card, idx) => card.classList.toggle('focused', idx === selectedHubIndex));
+    const wrap = document.querySelector('.hub-cards');
+    if (wrap) wrap.classList.add('has-focus');
+    const f = cards[selectedHubIndex];
+    if (f && f.scrollIntoView) { try { f.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); } catch (_) {} }
+}
+
+// D-pad yönüne göre ızgarada en yakın kartı seçer (ekranın kenarında karşı uca sarar)
+function moveHubFocus(dir) {
+    const cards = [...document.querySelectorAll('.hub-card')];
+    const cur = cards[selectedHubIndex];
+    if (!cur) return;
+    const c = el => ({ x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 });
+    const o = c(cur), horiz = dir === 'left' || dir === 'right', sign = (dir === 'left' || dir === 'up') ? -1 : 1;
+    const pick = (list, score) => list.reduce((best, el) => (!best || score(el) < score(best)) ? el : best, null);
+    const rel = el => { const p = c(el); return { main: (horiz ? p.x - o.x : p.y - o.y) * sign, cross: Math.abs(horiz ? p.y - o.y : p.x - o.x) }; };
+    const others = cards.filter(el => el !== cur);
+    let next = pick(others.filter(el => rel(el).main > 8), el => rel(el).main + rel(el).cross * 2.5);
+    if (!next) next = pick(others.filter(el => rel(el).cross < 40), el => rel(el).main + rel(el).cross * 2.5); // karşı uca sar
+    if (!next) return;
+    selectedHubIndex = cards.indexOf(next);
+    updateTVHubHighlight();
+    beep(620, 780, 0.06, 'triangle', 0.05);
 }
 
 function openTVHub() {
@@ -5916,6 +6122,7 @@ function openTVHub() {
     Volley.show(false);
     Quiz.show(false);
     Elden.show(false);
+    Futbol.show(false);
     clearTimeout(resultsTimer);
     document.getElementById('tv-results').style.display = 'none';
     document.getElementById('tv-timer').style.display = 'none';
@@ -5934,9 +6141,9 @@ function launchSelectedGame() {
     tvState = 'playing';
     document.getElementById('tv-game-hub').classList.remove('active');
     buildDaylightWorld(activeGameMode);
-    matchLeft = { arena: 150, race: 420, foot: 180, bomb: 600, volley: 99999, quiz: 99999, elden: 99999 }[activeGameMode] * [0.6, 1, 1.6][lenIdx];
+    matchLeft = { arena: 150, race: 420, bomb: 600, volley: 99999, quiz: 99999, elden: 99999, futbol: 99999 }[activeGameMode] * [0.6, 1, 1.6][lenIdx];
     updateTimer();
-    document.getElementById('tv-timer').style.display = activeGameMode === 'bomb' || activeGameMode === 'volley' || activeGameMode === 'quiz' || activeGameMode === 'elden' ? 'none' : 'block';
+    document.getElementById('tv-timer').style.display = activeGameMode === 'bomb' || activeGameMode === 'volley' || activeGameMode === 'quiz' || activeGameMode === 'elden' || activeGameMode === 'futbol' ? 'none' : 'block';
     [...players.values()].forEach((p, i) => {
         resetPlayer(p);
         if (activeGameMode === 'race') p.mesh.position.set(21 + (i % 4) * 3.4, 0.2, 4 + Math.floor(i / 4) * 4);
@@ -5948,10 +6155,10 @@ function launchSelectedGame() {
         if (activeGameMode === 'race') gridStart(p, i);
         if (p.conn.open) p.conn.send({ type: 'game_launched', gameMode: activeGameMode, initialYaw: 0 });
     });
-    if (activeGameMode === 'foot') setupFoot();
     if (activeGameMode === 'volley') Volley.setup(); else Volley.show(false);
     if (activeGameMode === 'quiz') Quiz.setup(); else Quiz.show(false);
     if (activeGameMode === 'elden') Elden.setup(); else Elden.show(false);
+    if (activeGameMode === 'futbol') Futbol.setup(); else Futbol.show(false);
     rebuildSplitOverlays();
 }
 
@@ -5972,7 +6179,7 @@ function syncPlayersUI() {
 
     players.forEach(p => {
         if (p.conn && p.conn.open) {
-            p.conn.send({ type: 'players_sync', count: players.size, names });
+            p.conn.send({ type: 'players_sync', count: players.size, names, list: [...players.values()].map(q => ({ id: q.peerId, name: q.name, color: q.color, host: q.peerId === hostPeerId })) });
         }
     });
 }
@@ -6011,12 +6218,8 @@ function registerPlayer(peerId, name, conn) {
     buildKart(pObj);
     pObj.prog = pObj.angle = 0;
     players.set(peerId, pObj);
-    if (tvState === 'playing' && activeGameMode === 'foot') {
-        const red = [...players.values()].filter(q => q !== pObj && q.team === 1).length;
-        pObj.team = red * 2 < players.size - 1 ? 1 : 0;
-        dress(pObj);
-    }
     if (tvState === 'playing' && activeGameMode === 'volley') Volley.sync();
+    if (tvState === 'playing' && activeGameMode === 'futbol') Futbol.sync();
     if (tvState === 'playing' && activeGameMode === 'race') gridStart(pObj, 0);
     if (tvState === 'playing' && activeGameMode === 'bomb') { pObj.out = true; mesh.visible = false; }
 
@@ -6043,6 +6246,7 @@ function unregisterPlayer(peerId) {
     players.delete(peerId);
     if (tvState === 'playing' && activeGameMode === 'elden') Elden.sync();
     if (tvState === 'playing' && activeGameMode === 'volley') Volley.sync();
+    if (tvState === 'playing' && activeGameMode === 'futbol') Futbol.sync();
 
     if (hostPeerId === peerId) {
         const next = players.values().next().value;
@@ -6089,6 +6293,7 @@ function rebuildSplitOverlays() {
     if (tvState !== 'playing') return;
     if (activeGameMode === 'elden') return;
     if (activeGameMode === 'quiz') return; // soru ekranının kendi arayüzü var
+    if (activeGameMode === 'futbol') return; // futbolun kendi HUD'u var
     const list = [...players.values()];
     if (activeGameMode === 'race') {
         const rects = getSplitLayout(list.length, innerWidth, innerHeight);
@@ -6108,7 +6313,7 @@ function rebuildSplitOverlays() {
     const help = document.createElement('div');
     help.className = 'vp-tag';
     help.style.cssText = 'top:auto;bottom:10px;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap';
-    help.textContent = activeGameMode === 'volley' ? 'ZIPLA ve SMAÇ · 3 vuruşta topu karşıya aşır · takımsız taraf bilgisayarla oynar' : activeGameMode === 'foot' ? 'ŞUT ve KOŞ · 5 gole ulaşan takım kazanır' : activeGameMode === 'arena' ? '7 vuruşa ulaşan kazanır · 🟧 üçlü atış 🟦 kalkan 🟩 can' : 'Dokun ya da fırlat · 🟨 hız 🟩 kalkan 🟦 dondur · 3 tur alan şampiyon';
+    help.textContent = activeGameMode === 'volley' ? 'ZIPLA ve SMAÇ · 3 vuruşta topu karşıya aşır · takımsız taraf bilgisayarla oynar' : activeGameMode === 'arena' ? '7 vuruşa ulaşan kazanır · 🟧 üçlü atış 🟦 kalkan 🟩 can' : 'Dokun ya da fırlat · 🟨 hız 🟩 kalkan 🟦 dondur · 3 tur alan şampiyon';
     wrap.appendChild(help);
     if (activeGameMode !== 'volley') list.forEach(p => {
         p.tagEl = document.createElement('div');
@@ -6131,12 +6336,11 @@ function drawTop() {
     renderer.render(scene, topCam);
     players.forEach(p => {
         if (!p.tagEl) return;
-        const foot = activeGameMode === 'foot';
-        v.copy(p.mesh.position); if (foot) v.y += 5.2; // futbolcunun kafasının üstü
+        v.copy(p.mesh.position);
         v.project(topCam);
         p.tagEl.style.left = (v.x + 1) * W / 2 + 'px';
-        p.tagEl.style.top = (1 - v.y) * H / 2 - (foot ? 6 : 24) + 'px';
-        p.tagEl.textContent = p.name + ' ' + (activeGameMode === 'foot' ? (p.team ? '🔴' : '🔵') : p.out ? '💀' : activeGameMode === 'arena' ? '❤'.repeat(Math.max(0, p.hp)) : (p === holder ? '💣' : '') + (p.ghost > 0 ? '🛡' : '') + (p.fast > 0 ? '⚡' : '')) + ' ⭐' + p.score;
+        p.tagEl.style.top = (1 - v.y) * H / 2 - 24 + 'px';
+        p.tagEl.textContent = p.name + ' ' + (p.out ? '💀' : activeGameMode === 'arena' ? '❤'.repeat(Math.max(0, p.hp)) : (p === holder ? '💣' : '') + (p.ghost > 0 ? '🛡' : '') + (p.fast > 0 ? '⚡' : '')) + ' ⭐' + p.score;
     });
 }
 
@@ -6199,6 +6403,14 @@ function initTVApp() {
                 if (tvState === 'playing' && activeGameMode === 'elden') Elden.key(players.get(conn.peer), msg.code, msg.down);
             } else if (msg.type === 'quiz_answer') {
                 Quiz.answer(players.get(conn.peer), msg.i);
+            } else if (msg.type === 'kick' && conn.peer === hostPeerId) {
+                const target = players.get(msg.id);
+                if (target && target.peerId !== hostPeerId) {
+                    const name = target.name;
+                    if (target.conn && target.conn.open) target.conn.send({ type: 'kicked' });
+                    setTimeout(() => { try { target.conn.close(); } catch (_) {} unregisterPlayer(target.peerId); }, 300);
+                    toast('🚪 ' + name + ' oyundan çıkarıldı');
+                }
             } else if (msg.type === 'host_cmd' && tvState === 'pick') {
                 pickCmd(players.get(conn.peer), msg.cmd);
             } else if (msg.type === 'host_cmd' && conn.peer === hostPeerId) {
@@ -6211,6 +6423,7 @@ function initTVApp() {
                     selectedHubIndex = (selectedHubIndex + 1) % GAME_LIST.length;
                     updateTVHubHighlight();
                 }
+                if (tvState === 'hub' && /^nav_(up|down|left|right)$/.test(msg.cmd)) moveHubFocus(msg.cmd.slice(4));
                 if (msg.cmd === 'select_game' && tvState === 'hub') { if (GAME_LIST[selectedHubIndex] === 'race') startPick(); else randomStart(); }
             }
         });
@@ -6234,7 +6447,7 @@ function initTVApp() {
         if (tvState === 'playing') {
             matchLeft -= dt;
             updateTimer();
-            if (activeGameMode === 'race') stepRace(dt); else if (activeGameMode === 'foot') stepFoot(dt); else if (activeGameMode === 'volley') Volley.step(dt); else if (activeGameMode === 'quiz') Quiz.step(dt); else if (activeGameMode === 'elden') Elden.step(dt); else stepTop(dt);
+            if (activeGameMode === 'race') stepRace(dt); else if (activeGameMode === 'volley') Volley.step(dt); else if (activeGameMode === 'quiz') Quiz.step(dt); else if (activeGameMode === 'elden') Elden.step(dt); else if (activeGameMode === 'futbol') Futbol.step(dt); else stepTop(dt);
             if (matchLeft <= 0) endMatch();
         }
 
@@ -6268,6 +6481,8 @@ function initTVApp() {
             Elden.draw();
         } else if (activeGameMode === 'volley' && (tvState === 'playing' || tvState === 'results')) {
             Volley.draw();
+        } else if (activeGameMode === 'futbol' && (tvState === 'playing' || tvState === 'results')) {
+            // futbol kendi çerçevesinde (iframe) çizilir
         } else if (tvState === 'playing' && activeGameMode !== 'race') {
             drawTop();
         } else if (list.length === 0 || tvState !== 'playing') {
