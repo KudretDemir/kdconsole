@@ -134,6 +134,18 @@
             --gt-card: rgba(10, 42, 24, 0.9);
             --gt-glow: rgba(34, 197, 94, 0.38);
         }
+        [data-game-theme="story"] {
+            --gt-primary: #ff6b9d;
+            --gt-accent: #ffd166;
+            --gt-border: rgba(255, 107, 157, 0.45);
+            --gt-bg:
+                radial-gradient(circle at 18% 12%, rgba(255, 107, 157, 0.25), transparent 40%),
+                radial-gradient(circle at 86% 88%, rgba(56, 189, 248, 0.22), transparent 44%),
+                radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(155deg, #1b1336 0%, #10152b 58%, #090d1b 100%);
+            --gt-card: rgba(25, 20, 52, 0.92);
+            --gt-glow: rgba(255, 107, 157, 0.38);
+        }
 
         /* ================= TV / BÜYÜK EKRAN ================= */
         #tv-view {
@@ -674,6 +686,7 @@
         .hub-card[data-idx="4"]::before { background: radial-gradient(circle at 50% 30%, #fbbf24 0 10%, transparent 11%), linear-gradient(140deg, #312e81, #7c3aed 54%, #11112e); }
         .hub-card[data-idx="5"]::before { background: radial-gradient(circle at 70% 30%, #d4af37 0 8%, transparent 9%), linear-gradient(140deg, #4c1d95, #9f1239 54%, #140a1d); }
         .hub-card[data-idx="6"]::before { background: radial-gradient(circle at 74% 28%, #ffffff 0 7%, #111 7.5% 9%, transparent 9.5%), repeating-linear-gradient(90deg, #15803d 0 30px, #16a34a 30px 60px); }
+        .hub-card[data-idx="7"]::before { background: radial-gradient(circle at 72% 28%, #ffd166 0 10%, transparent 11%), radial-gradient(circle at 28% 22%, #38bdf8 0 8%, transparent 9%), linear-gradient(140deg, #9d174d, #6d28d9 54%, #1e1b4b); }
 
         .hub-cards.has-focus .hub-card:not(.focused) { opacity: 0.56; filter: saturate(0.6) brightness(0.84); transform: scale(0.96); }
         .hub-card.focused {
@@ -2149,6 +2162,465 @@
         .pl-box small { display: block; margin-top: 6px; color: #9c8083; font-weight: 700; font-size: 0.7rem; }
         .pl-empty { padding: 14px; color: #b9a1a4; font-weight: 700; text-align: center; }
 
+        /* ================= HİKAYE ATÖLYESİ (GARTIC PHONE) — TV ================= */
+        #tv-story {
+            display: none;
+            position: absolute;
+            inset: 0;
+            z-index: 14;
+            flex-direction: column;
+            gap: 14px;
+            padding: 18px 28px 20px;
+            background:
+                radial-gradient(circle at 18% 12%, rgba(255, 107, 157, 0.24), transparent 42%),
+                radial-gradient(circle at 86% 88%, rgba(56, 189, 248, 0.2), transparent 44%),
+                linear-gradient(155deg, #1b1336 0%, #10152b 58%, #090d1b 100%);
+            font-family: 'Montserrat', 'Nunito', sans-serif;
+            color: #fff;
+            overflow: hidden;
+        }
+        #tv-story.on { display: flex; }
+        .ts-top {
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding-right: 220px;
+            min-height: 70px;
+        }
+        .ts-head-info { flex: 1; }
+        .ts-mode-pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255, 107, 157, 0.22);
+            border: 1px solid rgba(255, 107, 157, 0.5);
+            color: #fda4af;
+            font-size: 0.75rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        #ts-title { font-size: clamp(1.3rem, 3vh, 2.2rem); font-weight: 900; margin-top: 4px; color: #fff; }
+        #ts-ring { position: relative; flex: none; width: 76px; height: 76px; }
+        #ts-ring svg { width: 100%; height: 100%; }
+        #ts-ring circle { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 9; }
+        #ts-ring #ts-arc { stroke: #ffd166; stroke-dasharray: 276.5; transform: rotate(-90deg); transform-origin: 50% 50%; }
+        #ts-ring.low #ts-arc { stroke: #ef4444; }
+        #ts-ring.low { animation: tqPulse 0.5s infinite; }
+        #ts-sec { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-size: 1.55rem; }
+
+        /* Çalışma Aşaması */
+        #ts-work {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            text-align: center;
+        }
+        .ts-banner-card {
+            max-width: 780px;
+            padding: 24px 36px;
+            border-radius: 26px;
+            background: rgba(25, 20, 52, 0.9);
+            border: 2px solid rgba(255, 107, 157, 0.45);
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+        }
+        .ts-banner-ico { font-size: 3.4rem; margin-bottom: 6px; }
+        #ts-prompt-msg { font-size: clamp(1.2rem, 2.8vh, 1.85rem); font-weight: 900; color: #fef3c7; }
+        #ts-sub-msg { font-size: 0.95rem; color: #cbd5e1; font-weight: 700; margin-top: 6px; }
+        #ts-prog-bar { width: min(560px, 84vw); height: 12px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+        #ts-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff6b9d, #ffd166, #4ade80); transition: width 0.3s ease; }
+        #ts-players {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            max-width: 1120px;
+        }
+        .ts-pcard {
+            min-width: 168px;
+            padding: 14px 18px;
+            border-radius: 18px;
+            background: rgba(18, 15, 38, 0.92);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+        .ts-pcard.done {
+            border-color: #4ade80;
+            box-shadow: 0 0 24px rgba(74, 222, 128, 0.28);
+            transform: translateY(-4px);
+        }
+        .ts-pcard .av { font-size: 2rem; }
+        .ts-pcard .nm { font-weight: 900; font-size: 1rem; }
+        .ts-pcard .st { font-size: 0.78rem; font-weight: 800; color: #94a3b8; }
+        .ts-pcard.done .st { color: #86efac; }
+
+        /* Albüm Gösterimi (Büyük Final) */
+        #ts-reveal {
+            flex: 1;
+            min-height: 0;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .ts-book-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        .ts-btab {
+            padding: 7px 14px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #cbd5e1;
+            font: 800 0.8rem 'Montserrat', sans-serif;
+            touch-action: manipulation;
+        }
+        .ts-btab.active { background: #ff6b9d; border-color: #fbcfe8; color: #160812; }
+        #ts-feed {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            touch-action: pan-y;
+            padding: 10px 14px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: min(980px, 100%);
+            margin: 0 auto;
+        }
+        #ts-feed * { touch-action: pan-y; }
+        .ts-step {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            max-width: 84%;
+            animation: storyPop 0.42s cubic-bezier(0.2, 1.3, 0.4, 1);
+        }
+        .ts-step.left { align-self: flex-start; }
+        .ts-step.right { align-self: flex-end; align-items: flex-end; }
+        @keyframes storyPop { from { opacity: 0; transform: translateY(20px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .ts-step-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 900;
+        }
+        .ts-step-tag {
+            padding: 3px 9px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.1);
+            font-size: 0.68rem;
+            color: #fde68a;
+        }
+        .ts-bubble {
+            padding: 15px 22px;
+            border-radius: 20px;
+            background: rgba(24, 20, 56, 0.95);
+            border: 2px solid rgba(255, 209, 102, 0.55);
+            font-size: clamp(1.1rem, 2.7vh, 1.65rem);
+            font-weight: 800;
+            line-height: 1.3;
+            color: #fff;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+        }
+        .ts-art-frame {
+            background: #fffdf7;
+            padding: 8px;
+            border-radius: 18px;
+            border: 4px solid #ffd166;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+            max-width: min(560px, 76vw);
+        }
+        .ts-art-frame img { display: block; width: 100%; height: auto; border-radius: 11px; }
+        .ts-reveal-bar {
+            flex: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .ts-ctrl-btn {
+            padding: 12px 22px;
+            border-radius: 13px;
+            border: 1px solid rgba(255, 107, 157, 0.5);
+            background: rgba(25, 20, 52, 0.92);
+            color: #fff;
+            font: 900 0.88rem 'Montserrat', sans-serif;
+            touch-action: manipulation;
+        }
+        .ts-ctrl-btn.primary {
+            border: 0;
+            background: linear-gradient(135deg, #ff6b9d, #ffd166);
+            color: #160916;
+        }
+        .ts-ctrl-btn.on { background: #16a34a; border-color: #86efac; }
+
+        /* Oylama Ekranı (TV) */
+        #ts-vote {
+            flex: 1;
+            min-height: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+        }
+        .ts-vote-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+            width: min(1240px, 100%);
+        }
+        .ts-vcard {
+            background: rgba(25, 20, 52, 0.94);
+            border: 2px solid rgba(255, 107, 157, 0.4);
+            border-radius: 20px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+        }
+        .ts-vcard img { width: 100%; border-radius: 11px; background: #fffdf7; border: 2px solid #ffd166; }
+        .ts-vcard-owner { font-weight: 900; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .ts-vcard-quote { font-size: 0.86rem; color: #e2e8f0; font-weight: 700; line-height: 1.3; }
+        .ts-votes-pill { padding: 4px 10px; border-radius: 99px; background: rgba(255, 209, 102, 0.22); color: #ffd166; font-size: 0.8rem; }
+
+        /* Canlı Uçuşan Reaksiyon Emojileri */
+        #ts-reactions { position: absolute; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+        .ts-float-em {
+            position: absolute;
+            bottom: -40px;
+            font-size: clamp(2rem, 5vh, 3.2rem);
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+            animation: floatUp 2.6s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5) rotate(-10deg); opacity: 0; }
+            15% { opacity: 1; transform: translateY(-10vh) scale(1.15) rotate(8deg); }
+            100% { transform: translateY(-92vh) scale(0.95) rotate(-12deg); opacity: 0; }
+        }
+
+        /* ================= HİKAYE ATÖLYESİ — TELEFON ================= */
+        #p-step-story {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            background:
+                radial-gradient(circle at 20% 0%, rgba(255, 107, 157, 0.28), transparent 46%),
+                linear-gradient(160deg, #1b1336 0%, #0e1428 70%);
+            color: #fff;
+            overflow: hidden;
+        }
+        .ps-head {
+            flex: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 64px 8px 14px;
+            background: rgba(0, 0, 0, 0.35);
+            border-bottom: 1px solid rgba(255, 107, 157, 0.35);
+            font: 900 0.84rem 'Montserrat', sans-serif;
+        }
+        #ps-timer-bar { flex: none; height: 7px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+        #ps-timer-fill { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #ff6b9d, #ffd166); }
+        .ps-body {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 10px 12px 12px;
+            gap: 8px;
+            overflow-y: auto;
+            touch-action: pan-y;
+        }
+        .ps-body * { touch-action: pan-y; }
+        .ps-body button, .ps-body textarea { touch-action: manipulation; }
+
+        .ps-ref-box {
+            flex: none;
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: rgba(255, 209, 102, 0.14);
+            border: 1px solid rgba(255, 209, 102, 0.45);
+            text-align: center;
+        }
+        .ps-ref-box small { display: block; color: #fde68a; font: 900 0.66rem 'Montserrat', sans-serif; letter-spacing: 1.5px; margin-bottom: 3px; }
+        .ps-ref-box b { font-size: 1rem; line-height: 1.3; color: #fff; }
+        .ps-ref-img {
+            display: block;
+            margin: 4px auto 0;
+            max-width: 100%;
+            max-height: 36vh;
+            border-radius: 12px;
+            background: #fffdf7;
+            border: 3px solid #ffd166;
+        }
+
+        /* Yazma Paneli */
+        #ps-write-wrap { display: none; flex-direction: column; gap: 10px; flex: 1; justify-content: center; }
+        #ps-text {
+            width: 100%;
+            min-height: 92px;
+            padding: 14px;
+            border-radius: 16px;
+            border: 2px solid rgba(255, 107, 157, 0.55);
+            background: rgba(10, 11, 28, 0.9);
+            color: #fff;
+            font: 800 1.05rem 'Nunito', sans-serif;
+            resize: none;
+            outline: none;
+            -webkit-user-select: text;
+            user-select: text;
+        }
+        #ps-text:focus { border-color: #ffd166; box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.22); }
+        .ps-write-row { display: flex; gap: 8px; }
+        .ps-idea-btn {
+            padding: 13px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 209, 102, 0.55);
+            background: rgba(255, 209, 102, 0.16);
+            color: #fde68a;
+            font: 900 0.84rem 'Montserrat', sans-serif;
+        }
+        .ps-submit-btn {
+            flex: 1;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 0;
+            background: linear-gradient(135deg, #ff6b9d, #ffd166);
+            color: #160916;
+            font: 900 0.98rem 'Montserrat', sans-serif;
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.35);
+        }
+
+        /* Çizim Stüdyosu (Telefon) */
+        #ps-draw-wrap { display: none; flex-direction: column; gap: 7px; flex: 1; min-height: 0; }
+        .ps-canvas-box {
+            flex: 1;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 14px;
+            padding: 5px;
+            touch-action: none !important;
+        }
+        #ps-canvas {
+            max-width: 100%;
+            max-height: 100%;
+            aspect-ratio: 16 / 10;
+            background: #fffdf7;
+            border-radius: 10px;
+            border: 3px solid #ffd166;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            touch-action: none !important;
+            cursor: crosshair;
+        }
+        .ps-palette {
+            flex: none;
+            display: flex;
+            justify-content: space-between;
+            gap: 5px;
+            padding: 4px 2px;
+        }
+        .ps-col {
+            flex: 1;
+            max-width: 34px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            transition: transform 0.1s;
+        }
+        .ps-col.on { transform: scale(1.22); border: 3px solid #fff; box-shadow: 0 0 12px #fff; }
+        .ps-tools {
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: nowrap;
+        }
+        .ps-tool {
+            padding: 8px 10px;
+            border-radius: 11px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font: 900 0.82rem 'Montserrat', sans-serif;
+            min-width: 38px;
+            text-align: center;
+        }
+        .ps-tool.on { background: #ff6b9d; border-color: #fbcfe8; color: #160916; }
+        .ps-sizes { display: flex; gap: 5px; align-items: center; margin-right: auto; }
+        .ps-sz {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.08);
+            display: grid;
+            place-items: center;
+        }
+        .ps-sz i { display: block; border-radius: 50%; background: #fff; }
+        .ps-sz.on { border-color: #ffd166; background: rgba(255, 209, 102, 0.28); }
+
+        /* Bekleme / Gösterim Reaksiyon / Oylama (Telefon) */
+        #ps-wait-wrap, #ps-reveal-wrap, #ps-vote-wrap {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            text-align: center;
+            padding: 12px;
+        }
+        .ps-react-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        .ps-react-btn {
+            width: 62px;
+            height: 62px;
+            border-radius: 18px;
+            border: 2px solid rgba(255, 209, 102, 0.45);
+            background: rgba(25, 20, 52, 0.92);
+            font-size: 1.9rem;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+            transition: transform 0.08s;
+        }
+        .ps-react-btn:active { transform: scale(0.88); }
+        .ps-host-rev { display: none; flex-direction: column; gap: 9px; width: min(320px, 90vw); margin-top: 6px; }
+        .ps-host-rev button {
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 107, 157, 0.5);
+            background: rgba(25, 20, 52, 0.92);
+            color: #fff;
+            font: 900 0.92rem 'Montserrat', sans-serif;
+        }
+        .ps-host-rev button.primary { border: 0; background: linear-gradient(135deg, #ff6b9d, #ffd166); color: #160916; }
+        .ps-vote-list { display: flex; flex-direction: column; gap: 9px; width: min(350px, 94vw); }
+        .ps-vote-btn {
+            padding: 13px 16px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 209, 102, 0.4);
+            background: rgba(25, 20, 52, 0.92);
+            color: #fff;
+            text-align: left;
+            font: 800 0.9rem 'Montserrat', sans-serif;
+        }
+        .ps-vote-btn.picked { border-color: #4ade80; background: rgba(22, 163, 74, 0.28); }
+        .ps-vote-btn small { display: block; color: #cbd5e1; font-weight: 700; margin-top: 3px; font-family: 'Nunito', sans-serif; }
+
         /* Responsive Kurallar */
         @media (max-width: 1150px) {
             .hub-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2200,6 +2672,43 @@
             <div id="tq-board"></div>
         </div>
 
+        <!-- HİKAYE ATÖLYESİ (GARTIC PHONE) — TV -->
+        <div id="tv-story">
+            <div id="ts-reactions"></div>
+            <div class="ts-top">
+                <div class="ts-head-info">
+                    <div class="ts-mode-pill" id="ts-mode-pill">🎨 ÇİZ & TAHMİN ET</div>
+                    <div id="ts-title">TUR 1 / 4 · HİKAYEYİ BAŞLAT!</div>
+                </div>
+                <div id="ts-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"></circle><circle id="ts-arc" cx="50" cy="50" r="44"></circle></svg><span id="ts-sec">45</span></div>
+            </div>
+
+            <div id="ts-work">
+                <div class="ts-banner-card">
+                    <div class="ts-banner-ico" id="ts-work-ico">✍️</div>
+                    <div id="ts-prompt-msg">Herkes telefonundan komik bir cümle yazıyor...</div>
+                    <div id="ts-sub-msg">Hazır olunca GÖNDER tuşuna bas!</div>
+                </div>
+                <div id="ts-prog-bar"><div id="ts-prog-fill"></div></div>
+                <div id="ts-players"></div>
+            </div>
+
+            <div id="ts-reveal">
+                <div class="ts-book-tabs" id="ts-book-tabs"></div>
+                <div id="ts-feed"></div>
+                <div class="ts-reveal-bar">
+                    <button type="button" class="ts-ctrl-btn" id="ts-btn-auto">⏩ OTO OYNAT: KAPALI</button>
+                    <button type="button" class="ts-ctrl-btn primary" id="ts-btn-next">SONRAKİ SAHNE ▶</button>
+                    <button type="button" class="ts-ctrl-btn" id="ts-btn-skip">SONRAKİ ALBÜM ⏭</button>
+                </div>
+            </div>
+
+            <div id="ts-vote">
+                <div style="font-size:clamp(1.3rem,3vh,2.1rem);font-weight:900;color:#ffd166;">🏆 EN KOMİK HİKAYEYİ OYLAYIN!</div>
+                <div class="ts-vote-grid" id="ts-vote-grid"></div>
+            </div>
+        </div>
+
         <div id="three-canvas-wrap"></div>
 
         <div id="tv-lobby">
@@ -2209,7 +2718,7 @@
                     <div class="pair-kicker">EKRAN HAZIR · OYUNCULARI BEKLİYOR</div>
                     <h1>Bu ekran<br>konsolun.<br><em>Telefonlar</em><br>kumandan.</h1>
                     <p>Herkes kendi telefonuyla katılır. Her oyuna özel tema, karakter/takım seçimi ve özel kumandalarla büyük ekranda oynayın.</p>
-                    <div class="pair-feature-row"><span>● KABLOSUZ</span><span>● 7 FARKLI OYUN</span><span>● ÖZEL KUMANDALAR</span></div>
+                    <div class="pair-feature-row"><span>● KABLOSUZ</span><span>● 8 FARKLI OYUN</span><span>● ÖZEL KUMANDALAR</span></div>
                 </aside>
                 <section class="pair-connect">
                     <div class="pair-connect-head"><div><small>OYUNCU BAĞLANTISI</small><h2>Telefonunla katıl</h2></div><span class="live-pill"><i></i> SİSTEM HAZIR</span></div>
@@ -2245,7 +2754,7 @@
         <div id="tv-game-hub">
             <div class="hub-topline">
                 <div class="pair-brand compact"><span class="pair-brand-mark">▣</span><span>KD<span>CONSOLE</span></span></div>
-                <div class="hub-top-meta"><span>OYUN KÜTÜPHANESİ</span><b>● 7 OYUN HAZIR</b></div>
+                <div class="hub-top-meta"><span>OYUN KÜTÜPHANESİ</span><b>● 8 OYUN HAZIR</b></div>
             </div>
             <div class="hub-intro">
                 <div>
@@ -2304,6 +2813,13 @@
                     <div class="hub-card-title">FUTBOL 3D</div>
                     <div class="hub-card-desc">10 milli takım, 11'e 11 stadyum futbolu. Tarafını seç, paslaş, şarjlı şutla gol at.</div>
                     <div class="hub-tag-row"><span class="hub-ctrl-pill">Stadyum 5 Tuş Pedi</span><span class="hub-ctrl-pill">Takım / CPU</span></div>
+                </div>
+
+                <div class="hub-card" data-idx="7">
+                    <i class="hub-shine"></i><span class="hub-sel">▶ SEÇİLİ</span><div class="hub-icon">🎨</div>
+                    <div class="hub-card-title">HİKAYE ATÖLYESİ</div>
+                    <div class="hub-card-desc">Gartic Phone tadında yaz-çiz-tahmin et zinciri veya ortak masal! Finalde TV'de albüm şovu.</div>
+                    <div class="hub-tag-row"><span class="hub-ctrl-pill">Çizim Tuvali + Yazı</span><span class="hub-ctrl-pill">Parti Hikayesi</span></div>
                 </div>
             </div>
         </div>
@@ -2515,6 +3031,80 @@
             <div id="qz-msg"></div>
         </div>
 
+        <!-- HİKAYE ATÖLYESİ TELEFON (YAZI + ÇİZİM STÜDYOSU + REAKSİYON + OYLAMA) -->
+        <div id="p-step-story">
+            <div class="ps-head">
+                <span id="ps-turn-lbl">🎨 TUR 1 / 4</span>
+                <span id="ps-sec-lbl" style="color:#ffd166">⏱ 45 sn</span>
+            </div>
+            <div id="ps-timer-bar"><i id="ps-timer-fill"></i></div>
+            <div class="ps-body">
+                <div class="ps-ref-box" id="ps-ref-box" style="display:none;">
+                    <small id="ps-ref-lbl">BUNU ÇİZ!</small>
+                    <b id="ps-ref-txt"></b>
+                    <img id="ps-ref-img" class="ps-ref-img" alt="" style="display:none;">
+                </div>
+
+                <!-- Yazma Ekranı -->
+                <div id="ps-write-wrap">
+                    <div id="ps-write-hint" style="font:900 .95rem 'Montserrat',sans-serif;text-align:center;color:#fde68a;">✍️ Komik bir cümle yaz!</div>
+                    <textarea id="ps-text" maxlength="120" placeholder="Örn: Kedi uzayda lahmacun yiyor..."></textarea>
+                    <div class="ps-write-row">
+                        <button type="button" class="ps-idea-btn" id="ps-idea-btn">🎲 FİKİR</button>
+                        <button type="button" class="ps-submit-btn" id="ps-send-text">GÖNDER ✔</button>
+                    </div>
+                </div>
+
+                <!-- Çizim Stüdyosu -->
+                <div id="ps-draw-wrap">
+                    <div class="ps-canvas-box">
+                        <canvas id="ps-canvas" width="640" height="400"></canvas>
+                    </div>
+                    <div class="ps-palette" id="ps-palette"></div>
+                    <div class="ps-tools">
+                        <div class="ps-sizes" id="ps-sizes"></div>
+                        <button type="button" class="ps-tool on" id="ps-t-pen" title="Kalem">✏️</button>
+                        <button type="button" class="ps-tool" id="ps-t-fill" title="Boya Kovası">🪣</button>
+                        <button type="button" class="ps-tool" id="ps-t-era" title="Silgi">⬜</button>
+                        <button type="button" class="ps-tool" id="ps-t-undo" title="Geri Al">↩️</button>
+                        <button type="button" class="ps-tool" id="ps-t-clr" title="Temizle">🗑️</button>
+                    </div>
+                    <button type="button" class="ps-submit-btn" id="ps-send-draw">ÇİZİMİ GÖNDER ✔</button>
+                </div>
+
+                <!-- Bekleme -->
+                <div id="ps-wait-wrap">
+                    <div style="font-size:3.2rem;">✨</div>
+                    <div style="font:900 1.25rem 'Montserrat',sans-serif;color:#86efac;">GÖNDERİLDİ!</div>
+                    <p id="ps-wait-sub" style="color:#cbd5e1;font-weight:700;font-size:.92rem;">Diğer oyuncuların bitirmesi bekleniyor...</p>
+                </div>
+
+                <!-- TV Gösterimi: Canlı Reaksiyon & Host Kontrolleri -->
+                <div id="ps-reveal-wrap">
+                    <div style="font:900 1.15rem 'Montserrat',sans-serif;color:#ffd166;">📺 TV'Yİ İZLE · REAKSİYON GÖNDER!</div>
+                    <div class="ps-react-row" id="ps-react-row">
+                        <button type="button" class="ps-react-btn" data-em="😂">😂</button>
+                        <button type="button" class="ps-react-btn" data-em="🔥">🔥</button>
+                        <button type="button" class="ps-react-btn" data-em="👏">👏</button>
+                        <button type="button" class="ps-react-btn" data-em="🤯">🤯</button>
+                        <button type="button" class="ps-react-btn" data-em="❤️">❤️</button>
+                    </div>
+                    <div class="ps-host-rev" id="ps-host-rev">
+                        <button type="button" class="primary" id="ps-rev-next">SONRAKİ SAHNE ▶</button>
+                        <button type="button" id="ps-rev-auto">⏩ OTO OYNAT AÇ/KAPA</button>
+                        <button type="button" id="ps-rev-skip">SONRAKİ ALBÜM ⏭</button>
+                    </div>
+                </div>
+
+                <!-- Oylama -->
+                <div id="ps-vote-wrap">
+                    <div style="font:900 1.15rem 'Montserrat',sans-serif;color:#ffd166;">🏆 EN KOMİK HİKAYEYE OY VER!</div>
+                    <div class="ps-vote-list" id="ps-vote-list"></div>
+                    <div id="ps-vote-msg" style="color:#86efac;font:800 .88rem 'Montserrat',sans-serif;"></div>
+                </div>
+            </div>
+        </div>
+
         <!-- TELEFON SONUÇ EKRANI -->
         <div id="p-step-results">
             <div class="pr-medal" id="pr-medal">🏆</div>
@@ -2560,7 +3150,7 @@
 
 <script>
 const TEAM_COLORS = ['#60a5fa', '#f87171', '#4ade80', '#fbbf24', '#c084fc', '#22d3ee'];
-const GAME_LIST = ['arena', 'race', 'bomb', 'volley', 'quiz', 'elden', 'futbol'];
+const GAME_LIST = ['arena', 'race', 'bomb', 'volley', 'quiz', 'elden', 'futbol', 'story'];
 
 const TANK_CLASSES = [
     { id: 'scout', name: 'İzci', ico: '⚡', desc: 'Çok hızlı, seri ateş', hp: 2, spd: 14.4, cd: 0.46, bSpd: 34, bounce: 1, shots: 1, bars: [['HIZ', 96], ['ATEŞ', 92], ['ZIRH', 48]] },
@@ -2583,6 +3173,39 @@ const ELDEN_CLASSES = [
 const FUTBOL_TEAMS = [
     ['Türkiye','🇹🇷',0xe30a17], ['Brezilya','🇧🇷',0xffdf00], ['Arjantin','🇦🇷',0x75aadb], ['Almanya','🇩🇪',0xf4f6ff], ['Fransa','🇫🇷',0x21307a],
     ['İspanya','🇪🇸',0xc60b1e], ['İtalya','🇮🇹',0x1a66cc], ['İngiltere','🏴󠁧󠁢󠁥󠁮󠁧󠁿',0xeef1f8], ['Portekiz','🇵🇹',0x046a38], ['Hollanda','🇳🇱',0xf36c21]
+];
+const STORY_AVATARS = ['🎨', '🦄', '🐙', '🧙', '🦖', '👽'];
+const STORY_PROMPTS = [
+    'Kedi uzay istasyonunda lahmacun yiyor', 'T-Rex trafiğe takılmış korna çalıyor', 'Penguen berberde bıyık kestiriyor',
+    'Babaanne kaykayla rampa atlıyor', 'Ahtapot aynı anda sekiz enstrüman çalıyor', 'Nasreddin Hoca roketle Ay\'a gidiyor',
+    'Köpekbalığı kolluk takıp yüzme dersi alıyor', 'Zürafa metroya sığmaya çalışıyor', 'Korsan papağanına satranç öğretiyor',
+    'Uzaylı İstanbul\'da simit satıyor', 'Robot çay demlerken elektrik çarpıyor', 'Ayı bisikletle pizza dağıtıyor',
+    'Tavuk astronot Mars\'ta piknik yapıyor', 'Süper kahraman çamaşır asıyor', 'Kardan adam sahilde güneşleniyor',
+    'Fil bale gösterisinde dans ediyor', 'Kaplumbağa Formula 1 arabası sürüyor', 'Ejderha doğum günü mumu yakıyor',
+    'Hayalet elektrik süpürgesinden korkuyor', 'Kaktüs sarılmak için kollarını açıyor', 'Panda karate yaparak karpuz kesiyor',
+    'Büyücü şapkasından dev tavşan çıkarıyor', 'Balık akvaryumdan kaçıp otobüse biniyor', 'Palyaço ciddi bir toplantı yönetiyor',
+    'Maymun selfie çekerken muzunu düşürüyor', 'Şövalye ejderhayla tavla oynuyor', 'Sincap dev fındığı sırtında taşıyor',
+    'Vampir sarımsaklı dürüm yiyip bayılıyor', 'İnek UFO tarafından kaçırılırken el sallıyor', 'Kurbağa kral tacıyla gitar çalıyor',
+    'Korsan gemisinde kediler isyan çıkarıyor', 'Kelebek halter kaldırıyor', 'Baykuş gözlük takıp kitap okuyor',
+    'Muz kabuğuna basıp uçan astronot', 'Timsah diş fırçalamayı öğreniyor', 'Şef robot makarnayı tavana fırlatıyor',
+    'Zombi çiçek bahçesi suluyor', 'Yarasa gündüz güneş gözlüğüyle geziyor', 'Kedi fareyle çay içip sohbet ediyor',
+    'Aşçı pizza hamurunu paraşüt yapıyor', 'Köpek bilgisayar başında kod yazıyor', 'Flamingo tek ayak üstünde uyuyakalıyor',
+    'Salyangoz hız cezası yiyor', 'Kral tahtında dondurma düşürüyor', 'Ninja sessizce patates kızartıyor',
+    'Ahtapot trafik polisliği yapıyor', 'Penguen çölde şemsiye arıyor', 'Kuzu kurtla saklambaç oynuyor'
+];
+const STORY_OPENERS = [
+    'Bir sabah uyandığımda yastığımın altında konuşan bir penguen buldum.',
+    'Mahallenin en gizemli bakkalı bana parlayan mor bir çaydanlık uzattı.',
+    'Otobüs şoförü yanlışlıkla zaman makinesi tuşuna bastı.',
+    'Kedimiz aniden takım elbise giyip evin yeni patronu olduğunu açıkladı.',
+    'Tatil için gittiğimiz adada bütün hindistancevizleri fısıldıyordu.',
+    'Uzaylılar dünyaya indi ama tek istedikleri sıcak bir simitti.',
+    'Buzdolabını açtığımda içeride minik bir krallık kurulduğunu gördüm.',
+    'Kütüphanedeki tozlu kitabı açınca içinden şaşkın bir ejderha fırladı.',
+    'Yıllardır aranan kayıp hazine meğer okul kantinindeymiş.',
+    'Bir anda yerçekimi kapandı ve bütün akşam yemeği tavana yapıştı.',
+    'Komşunun papağanı gizli ajan olduğunu itiraf etti.',
+    'Telefonuma gelecekten gelen tuhaf bir mesaj düştü.'
 ];
 
 const GAME_META = {
@@ -2648,6 +3271,15 @@ const GAME_META = {
             { key: 'diff', label: 'CPU Zorluğu', values: ['Kolay', 'Normal', 'Zor'], def: 1 },
             { key: 'cam', label: 'Kamera Açısı', values: ['TV', 'Yakın', 'Taktik'], def: 0 }
         ]
+    },
+    story: {
+        name: 'HİKAYE ATÖLYESİ', ico: '🎨', sub: 'Gartic Phone Tarzı Çiz & Hikaye Zinciri',
+        rules: '<b>Nasıl Oynanır?</b>Klasik modda cümle yaz → sıradaki çizsin → sonraki tahmin etsin! Zincirleme Masal\'da sadece son cümleyi görerek ortak hikaye yazın. Finalde tüm albümler TV\'de sahne sahne açılır ve oylanır!',
+        opts: [
+            { key: 'mode', label: 'Oyun Modu', values: ['🎨 Çiz & Tahmin Et', '📖 Zincirleme Masal', '🎭 Çizimli Masal'], def: 0 },
+            { key: 'length', label: 'Zincir Uzunluğu', values: ['Klasik (Kişi Sayısı)', 'Kısa (3 Tur)', 'Uzun (6 Tur)'], def: 0 },
+            { key: 'time', label: 'Tur Süresi', values: ['Rahat', 'Normal', 'Hızlı'], def: 1 }
+        ]
     }
 };
 
@@ -2709,7 +3341,7 @@ let padInput = freshPadInput();
 
 function showPhoneScreen(id) {
     setPhoneOrientation(id);
-    ['p-step-join', 'p-step-host-start', 'p-step-guest-wait', 'p-step-tv-remote', 'p-step-setup', 'p-step-controller', 'p-step-quiz', 'p-step-results'].forEach(s => {
+    ['p-step-join', 'p-step-host-start', 'p-step-guest-wait', 'p-step-tv-remote', 'p-step-setup', 'p-step-controller', 'p-step-quiz', 'p-step-story', 'p-step-results'].forEach(s => {
         const el = document.getElementById(s);
         if (!el) return;
         if (s !== id) el.style.display = 'none';
@@ -2753,6 +3385,9 @@ function openGameScreen(mode) {
     if (mode === 'quiz') {
         quizReset();
         showPhoneScreen('p-step-quiz');
+    } else if (mode === 'story') {
+        StoryPad.reset();
+        showPhoneScreen('p-step-story');
     } else {
         morphControllerForGame(mode);
         showPhoneScreen('p-step-controller');
@@ -2855,6 +3490,13 @@ function renderPhoneSetup(st) {
             <button type="button" class="p-team-card ${pk.team === 1 ? 'picked' : ''}" data-pick-k="team" data-pick-v="1">
                 <span style="font-size:2.1rem">${aT[1]}</span><span>${aT[0]}</span><small style="color:#fde68a">Deplasman · ${c1} Oyuncu</small></button>
         </div>`;
+    } else if (g === 'story') {
+        html += `<div class="p-sec-label">🎨 ÇİZER / YAZAR ROZETİN</div><div class="p-choice-grid cols-3">`;
+        STORY_AVATARS.forEach((av, i) => {
+            html += `<button type="button" class="p-choice-card ${(pk.storyAvatar ?? 0) === i ? 'picked' : ''}" data-pick-k="storyAvatar" data-pick-v="${i}" style="align-items:center;justify-content:center;padding:14px">
+                <span style="font-size:2rem">${av}</span></button>`;
+        });
+        html += `</div>`;
     }
 
     personal.innerHTML = html;
@@ -2977,6 +3619,350 @@ function bindQuizButtons() {
     });
 }
 
+/* ---- HİKAYE ATÖLYESİ (GARTIC PHONE): telefon çizim stüdyosu, yazı, reaksiyon, oylama ---- */
+const StoryPad = (() => {
+    const COLORS = ['#111827', '#ef4444', '#f97316', '#facc15', '#22c55e', '#06b6d4', '#3b82f6', '#a855f7', '#ec4899', '#92400e'];
+    const SIZES = [4, 10, 20, 36];
+    const PAPER = '#fffdf7';
+    let cv, ctx, col = COLORS[0], sz = SIZES[1], tool = 'pen';
+    let drawing = false, drawPid = null, lx = 0, ly = 0, undoStack = [], bound = false;
+    let st = { turn: -1, kind: 'wait', submitted: false, mode: 0, voted: false };
+    let secInterval = 0, leftSec = 0;
+
+    const $ = id => document.getElementById(id);
+
+    function showPanel(which) {
+        ['ps-write-wrap', 'ps-draw-wrap', 'ps-wait-wrap', 'ps-reveal-wrap', 'ps-vote-wrap'].forEach(id => {
+            const el = $(id);
+            if (el) el.style.display = id === which ? 'flex' : 'none';
+        });
+    }
+
+    function clearCanvas(saveUndo = false) {
+        if (!ctx) return;
+        if (saveUndo) pushUndo();
+        ctx.fillStyle = PAPER;
+        ctx.fillRect(0, 0, cv.width, cv.height);
+    }
+
+    function pushUndo() {
+        if (!ctx) return;
+        try {
+            undoStack.push(ctx.getImageData(0, 0, cv.width, cv.height));
+            if (undoStack.length > 15) undoStack.shift();
+        } catch (_) {}
+    }
+
+    function hexToRgba(hex) {
+        const n = parseInt(hex.slice(1), 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255, 255];
+    }
+
+    function floodFill(sx, sy, hex) {
+        const W = cv.width, H = cv.height;
+        const x0 = Math.max(0, Math.min(W - 1, Math.round(sx)));
+        const y0 = Math.max(0, Math.min(H - 1, Math.round(sy)));
+        const img = ctx.getImageData(0, 0, W, H);
+        const d = img.data;
+        const idx0 = (y0 * W + x0) * 4;
+        const sr = d[idx0], sg = d[idx0 + 1], sb = d[idx0 + 2];
+        const [tr, tg, tb] = hexToRgba(hex);
+        if (Math.abs(sr - tr) + Math.abs(sg - tg) + Math.abs(sb - tb) < 12) return;
+        const match = i => Math.abs(d[i] - sr) + Math.abs(d[i + 1] - sg) + Math.abs(d[i + 2] - sb) < 42;
+        const stack = [x0, y0];
+        const seen = new Uint8Array(W * H);
+        while (stack.length) {
+            const y = stack.pop(), x = stack.pop();
+            let lx = x;
+            while (lx >= 0 && !seen[y * W + lx] && match((y * W + lx) * 4)) lx--;
+            lx++;
+            let spanUp = false, spanDown = false;
+            while (lx < W && !seen[y * W + lx] && match((y * W + lx) * 4)) {
+                const p = y * W + lx, pi = p * 4;
+                seen[p] = 1;
+                d[pi] = tr; d[pi + 1] = tg; d[pi + 2] = tb; d[pi + 3] = 255;
+                if (y > 0) {
+                    const up = !seen[(y - 1) * W + lx] && match(((y - 1) * W + lx) * 4);
+                    if (!spanUp && up) { stack.push(lx, y - 1); spanUp = true; }
+                    else if (spanUp && !up) spanUp = false;
+                }
+                if (y < H - 1) {
+                    const dn = !seen[(y + 1) * W + lx] && match(((y + 1) * W + lx) * 4);
+                    if (!spanDown && dn) { stack.push(lx, y + 1); spanDown = true; }
+                    else if (spanDown && !dn) spanDown = false;
+                }
+                lx++;
+            }
+        }
+        ctx.putImageData(img, 0, 0);
+    }
+
+    function getPt(e) {
+        const r = cv.getBoundingClientRect();
+        return [(e.clientX - r.left) * (cv.width / r.width), (e.clientY - r.top) * (cv.height / r.height)];
+    }
+
+    function setTool(t) {
+        tool = t;
+        ['pen', 'fill', 'era'].forEach(k => $('ps-t-' + k)?.classList.toggle('on', k === t));
+    }
+
+    function exportImg() {
+        let data = '';
+        try { data = cv.toDataURL('image/webp', 0.65); } catch (_) {}
+        if (!data || data.startsWith('data:image/png') || data.length > 72000) {
+            data = cv.toDataURL('image/jpeg', 0.62);
+        }
+        return data;
+    }
+
+    function startTimer(left, limit) {
+        clearInterval(secInterval);
+        leftSec = Math.max(0, Math.ceil(left || 0));
+        $('ps-sec-lbl').textContent = left > 0 ? `⏱ ${leftSec} sn` : '';
+        const fill = $('ps-timer-fill');
+        fill.style.transition = 'none';
+        fill.style.width = (limit > 0 && left > 0 ? Math.min(100, (left / limit) * 100) : 0) + '%';
+        if (left > 0 && limit > 0) {
+            void fill.offsetWidth;
+            fill.style.transition = `width ${left}s linear`;
+            fill.style.width = '0%';
+            secInterval = setInterval(() => {
+                leftSec = Math.max(0, leftSec - 1);
+                $('ps-sec-lbl').textContent = `⏱ ${leftSec} sn`;
+                if (leftSec <= 0) clearInterval(secInterval);
+            }, 1000);
+        }
+    }
+
+    function randomPrompt(mode) {
+        const list = mode === 1 ? STORY_OPENERS : STORY_PROMPTS;
+        return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function submitText(force = false) {
+        if (st.submitted || !hostConn || !hostConn.open) return;
+        let text = ($('ps-text').value || '').trim();
+        if (!text) {
+            if (!force) {
+                text = randomPrompt(st.mode);
+                $('ps-text').value = text;
+            } else {
+                text = randomPrompt(st.mode);
+            }
+        }
+        st.submitted = true;
+        hostConn.send({ type: 'story_submit', turn: st.turn, kind: 'text', data: text.slice(0, 140) });
+        $('ps-ref-box').style.display = 'none';
+        $('ps-wait-sub').textContent = 'Harika! Diğer oyuncuların bitirmesi bekleniyor...';
+        showPanel('ps-wait-wrap');
+        if (vibOn && navigator.vibrate) navigator.vibrate(25);
+    }
+
+    function submitDraw() {
+        if (st.submitted || !hostConn || !hostConn.open) return;
+        st.submitted = true;
+        const img = exportImg();
+        hostConn.send({ type: 'story_submit', turn: st.turn, kind: 'draw', data: img });
+        $('ps-ref-box').style.display = 'none';
+        $('ps-wait-sub').textContent = 'Sanat eserin gönderildi! Diğerleri bekleniyor...';
+        showPanel('ps-wait-wrap');
+        if (vibOn && navigator.vibrate) navigator.vibrate(30);
+    }
+
+    function bind() {
+        if (bound) return;
+        bound = true;
+        cv = $('ps-canvas');
+        ctx = cv.getContext('2d', { willReadFrequently: true });
+        clearCanvas(false);
+
+        // Renk paleti
+        const pal = $('ps-palette');
+        pal.innerHTML = COLORS.map((c, i) => `<button type="button" class="ps-col ${i === 0 ? 'on' : ''}" data-c="${c}" style="background:${c}"></button>`).join('');
+        pal.querySelectorAll('.ps-col').forEach(b => {
+            b.onclick = () => {
+                col = b.dataset.c;
+                if (tool === 'era') setTool('pen');
+                pal.querySelectorAll('.ps-col').forEach(x => x.classList.toggle('on', x === b));
+            };
+        });
+
+        // Fırça boyutları
+        const szBox = $('ps-sizes');
+        szBox.innerHTML = SIZES.map((s, i) => `<button type="button" class="ps-sz ${i === 1 ? 'on' : ''}" data-s="${s}"><i style="width:${Math.min(18, Math.max(4, s * 0.52))}px;height:${Math.min(18, Math.max(4, s * 0.52))}px"></i></button>`).join('');
+        szBox.querySelectorAll('.ps-sz').forEach(b => {
+            b.onclick = () => {
+                sz = +b.dataset.s;
+                szBox.querySelectorAll('.ps-sz').forEach(x => x.classList.toggle('on', x === b));
+            };
+        });
+
+        $('ps-t-pen').onclick = () => setTool('pen');
+        $('ps-t-fill').onclick = () => setTool('fill');
+        $('ps-t-era').onclick = () => setTool('era');
+        $('ps-t-undo').onclick = () => { if (undoStack.length) ctx.putImageData(undoStack.pop(), 0, 0); };
+        $('ps-t-clr').onclick = () => clearCanvas(true);
+
+        cv.addEventListener('pointerdown', e => {
+            e.preventDefault();
+            if (drawPid !== null) return;
+            drawPid = e.pointerId;
+            try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+            const [x, y] = getPt(e);
+            pushUndo();
+            if (tool === 'fill') {
+                floodFill(x, y, col);
+                drawPid = null;
+                return;
+            }
+            drawing = true; lx = x; ly = y;
+            ctx.beginPath();
+            ctx.fillStyle = tool === 'era' ? PAPER : col;
+            ctx.arc(x, y, (tool === 'era' ? sz * 1.4 : sz) / 2, 0, Math.PI * 2);
+            ctx.fill();
+        });
+        cv.addEventListener('pointermove', e => {
+            if (!drawing || e.pointerId !== drawPid) return;
+            e.preventDefault();
+            const [x, y] = getPt(e);
+            ctx.beginPath();
+            ctx.strokeStyle = tool === 'era' ? PAPER : col;
+            ctx.lineWidth = tool === 'era' ? sz * 1.4 : sz;
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            ctx.moveTo(lx, ly); ctx.lineTo(x, y); ctx.stroke();
+            lx = x; ly = y;
+        });
+        const endDraw = e => { if (e.pointerId === drawPid) { drawing = false; drawPid = null; } };
+        cv.addEventListener('pointerup', endDraw);
+        cv.addEventListener('pointercancel', endDraw);
+
+        $('ps-idea-btn').onclick = () => { $('ps-text').value = randomPrompt(st.mode); if (vibOn && navigator.vibrate) navigator.vibrate(12); };
+        $('ps-send-text').onclick = () => submitText(false);
+        $('ps-send-draw').onclick = () => submitDraw();
+
+        // Gösterim reaksiyonları ve host kontrolleri
+        $('ps-react-row').querySelectorAll('button').forEach(b => {
+            b.onclick = () => {
+                if (hostConn && hostConn.open) hostConn.send({ type: 'story_react', emoji: b.dataset.em });
+                if (vibOn && navigator.vibrate) navigator.vibrate(14);
+            };
+        });
+        $('ps-rev-next').onclick = () => { if (hostConn && hostConn.open) hostConn.send({ type: 'story_ctrl', cmd: 'next' }); };
+        $('ps-rev-auto').onclick = () => { if (hostConn && hostConn.open) hostConn.send({ type: 'story_ctrl', cmd: 'auto' }); };
+        $('ps-rev-skip').onclick = () => { if (hostConn && hostConn.open) hostConn.send({ type: 'story_ctrl', cmd: 'skip' }); };
+    }
+
+    function reset() {
+        bind();
+        clearInterval(secInterval);
+        st = { turn: -1, kind: 'wait', submitted: false, mode: 0, voted: false };
+        undoStack = [];
+        clearCanvas(false);
+        $('ps-ref-box').style.display = 'none';
+        $('ps-turn-lbl').textContent = '🎨 HİKAYE HAZIRLANIYOR...';
+        $('ps-sec-lbl').textContent = '';
+        $('ps-wait-sub').textContent = 'Tur başlamak üzere...';
+        showPanel('ps-wait-wrap');
+    }
+
+    function onTurn(m) {
+        bind();
+        st = { turn: m.turn, kind: m.kind, submitted: false, mode: m.mode || 0, voted: false };
+        $('ps-turn-lbl').textContent = `🎨 TUR ${m.turn + 1} / ${m.total}`;
+        startTimer(m.left, m.limit);
+        const refBox = $('ps-ref-box'), refLbl = $('ps-ref-lbl'), refTxt = $('ps-ref-txt'), refImg = $('ps-ref-img');
+
+        if (m.kind === 'draw') {
+            refBox.style.display = 'block';
+            refLbl.textContent = '🎨 BUNU ÇİZ!';
+            refTxt.textContent = m.refText || '';
+            refTxt.style.display = 'block';
+            refImg.style.display = 'none';
+            undoStack = [];
+            clearCanvas(false);
+            setTool('pen');
+            showPanel('ps-draw-wrap');
+        } else {
+            $('ps-text').value = '';
+            if (m.refImg) {
+                refBox.style.display = 'block';
+                refLbl.textContent = m.kind === 'story_next' ? '🎭 ÇİZİME BAK · HİKAYEYİ DEVAM ETTİR!' : '🔍 BU ÇİZİM NE ANLATIYOR?';
+                refTxt.style.display = 'none';
+                refImg.src = m.refImg;
+                refImg.style.display = 'block';
+                $('ps-write-hint').textContent = m.kind === 'story_next' ? '✍️ Sonra ne oldu? Sıradaki sahneyi yaz!' : '✍️ Çizimi tek cümlede tahmin et!';
+                $('ps-text').placeholder = m.kind === 'story_next' ? 'Ve tam o sırada...' : 'Bence bu çizim...';
+                $('ps-idea-btn').style.display = 'none';
+            } else if (m.refText) {
+                refBox.style.display = 'block';
+                refLbl.textContent = '📖 ÖNCEKİ CÜMLE';
+                refTxt.textContent = m.refText;
+                refTxt.style.display = 'block';
+                refImg.style.display = 'none';
+                $('ps-write-hint').textContent = '✍️ Hikayeyi 1 cümleyle devam ettir!';
+                $('ps-text').placeholder = 'Devamını sen uydur...';
+                $('ps-idea-btn').style.display = 'none';
+            } else {
+                refBox.style.display = 'none';
+                $('ps-write-hint').textContent = m.mode === 1 ? '📖 Masalın ilk cümlesini yaz!' : '✍️ Çizilmesi komik bir cümle yaz!';
+                $('ps-text').placeholder = m.mode === 1 ? 'Bir sabah uyandığımda...' : 'Örn: Kedi uzayda lahmacun yiyor...';
+                $('ps-idea-btn').style.display = 'inline-block';
+            }
+            showPanel('ps-write-wrap');
+        }
+        if (vibOn && navigator.vibrate) navigator.vibrate(40);
+    }
+
+    function onForceSubmit() {
+        if (st.submitted) return;
+        if (st.kind === 'draw') submitDraw();
+        else if (st.kind !== 'wait') submitText(true);
+    }
+
+    function onReveal(m) {
+        bind();
+        clearInterval(secInterval);
+        $('ps-ref-box').style.display = 'none';
+        $('ps-turn-lbl').textContent = `📺 ALBÜM ${m.bookIdx + 1} / ${m.bookTotal}`;
+        $('ps-sec-lbl').textContent = m.ownerName || '';
+        $('ps-timer-fill').style.transition = 'none';
+        $('ps-timer-fill').style.width = '100%';
+        $('ps-host-rev').style.display = isHost ? 'flex' : 'none';
+        const autoBtn = $('ps-rev-auto');
+        if (autoBtn) autoBtn.textContent = '⏩ OTO OYNAT: ' + (m.auto ? 'AÇIK' : 'KAPALI');
+        showPanel('ps-reveal-wrap');
+    }
+
+    function onVote(m) {
+        bind();
+        st.voted = false;
+        $('ps-ref-box').style.display = 'none';
+        $('ps-turn-lbl').textContent = '🏆 FİNAL OYLAMASI';
+        startTimer(m.left, m.limit);
+        const list = $('ps-vote-list');
+        $('ps-vote-msg').textContent = '';
+        list.innerHTML = (m.books || []).map((b, i) => `
+            <button type="button" class="ps-vote-btn" data-bi="${i}" ${b.ownerId === myPeerId && m.books.length > 1 ? 'disabled style="opacity:.45"' : ''}>
+                ${b.avatar || '🎨'} <b>${b.ownerName}'in Hikayesi</b> ${b.ownerId === myPeerId ? '(Senin)' : ''}
+                <small>"${b.opening || '...'}"</small>
+            </button>`).join('');
+        list.querySelectorAll('button:not(:disabled)').forEach(btn => {
+            btn.onclick = () => {
+                if (st.voted || !hostConn || !hostConn.open) return;
+                st.voted = true;
+                list.querySelectorAll('button').forEach(x => { x.disabled = true; x.classList.toggle('picked', x === btn); });
+                hostConn.send({ type: 'story_vote', bookIdx: +btn.dataset.bi });
+                $('ps-vote-msg').textContent = 'Oyun kaydedildi ✔';
+                if (vibOn && navigator.vibrate) navigator.vibrate(25);
+            };
+        });
+        showPanel('ps-vote-wrap');
+    }
+
+    return { bind, reset, onTurn, onForceSubmit, onReveal, onVote };
+})();
+
 function initPhoneMenu() {
     document.getElementById('phone-view').insertAdjacentHTML('beforeend', `<button id="m-open">☰</button><div id="m-box">
         <button data-a="close">⬅ Geri dön</button><button data-a="setup" class="h">⚙️ Oyun ön menüsü</button>
@@ -3007,6 +3993,7 @@ function initPhoneApp() {
     initPhoneMenu();
     initPlayerPanel();
     bindQuizButtons();
+    StoryPad.bind();
     bindHostRemoteButtons();
     bindDynamicGamepadControls();
     bindSetupAndResultsButtons();
@@ -3146,6 +4133,10 @@ function connectPhoneToTV(code) {
                     if (quizSt.elim.includes(i)) { b.disabled = true; b.classList.add('elim'); }
                 });
             }
+            if (msg.type === 'story_turn') StoryPad.onTurn(msg);
+            if (msg.type === 'story_force_submit') StoryPad.onForceSubmit();
+            if (msg.type === 'story_reveal') StoryPad.onReveal(msg);
+            if (msg.type === 'story_vote_open') StoryPad.onVote(msg);
         });
 
         hostConn.on('close', () => { if (!wasKicked) location.reload(); });
@@ -3833,7 +4824,7 @@ function buildDaylightWorld(mode) {
 
     if (mode === 'race') {
         buildTrack(map);
-    } else if (mode === 'volley' || mode === 'quiz' || mode === 'elden' || mode === 'futbol') {
+    } else if (mode === 'volley' || mode === 'quiz' || mode === 'elden' || mode === 'futbol' || mode === 'story') {
         // Kendi render katmanlarını kullanır
     } else if (map) {
         const [, color, walls, waterCol = '#0284c7', trimCol = '#d6d3d1'] = map;
@@ -6282,6 +7273,425 @@ Pirinç ve deniz ürünleriyle yapılan İspanyol yemeği hangisidir?|Paella|Ris
     return { setup, show, step, answer, joker, sync };
 })();
 
+/* ==================== HİKAYE ATÖLYESİ (GARTIC PHONE — TV MOTORU) ==================== */
+MAPS.story = [['Hikaye Stüdyosu'], ['Hikaye Stüdyosu'], ['Hikaye Stüdyosu']];
+const Story = (() => {
+    const MODE_LABELS = ['🎨 ÇİZ & TAHMİN ET', '📖 ZİNCİRLEME MASAL', '🎭 ÇİZİMLİ MASAL'];
+    const V = { on: false };
+    const S = {
+        phase: 'idle', // 'idle' | 'work' | 'reveal' | 'vote' | 'done'
+        mode: 0, turn: 0, total: 4, limit: 35, left: 0, lastSec: -1,
+        forced: false, grace: 0, advanceDelay: 0,
+        order: [], books: [], done: new Set(), assign: new Map(),
+        bookIdx: 0, stepIdx: 0, auto: false, autoT: 0,
+        votes: new Map(), bound: false
+    };
+    const $ = id => document.getElementById(id);
+    const send = (p, m) => { if (p && p.conn && p.conn.open) p.conn.send(m); };
+    const shuf = a => { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.random() * i-- | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const esc = s => String(s || '').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+
+    function turnKind(t) {
+        if (t === 0) return 'write';
+        if (S.mode === 1) return 'continue';
+        if (S.mode === 2) return (t % 2 === 1) ? 'draw' : 'story_next';
+        return (t % 2 === 1) ? 'draw' : 'guess';
+    }
+
+    function turnLimit(kind) {
+        const tm = setupConfigs.story.time ?? 1;
+        const textT = [45, 35, 25][tm] || 35;
+        const drawT = [75, 60, 40][tm] || 60;
+        return kind === 'draw' ? drawT : textT;
+    }
+
+    function bindTVButtons() {
+        if (S.bound) return;
+        S.bound = true;
+        $('ts-btn-next').onclick = () => ctrl('next');
+        $('ts-btn-auto').onclick = () => ctrl('auto');
+        $('ts-btn-skip').onclick = () => ctrl('skip');
+    }
+
+    function show(on) {
+        V.on = !!on;
+        const el = $('tv-story');
+        if (el) el.classList.toggle('on', V.on);
+        if (!V.on) {
+            S.phase = 'idle';
+            if ($('ts-reactions')) $('ts-reactions').innerHTML = '';
+        }
+    }
+
+    function setSection(which) {
+        $('ts-work').style.display = which === 'work' ? 'flex' : 'none';
+        $('ts-reveal').style.display = which === 'reveal' ? 'flex' : 'none';
+        $('ts-vote').style.display = which === 'vote' ? 'flex' : 'none';
+        $('ts-ring').style.display = (which === 'work' || which === 'vote') ? 'block' : 'none';
+    }
+
+    function updateRing(force) {
+        const s = Math.ceil(Math.max(S.left, 0));
+        if (force || s !== S.lastSec) {
+            if (!force && (S.phase === 'work' || S.phase === 'vote') && s <= 5 && s > 0) beep(880, 880, 0.05, 'square', 0.04);
+            S.lastSec = s;
+            $('ts-sec').textContent = s;
+        }
+        $('ts-arc').style.strokeDashoffset = 276.5 * (1 - Math.max(S.left, 0) / Math.max(1, S.limit));
+        $('ts-ring').classList.toggle('low', S.left < 6);
+    }
+
+    function setup() {
+        bindTVButtons();
+        const cfg = setupConfigs.story;
+        S.mode = cfg.mode ?? 0;
+        S.order = shuf([...players.keys()]);
+        S.books = S.order.map(id => {
+            const p = players.get(id);
+            p.score = 0;
+            return {
+                ownerId: id, ownerName: p.name, ownerColor: p.color,
+                avatar: STORY_AVATARS[p.pick?.storyAvatar ?? 0] || '🎨',
+                entries: [], votes: 0, reactions: 0
+            };
+        });
+        const lenOpt = cfg.length ?? 0;
+        const n = S.order.length;
+        S.total = lenOpt === 1 ? 3 : lenOpt === 2 ? 6 : (n < 3 ? 4 : Math.min(6, n));
+        S.turn = -1;
+        S.auto = false;
+        $('ts-mode-pill').textContent = MODE_LABELS[S.mode] || MODE_LABELS[0];
+        show(true);
+
+        if (n === 0) {
+            S.phase = 'idle';
+            setSection('work');
+            $('ts-title').textContent = 'OYUNCU BEKLENİYOR';
+            $('ts-work-ico').textContent = '📱';
+            $('ts-prompt-msg').textContent = 'Başlamak için en az 1 telefon bağlanmalı!';
+            $('ts-sub-msg').textContent = 'Telefonlar bağlandıktan sonra Ön Menüden maçı başlatın.';
+            $('ts-players').innerHTML = '';
+            $('ts-prog-fill').style.width = '0%';
+            return;
+        }
+        startTurn(0);
+    }
+
+    function renderWorkPlayers() {
+        const active = S.order.filter(id => players.has(id));
+        const doneCnt = active.filter(id => S.done.has(id)).length;
+        $('ts-prog-fill').style.width = (active.length ? (doneCnt / active.length) * 100 : 0) + '%';
+        const kind = turnKind(S.turn);
+        const verb = kind === 'draw' ? '✏️ Çiziyor...' : '⌨️ Yazıyor...';
+        $('ts-players').innerHTML = active.map(id => {
+            const p = players.get(id);
+            const av = STORY_AVATARS[p.pick?.storyAvatar ?? 0] || '🎨';
+            const ok = S.done.has(id);
+            return `<div class="ts-pcard ${ok ? 'done' : ''}" style="border-color:${ok ? '#4ade80' : p.color}">
+                <div class="av">${av}</div>
+                <div class="nm" style="color:${p.color}">${esc(p.name)}</div>
+                <div class="st">${ok ? '✔ HAZIR!' : verb}</div>
+            </div>`;
+        }).join('');
+    }
+
+    function startTurn(t) {
+        if (t >= S.total) { startReveal(); return; }
+        S.turn = t;
+        S.phase = 'work';
+        S.done = new Set();
+        S.assign = new Map();
+        S.forced = false;
+        S.grace = 0;
+        S.advanceDelay = 0;
+        const kind = turnKind(t);
+        S.limit = turnLimit(kind);
+        S.left = S.limit;
+        S.lastSec = -1;
+
+        setSection('work');
+        const info = {
+            write: ['✍️', `TUR ${t + 1} / ${S.total} · HİKAYEYİ BAŞLAT!`, S.mode === 1 ? 'Herkes kendi masalının ilk cümlesini yazıyor...' : 'Herkes telefonundan çizilmesi komik bir cümle yazıyor...'],
+            draw: ['🎨', `TUR ${t + 1} / ${S.total} · ÇİZİM ZAMANI!`, 'Gelen cümleyi en komik şekilde telefonuna çiz!'],
+            guess: ['🔍', `TUR ${t + 1} / ${S.total} · TAHMİN ET!`, 'Sana gelen çizime bak ve ne olduğunu tahmin et!'],
+            continue: ['📖', `TUR ${t + 1} / ${S.total} · DEVAM ETTİR!`, 'Sadece son cümleyi görerek masalı devam ettir!'],
+            story_next: ['🎭', `TUR ${t + 1} / ${S.total} · SONRA NE OLDU?`, 'Çizime bak ve hikayenin bir sonraki sahnesini yaz!']
+        }[kind];
+        $('ts-work-ico').textContent = info[0];
+        $('ts-title').textContent = info[1];
+        $('ts-prompt-msg').textContent = info[2];
+        $('ts-sub-msg').textContent = 'Bitirince telefonundaki GÖNDER tuşuna bas!';
+        updateRing(true);
+
+        const n = S.books.length;
+        S.order.forEach((id, i) => {
+            const p = players.get(id);
+            const bIdx = (i + t) % n;
+            S.assign.set(id, bIdx);
+            if (!p) return;
+            const prev = S.books[bIdx].entries[S.books[bIdx].entries.length - 1];
+            const msg = { type: 'story_turn', turn: t, total: S.total, kind, mode: S.mode, limit: S.limit, left: S.left };
+            if (prev) {
+                if (prev.kind === 'draw') msg.refImg = prev.data;
+                else msg.refText = prev.data;
+            }
+            send(p, msg);
+        });
+        renderWorkPlayers();
+        beep(520, 780, 0.14, 'triangle', 0.09);
+    }
+
+    function blankSketch(label) {
+        const c = document.createElement('canvas'); c.width = 480; c.height = 300;
+        const g = c.getContext('2d');
+        g.fillStyle = '#fffdf7'; g.fillRect(0, 0, 480, 300);
+        g.fillStyle = '#94a3b8'; g.font = '800 22px Montserrat, sans-serif'; g.textAlign = 'center';
+        g.fillText(label || '⏱ Süre doldu!', 240, 155);
+        return c.toDataURL('image/jpeg', 0.6);
+    }
+
+    function submit(p, msg) {
+        if (!V.on || S.phase !== 'work' || !p || msg.turn !== S.turn || S.done.has(p.peerId)) return;
+        const bIdx = S.assign.get(p.peerId);
+        if (bIdx === undefined) return;
+        const kind = turnKind(S.turn);
+        const isDraw = kind === 'draw';
+        const data = isDraw
+            ? (typeof msg.data === 'string' && msg.data.startsWith('data:image/') ? msg.data : blankSketch())
+            : String(msg.data || '').trim().slice(0, 140) || STORY_PROMPTS[Math.floor(Math.random() * STORY_PROMPTS.length)];
+        S.books[bIdx].entries.push({
+            turn: S.turn, kind: isDraw ? 'draw' : 'text', role: kind,
+            authorId: p.peerId, authorName: p.name, authorColor: p.color,
+            avatar: STORY_AVATARS[p.pick?.storyAvatar ?? 0] || '🎨',
+            data
+        });
+        p.score = (p.score || 0) + 100;
+        S.done.add(p.peerId);
+        beep(680, 920, 0.08, 'triangle', 0.06);
+        renderWorkPlayers();
+
+        const active = S.order.filter(id => players.has(id));
+        if (active.every(id => S.done.has(id))) S.advanceDelay = 0.65;
+    }
+
+    function finalizeMissingAndAdvance() {
+        const kind = turnKind(S.turn);
+        const isDraw = kind === 'draw';
+        S.order.forEach((id, i) => {
+            if (S.done.has(id)) return;
+            const bIdx = S.assign.get(id);
+            const p = players.get(id);
+            const name = p ? p.name : 'Gizemli Oyuncu';
+            const color = p ? p.color : '#94a3b8';
+            S.books[bIdx].entries.push({
+                turn: S.turn, kind: isDraw ? 'draw' : 'text', role: kind,
+                authorId: id, authorName: name, authorColor: color, avatar: '⏱',
+                data: isDraw ? blankSketch('⏱ Çizim yetişmedi!') : (S.mode === 1 ? '...ve o anda her şey bir anda sessizliğe gömüldü!' : STORY_PROMPTS[Math.floor(Math.random() * STORY_PROMPTS.length)])
+            });
+        });
+        startTurn(S.turn + 1);
+    }
+
+    /* ---- ALBÜM GÖSTERİMİ (BÜYÜK FİNAL) ---- */
+    function startReveal() {
+        S.phase = 'reveal';
+        S.bookIdx = 0;
+        S.stepIdx = -1;
+        S.auto = false;
+        S.autoT = 0;
+        setSection('reveal');
+        renderBookTabs();
+        openBook(0);
+    }
+
+    function renderBookTabs() {
+        $('ts-book-tabs').innerHTML = S.books.map((b, i) =>
+            `<button type="button" class="ts-btab ${i === S.bookIdx ? 'active' : ''}" data-bi="${i}">${b.avatar} ${esc(b.ownerName)}</button>`).join('');
+        $('ts-book-tabs').querySelectorAll('button').forEach(btn => {
+            btn.onclick = () => openBook(+btn.dataset.bi);
+        });
+    }
+
+    function broadcastRevealState() {
+        const b = S.books[S.bookIdx];
+        $('ts-btn-auto').classList.toggle('on', S.auto);
+        $('ts-btn-auto').textContent = '⏩ OTO OYNAT: ' + (S.auto ? 'AÇIK' : 'KAPALI');
+        const isLastStep = S.stepIdx >= b.entries.length - 1;
+        const isLastBook = S.bookIdx >= S.books.length - 1;
+        $('ts-btn-next').textContent = isLastStep ? (isLastBook ? (S.books.length >= 2 ? '🏆 OYLAMAYA GEÇ' : '🏆 SONUÇLAR') : 'SONRAKİ ALBÜM ▶') : 'SONRAKİ SAHNE ▶';
+        players.forEach(p => send(p, {
+            type: 'story_reveal', bookIdx: S.bookIdx, bookTotal: S.books.length,
+            ownerName: `${b.avatar} ${b.ownerName}'in Albümü`, auto: S.auto
+        }));
+    }
+
+    function openBook(idx) {
+        S.bookIdx = Math.max(0, Math.min(S.books.length - 1, idx));
+        S.stepIdx = -1;
+        const b = S.books[S.bookIdx];
+        $('ts-title').textContent = `📖 ALBÜM ${S.bookIdx + 1} / ${S.books.length} — ${b.ownerName.toUpperCase()}'İN HİKAYESİ`;
+        $('ts-feed').innerHTML = '';
+        renderBookTabs();
+        nextStep();
+    }
+
+    function appendStepCard(entry, idx) {
+        const feed = $('ts-feed');
+        const div = document.createElement('div');
+        div.className = 'ts-step ' + (idx % 2 === 0 ? 'left' : 'right');
+        const tagText = { write: '✍️ BAŞLATTI', draw: '🎨 ÇİZDİ', guess: '🔍 TAHMİN ETTİ', continue: '📖 DEVAM ETTİRDİ', story_next: '🎭 SONRAKİ SAHNE' }[entry.role] || '✨';
+        const content = entry.kind === 'draw'
+            ? `<div class="ts-art-frame"><img src="${entry.data}" alt="çizim"></div>`
+            : `<div class="ts-bubble">“${esc(entry.data)}”</div>`;
+        div.innerHTML = `<div class="ts-step-author" style="color:${entry.authorColor}"><span>${entry.avatar} ${esc(entry.authorName)}</span><span class="ts-step-tag">${tagText}</span></div>${content}`;
+        feed.appendChild(div);
+        requestAnimationFrame(() => { feed.scrollTo({ top: feed.scrollHeight, behavior: 'smooth' }); });
+    }
+
+    function nextStep() {
+        const b = S.books[S.bookIdx];
+        if (!b) return;
+        if (S.stepIdx + 1 < b.entries.length) {
+            S.stepIdx++;
+            appendStepCard(b.entries[S.stepIdx], S.stepIdx);
+            beep(S.stepIdx % 2 ? 620 : 480, S.stepIdx % 2 ? 920 : 720, 0.14, 'triangle', 0.09);
+            S.autoT = 3.6;
+            broadcastRevealState();
+        } else if (S.bookIdx + 1 < S.books.length) {
+            openBook(S.bookIdx + 1);
+        } else {
+            if (S.books.length >= 2) startVote();
+            else finish();
+        }
+    }
+
+    function ctrl(cmd) {
+        if (!V.on || S.phase !== 'reveal') return;
+        if (cmd === 'next') nextStep();
+        else if (cmd === 'auto') { S.auto = !S.auto; S.autoT = 2.4; broadcastRevealState(); }
+        else if (cmd === 'skip') {
+            if (S.bookIdx + 1 < S.books.length) openBook(S.bookIdx + 1);
+            else if (S.books.length >= 2) startVote();
+            else finish();
+        }
+    }
+
+    function react(p, emoji) {
+        if (!V.on || (S.phase !== 'reveal' && S.phase !== 'vote')) return;
+        const allowed = ['😂', '🔥', '👏', '🤯', '❤️'];
+        const em = allowed.includes(emoji) ? emoji : '😂';
+        const layer = $('ts-reactions');
+        if (layer && layer.children.length < 36) {
+            const sp = document.createElement('span');
+            sp.className = 'ts-float-em';
+            sp.textContent = em;
+            sp.style.left = (10 + Math.random() * 78) + '%';
+            layer.appendChild(sp);
+            setTimeout(() => sp.remove(), 2650);
+        }
+        if (S.phase === 'reveal') {
+            const b = S.books[S.bookIdx];
+            if (b) {
+                b.reactions++;
+                const curEntry = b.entries[S.stepIdx];
+                const target = players.get(curEntry?.authorId || b.ownerId);
+                if (target && target !== p) target.score = (target.score || 0) + 15;
+            }
+        }
+        beep(720 + Math.random() * 240, 1080, 0.06, 'sine', 0.04);
+    }
+
+    /* ---- FİNAL OYLAMASI ---- */
+    function startVote() {
+        S.phase = 'vote';
+        S.votes = new Map();
+        S.limit = 20; S.left = 20; S.lastSec = -1;
+        setSection('vote');
+        $('ts-title').textContent = '🏆 FİNAL OYLAMASI · EN KOMİK HİKAYE';
+        updateRing(true);
+        renderVoteCards();
+        const summary = S.books.map(b => ({
+            ownerId: b.ownerId, ownerName: b.ownerName, avatar: b.avatar,
+            opening: (b.entries.find(e => e.kind === 'text')?.data || '...').slice(0, 65)
+        }));
+        players.forEach(p => send(p, { type: 'story_vote_open', limit: S.limit, left: S.left, books: summary }));
+        [523, 659, 784].forEach((f, i) => setTimeout(() => beep(f, f, 0.18, 'triangle', 0.09), i * 110));
+    }
+
+    function renderVoteCards() {
+        $('ts-vote-grid').innerHTML = S.books.map(b => {
+            const firstText = b.entries.find(e => e.kind === 'text')?.data || '';
+            const firstDraw = b.entries.find(e => e.kind === 'draw')?.data || '';
+            return `<div class="ts-vcard" style="border-color:${b.ownerColor}">
+                <div class="ts-vcard-owner" style="color:${b.ownerColor}"><span>${b.avatar} ${esc(b.ownerName)}</span><span class="ts-votes-pill">🏆 ${b.votes} oy</span></div>
+                ${firstDraw ? `<img src="${firstDraw}" alt="">` : ''}
+                <div class="ts-vcard-quote">“${esc(firstText)}”</div>
+            </div>`;
+        }).join('');
+    }
+
+    function vote(p, bookIdx) {
+        if (!V.on || S.phase !== 'vote' || !p || S.votes.has(p.peerId)) return;
+        const b = S.books[bookIdx];
+        if (!b || (b.ownerId === p.peerId && S.books.length > 1)) return;
+        S.votes.set(p.peerId, bookIdx);
+        b.votes++;
+        const owner = players.get(b.ownerId);
+        if (owner) owner.score = (owner.score || 0) + 250;
+        beep(660, 990, 0.1, 'triangle', 0.08);
+        renderVoteCards();
+        if ([...players.keys()].every(id => S.votes.has(id))) S.left = Math.min(S.left, 1.4);
+    }
+
+    function finish() {
+        S.phase = 'done';
+        matchLeft = 0;
+    }
+
+    function step(dt) {
+        if (!V.on) return;
+        if (S.phase === 'work') {
+            if (S.advanceDelay > 0) {
+                S.advanceDelay -= dt;
+                if (S.advanceDelay <= 0) startTurn(S.turn + 1);
+                return;
+            }
+            if (!S.forced) {
+                S.left -= dt;
+                updateRing(false);
+                if (S.left <= 0) {
+                    S.forced = true; S.grace = 1.6;
+                    S.order.forEach(id => { if (!S.done.has(id)) send(players.get(id), { type: 'story_force_submit' }); });
+                }
+            } else {
+                S.grace -= dt;
+                if (S.grace <= 0) finalizeMissingAndAdvance();
+            }
+        } else if (S.phase === 'reveal' && S.auto) {
+            S.autoT -= dt;
+            if (S.autoT <= 0) nextStep();
+        } else if (S.phase === 'vote') {
+            S.left -= dt;
+            updateRing(false);
+            if (S.left <= 0) finish();
+        }
+    }
+
+    function sync(p) {
+        if (!V.on) return;
+        if (S.phase === 'work') {
+            renderWorkPlayers();
+            const active = S.order.filter(id => players.has(id));
+            if (active.length && active.every(id => S.done.has(id)) && S.advanceDelay <= 0) S.advanceDelay = 0.6;
+            if (p && !S.assign.has(p.peerId)) send(p, { type: 'story_reveal', bookIdx: 0, bookTotal: S.books.length, ownerName: 'İzleyici', auto: false });
+        } else if (S.phase === 'reveal' && p) {
+            broadcastRevealState();
+        }
+    }
+
+    return { setup, show, step, submit, ctrl, react, vote, sync };
+})();
+
 /* ==================== KÜL VADİSİ (4 SINIF, PARRY, SİLAH SANATI, İKSİR & BOSS RUSH) ==================== */
 MAPS.elden = [['Kül Vadisi'], ['Kül Vadisi'], ['Kül Vadisi']];
 const Elden = (() => {
@@ -7242,6 +8652,7 @@ function defaultPlayerPick(idx) {
         hat: idx % BOMB_HATS.length,
         acc: idx % VOLLEY_ACC.length,
         avatar: idx % QUIZ_AVATARS.length,
+        storyAvatar: idx % STORY_AVATARS.length,
         eldenClass: idx % ELDEN_CLASSES.length,
         team: idx % 2
     };
@@ -7252,6 +8663,7 @@ function stopAllSubGames() {
     Quiz.show(false);
     Elden.show(false);
     Futbol.show(false);
+    Story.show(false);
     clearBots();
     clearTimeout(resultsTimer);
     countdownTimer = 0;
@@ -7442,6 +8854,10 @@ function renderTVSetup() {
                     const c = ELDEN_CLASSES[p.pick?.eldenClass ?? 0];
                     pickHtml = `${c.ico} <b>${c.name}</b> — ${c.desc}`;
                     stats = [`❤ ${c.hp}`, `💧 FP ${c.fp}`, `⚔️ ${c.dmg}`];
+                } else if (g === 'story') {
+                    const av = STORY_AVATARS[p.pick?.storyAvatar ?? 0] || '🎨';
+                    pickHtml = `${av} Hikaye Çizeri & Yazarı`;
+                    stats = ['✏️ Kalem', '🪣 Boya Kovası', '😂 Reaksiyon'];
                 }
                 return `<div class="setup-p-card ${p.ready ? 'ready' : ''}">
                     <div class="setup-p-top">
@@ -7465,7 +8881,7 @@ function startMatchFromSetup() {
         else mapIndex = (cfg.map - 1) % 3;
     }
     launchSelectedGame();
-    if (MAPS[g] && MAPS[g][mapIndex] && g !== 'quiz' && g !== 'elden' && g !== 'futbol') {
+    if (MAPS[g] && MAPS[g][mapIndex] && g !== 'quiz' && g !== 'elden' && g !== 'futbol' && g !== 'story') {
         toast('🗺️ ' + MAPS[g][mapIndex][0]);
     }
 }
@@ -7494,7 +8910,7 @@ function launchSelectedGame() {
         for (let i = 0; i < nBots; i++) spawnBot(i, 'bomb');
     }
 
-    matchLeft = { arena: 180, race: 420, bomb: 600, volley: 99999, quiz: 99999, elden: 99999, futbol: 99999 }[activeGameMode];
+    matchLeft = { arena: 180, race: 420, bomb: 600, volley: 99999, quiz: 99999, elden: 99999, futbol: 99999, story: 99999 }[activeGameMode];
     updateTimer();
     document.getElementById('tv-timer').style.display = (activeGameMode === 'arena' || activeGameMode === 'race') ? 'block' : 'none';
 
@@ -7528,6 +8944,7 @@ function launchSelectedGame() {
     if (activeGameMode === 'quiz') Quiz.setup(); else Quiz.show(false);
     if (activeGameMode === 'elden') Elden.setup(); else Elden.show(false);
     if (activeGameMode === 'futbol') Futbol.setup(); else Futbol.show(false);
+    if (activeGameMode === 'story') Story.setup(); else Story.show(false);
     rebuildSplitOverlays();
 }
 
@@ -7535,6 +8952,7 @@ function endMatch() {
     tvState = 'results';
     rebuildSplitOverlays();
     Quiz.show(false);
+    Story.show(false);
     showCountdownText('');
     document.getElementById('tv-timer').style.display = 'none';
     const fh = document.getElementById('bomb-fuse-hud'); if (fh) fh.style.display = 'none';
@@ -7548,6 +8966,7 @@ function endMatch() {
     else if (activeGameMode === 'futbol') heading = `⚽ ${Futbol.names[0]} ${Futbol.score[0]} - ${Futbol.score[1]} ${Futbol.names[1]}`;
     else if (activeGameMode === 'quiz') heading = '🧠 ZİRVE YARIŞMASI BİTTİ';
     else if (activeGameMode === 'elden') heading = '⚔️ KÜL VADİSİ SONUÇLARI';
+    else if (activeGameMode === 'story') heading = '🎨 HİKAYE ATÖLYESİ SONUÇLARI';
 
     const box = document.getElementById('tv-results');
     box.innerHTML = `<div class="res-title">${heading}</div><div class="res-sub">${sub}</div>
@@ -7627,6 +9046,7 @@ function registerPlayer(peerId, name, conn) {
 
     if (tvState === 'playing' && activeGameMode === 'volley') Volley.sync();
     if (tvState === 'playing' && activeGameMode === 'futbol') Futbol.sync();
+    if (tvState === 'playing' && activeGameMode === 'story') Story.sync();
     if (tvState === 'playing' && activeGameMode === 'race') gridStart(pObj, 0);
     if (tvState === 'playing' && activeGameMode === 'bomb') { pObj.out = true; mesh.visible = false; }
 
@@ -7640,6 +9060,7 @@ function registerPlayer(peerId, name, conn) {
     if (tvState === 'setup') broadcastSetupState();
     if (tvState === 'playing' && activeGameMode === 'quiz') Quiz.sync(pObj);
     if (tvState === 'playing' && activeGameMode === 'elden') Elden.sync();
+    if (tvState === 'playing' && activeGameMode === 'story') Story.sync(pObj);
     syncPlayersUI();
     if (tvState === 'playing') rebuildSplitOverlays();
 }
@@ -7652,6 +9073,7 @@ function unregisterPlayer(peerId) {
     if (tvState === 'playing' && activeGameMode === 'elden') Elden.sync();
     if (tvState === 'playing' && activeGameMode === 'volley') Volley.sync();
     if (tvState === 'playing' && activeGameMode === 'futbol') Futbol.sync();
+    if (tvState === 'playing' && activeGameMode === 'story') Story.sync();
 
     if (hostPeerId === peerId) {
         const next = players.values().next().value;
@@ -7690,7 +9112,7 @@ function rebuildSplitOverlays() {
     wrap.innerHTML = '';
     allActors().forEach(p => { p.tagEl = p.scoreEl = p.nitroEl = p.wrongEl = p.dot = null; });
     if (tvState !== 'playing') return;
-    if (activeGameMode === 'elden' || activeGameMode === 'quiz' || activeGameMode === 'futbol') return;
+    if (activeGameMode === 'elden' || activeGameMode === 'quiz' || activeGameMode === 'futbol' || activeGameMode === 'story') return;
 
     const humans = [...players.values()];
     const actors = allActors();
@@ -7879,6 +9301,14 @@ function initTVApp() {
                 Quiz.answer(players.get(conn.peer), msg.i);
             } else if (msg.type === 'quiz_joker') {
                 Quiz.joker(players.get(conn.peer), msg.kind);
+            } else if (msg.type === 'story_submit') {
+                Story.submit(players.get(conn.peer), msg);
+            } else if (msg.type === 'story_react') {
+                Story.react(players.get(conn.peer), msg.emoji);
+            } else if (msg.type === 'story_vote') {
+                Story.vote(players.get(conn.peer), msg.bookIdx);
+            } else if (msg.type === 'story_ctrl' && conn.peer === hostPeerId) {
+                Story.ctrl(msg.cmd);
             } else if (msg.type === 'kick' && conn.peer === hostPeerId) {
                 const target = players.get(msg.id);
                 if (target && target.peerId !== hostPeerId) {
@@ -7917,6 +9347,7 @@ function initTVApp() {
             else if (activeGameMode === 'quiz') Quiz.step(dt);
             else if (activeGameMode === 'elden') Elden.step(dt);
             else if (activeGameMode === 'futbol') Futbol.step(dt);
+            else if (activeGameMode === 'story') Story.step(dt);
             else stepTop(dt);
             syncPhoneHuds(dt);
             if (matchLeft <= 0) endMatch();
@@ -7939,7 +9370,7 @@ function initTVApp() {
         renderer.setScissorTest(true);
         renderer.shadowMap.needsUpdate = true;
 
-        if (activeGameMode === 'quiz' && tvState === 'playing') {
+        if ((activeGameMode === 'quiz' || activeGameMode === 'story') && tvState === 'playing') {
             // DOM katmanı
         } else if (activeGameMode === 'elden' && tvState === 'playing') {
             Elden.draw();
