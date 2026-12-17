@@ -134,17 +134,39 @@
             --gt-card: rgba(10, 42, 24, 0.9);
             --gt-glow: rgba(34, 197, 94, 0.38);
         }
-        [data-game-theme="story"] {
+        [data-game-theme="story_draw"] {
             --gt-primary: #ff6b9d;
             --gt-accent: #ffd166;
-            --gt-border: rgba(255, 107, 157, 0.45);
+            --gt-border: rgba(255, 107, 157, 0.48);
             --gt-bg:
-                radial-gradient(circle at 18% 12%, rgba(255, 107, 157, 0.25), transparent 40%),
+                radial-gradient(circle at 18% 12%, rgba(255, 107, 157, 0.28), transparent 42%),
                 radial-gradient(circle at 86% 88%, rgba(56, 189, 248, 0.22), transparent 44%),
-                radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-                linear-gradient(155deg, #1b1336 0%, #10152b 58%, #090d1b 100%);
-            --gt-card: rgba(25, 20, 52, 0.92);
-            --gt-glow: rgba(255, 107, 157, 0.38);
+                linear-gradient(155deg, #1d1438 0%, #10152b 58%, #090d1b 100%);
+            --gt-card: rgba(27, 20, 56, 0.92);
+            --gt-glow: rgba(255, 107, 157, 0.4);
+        }
+        [data-game-theme="story_text"] {
+            --gt-primary: #f59e0b;
+            --gt-accent: #fb7185;
+            --gt-border: rgba(245, 158, 11, 0.46);
+            --gt-bg:
+                radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.24), transparent 48%),
+                radial-gradient(ellipse at 12% 92%, rgba(190, 24, 93, 0.22), transparent 45%),
+                linear-gradient(160deg, #24131c 0%, #170d14 58%, #0b070a 100%);
+            --gt-card: rgba(38, 20, 29, 0.92);
+            --gt-glow: rgba(245, 158, 11, 0.38);
+        }
+        [data-game-theme="story_comic"] {
+            --gt-primary: #38bdf8;
+            --gt-accent: #f43f5e;
+            --gt-border: rgba(56, 189, 248, 0.48);
+            --gt-bg:
+                radial-gradient(circle at 80% 10%, rgba(244, 63, 94, 0.25), transparent 40%),
+                radial-gradient(circle at 15% 88%, rgba(56, 189, 248, 0.25), transparent 44%),
+                radial-gradient(rgba(255, 255, 255, 0.07) 1.5px, transparent 1.5px),
+                linear-gradient(155deg, #0d1d38 0%, #13112c 58%, #090916 100%);
+            --gt-card: rgba(16, 24, 52, 0.92);
+            --gt-glow: rgba(56, 189, 248, 0.4);
         }
 
         /* ================= TV / BÜYÜK EKRAN ================= */
@@ -686,7 +708,9 @@
         .hub-card[data-idx="4"]::before { background: radial-gradient(circle at 50% 30%, #fbbf24 0 10%, transparent 11%), linear-gradient(140deg, #312e81, #7c3aed 54%, #11112e); }
         .hub-card[data-idx="5"]::before { background: radial-gradient(circle at 70% 30%, #d4af37 0 8%, transparent 9%), linear-gradient(140deg, #4c1d95, #9f1239 54%, #140a1d); }
         .hub-card[data-idx="6"]::before { background: radial-gradient(circle at 74% 28%, #ffffff 0 7%, #111 7.5% 9%, transparent 9.5%), repeating-linear-gradient(90deg, #15803d 0 30px, #16a34a 30px 60px); }
-        .hub-card[data-idx="7"]::before { background: radial-gradient(circle at 72% 28%, #ffd166 0 10%, transparent 11%), radial-gradient(circle at 28% 22%, #38bdf8 0 8%, transparent 9%), linear-gradient(140deg, #9d174d, #6d28d9 54%, #1e1b4b); }
+        .hub-card[data-idx="7"]::before { background: radial-gradient(circle at 72% 28%, #ffd166 0 10%, transparent 11%), radial-gradient(circle at 28% 22%, #ff6b9d 0 8%, transparent 9%), linear-gradient(140deg, #9d174d, #6d28d9 54%, #1e1b4b); }
+        .hub-card[data-idx="8"]::before { background: radial-gradient(circle at 74% 26%, #fbbf24 0 10%, transparent 11%), linear-gradient(140deg, #7c2d12, #881337 54%, #1c0f15); }
+        .hub-card[data-idx="9"]::before { background: radial-gradient(circle at 72% 28%, #38bdf8 0 10%, transparent 11%), radial-gradient(circle at 26% 24%, #f43f5e 0 8%, transparent 9%), linear-gradient(140deg, #0369a1, #9f1239 54%, #0f172a); }
 
         .hub-cards.has-focus .hub-card:not(.focused) { opacity: 0.56; filter: saturate(0.6) brightness(0.84); transform: scale(0.96); }
         .hub-card.focused {
@@ -2171,10 +2195,7 @@
             flex-direction: column;
             gap: 14px;
             padding: 18px 28px 20px;
-            background:
-                radial-gradient(circle at 18% 12%, rgba(255, 107, 157, 0.24), transparent 42%),
-                radial-gradient(circle at 86% 88%, rgba(56, 189, 248, 0.2), transparent 44%),
-                linear-gradient(155deg, #1b1336 0%, #10152b 58%, #090d1b 100%);
+            background: var(--gt-bg);
             font-family: 'Montserrat', 'Nunito', sans-serif;
             color: #fff;
             overflow: hidden;
@@ -2415,9 +2436,7 @@
             width: 100%;
             height: 100%;
             flex-direction: column;
-            background:
-                radial-gradient(circle at 20% 0%, rgba(255, 107, 157, 0.28), transparent 46%),
-                linear-gradient(160deg, #1b1336 0%, #0e1428 70%);
+            background: var(--gt-bg);
             color: #fff;
             overflow: hidden;
         }
@@ -2620,6 +2639,69 @@
         }
         .ps-vote-btn.picked { border-color: #4ade80; background: rgba(22, 163, 74, 0.28); }
         .ps-vote-btn small { display: block; color: #cbd5e1; font-weight: 700; margin-top: 3px; font-family: 'Nunito', sans-serif; }
+        .ps-tool:disabled { opacity: 0.28; pointer-events: none; }
+        #ps-char-count { text-align: right; font: 800 0.72rem 'Montserrat', sans-serif; color: #94a3b8; margin-top: -6px; }
+        .ps-unsubmit-btn {
+            margin-top: 6px;
+            padding: 13px 22px;
+            border-radius: 14px;
+            border: 2px solid var(--gt-accent);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font: 900 0.88rem 'Montserrat', sans-serif;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            touch-action: manipulation;
+        }
+        .ps-unsubmit-btn:active { transform: scale(0.95); }
+
+        /* Çizgi Roman Şerit Düzeni (story_comic) & Kitap Sayfası (story_text) */
+        #ts-feed.comic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            align-content: start;
+            gap: 16px;
+            width: min(1240px, 100%);
+        }
+        .ts-comic-panel {
+            background: rgba(15, 20, 44, 0.94);
+            border: 3px solid var(--gt-primary);
+            border-radius: 18px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+            animation: storyPop 0.42s cubic-bezier(0.2, 1.3, 0.4, 1);
+        }
+        .ts-comic-num {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 7px;
+            background: var(--gt-accent);
+            color: #fff;
+            font: 900 0.72rem 'Montserrat', sans-serif;
+            margin-right: 6px;
+        }
+        .ts-book-page {
+            background: linear-gradient(160deg, rgba(45, 26, 32, 0.96), rgba(24, 14, 20, 0.98));
+            border: 2px solid rgba(245, 158, 11, 0.55);
+            border-radius: 22px;
+            padding: 20px 26px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+            line-height: 1.65;
+            font-size: clamp(1.1rem, 2.5vh, 1.5rem);
+            font-weight: 700;
+        }
+        .ts-book-line { display: inline; animation: storyPop 0.4s ease; }
+        .ts-book-author {
+            display: inline-block;
+            font: 900 0.72rem 'Montserrat', sans-serif;
+            padding: 2px 8px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 0 6px 0 2px;
+            vertical-align: middle;
+        }
 
         /* Responsive Kurallar */
         @media (max-width: 1150px) {
@@ -2718,7 +2800,7 @@
                     <div class="pair-kicker">EKRAN HAZIR · OYUNCULARI BEKLİYOR</div>
                     <h1>Bu ekran<br>konsolun.<br><em>Telefonlar</em><br>kumandan.</h1>
                     <p>Herkes kendi telefonuyla katılır. Her oyuna özel tema, karakter/takım seçimi ve özel kumandalarla büyük ekranda oynayın.</p>
-                    <div class="pair-feature-row"><span>● KABLOSUZ</span><span>● 8 FARKLI OYUN</span><span>● ÖZEL KUMANDALAR</span></div>
+                    <div class="pair-feature-row"><span>● KABLOSUZ</span><span>● 10 FARKLI OYUN</span><span>● ÖZEL KUMANDALAR</span></div>
                 </aside>
                 <section class="pair-connect">
                     <div class="pair-connect-head"><div><small>OYUNCU BAĞLANTISI</small><h2>Telefonunla katıl</h2></div><span class="live-pill"><i></i> SİSTEM HAZIR</span></div>
@@ -2754,7 +2836,7 @@
         <div id="tv-game-hub">
             <div class="hub-topline">
                 <div class="pair-brand compact"><span class="pair-brand-mark">▣</span><span>KD<span>CONSOLE</span></span></div>
-                <div class="hub-top-meta"><span>OYUN KÜTÜPHANESİ</span><b>● 8 OYUN HAZIR</b></div>
+                <div class="hub-top-meta"><span>OYUN KÜTÜPHANESİ</span><b>● 10 OYUN HAZIR</b></div>
             </div>
             <div class="hub-intro">
                 <div>
@@ -2817,9 +2899,23 @@
 
                 <div class="hub-card" data-idx="7">
                     <i class="hub-shine"></i><span class="hub-sel">▶ SEÇİLİ</span><div class="hub-icon">🎨</div>
-                    <div class="hub-card-title">HİKAYE ATÖLYESİ</div>
-                    <div class="hub-card-desc">Gartic Phone tadında yaz-çiz-tahmin et zinciri veya ortak masal! Finalde TV'de albüm şovu.</div>
-                    <div class="hub-tag-row"><span class="hub-ctrl-pill">Çizim Tuvali + Yazı</span><span class="hub-ctrl-pill">Parti Hikayesi</span></div>
+                    <div class="hub-card-title">ÇİZ & TAHMİN ET</div>
+                    <div class="hub-card-desc">Klasik Gartic Phone! Cümle yaz, sıradaki çizsin, sonraki tahmin etsin — finalde TV albüm şovu.</div>
+                    <div class="hub-tag-row"><span class="hub-ctrl-pill">Çizim Tuvali + Yazı</span><span class="hub-ctrl-pill">Klasik Zincir</span></div>
+                </div>
+
+                <div class="hub-card" data-idx="8">
+                    <i class="hub-shine"></i><span class="hub-sel">▶ SEÇİLİ</span><div class="hub-icon">📖</div>
+                    <div class="hub-card-title">ZİNCİRLEME MASAL</div>
+                    <div class="hub-card-desc">Yalnızca bir önceki cümleyi görerek ortak hikaye yazın! Komedi, gizem veya bilim kurgu.</div>
+                    <div class="hub-tag-row"><span class="hub-ctrl-pill">Ortak Yazarlık</span><span class="hub-ctrl-pill">Kitap Sunumu</span></div>
+                </div>
+
+                <div class="hub-card" data-idx="9">
+                    <i class="hub-shine"></i><span class="hub-sel">▶ SEÇİLİ</span><div class="hub-icon">🎭</div>
+                    <div class="hub-card-title">ÇİZİMLİ MASAL</div>
+                    <div class="hub-card-desc">Sahne yaz, çiz, çizime bakıp devamını getir! Ekipçe sıfırdan resimli çizgi roman yaratın.</div>
+                    <div class="hub-tag-row"><span class="hub-ctrl-pill">Çizgi Roman Şeridi</span><span class="hub-ctrl-pill">Yaz + Çiz</span></div>
                 </div>
             </div>
         </div>
@@ -3049,6 +3145,7 @@
                 <div id="ps-write-wrap">
                     <div id="ps-write-hint" style="font:900 .95rem 'Montserrat',sans-serif;text-align:center;color:#fde68a;">✍️ Komik bir cümle yaz!</div>
                     <textarea id="ps-text" maxlength="120" placeholder="Örn: Kedi uzayda lahmacun yiyor..."></textarea>
+                    <div id="ps-char-count">0 / 120</div>
                     <div class="ps-write-row">
                         <button type="button" class="ps-idea-btn" id="ps-idea-btn">🎲 FİKİR</button>
                         <button type="button" class="ps-submit-btn" id="ps-send-text">GÖNDER ✔</button>
@@ -3077,6 +3174,7 @@
                     <div style="font-size:3.2rem;">✨</div>
                     <div style="font:900 1.25rem 'Montserrat',sans-serif;color:#86efac;">GÖNDERİLDİ!</div>
                     <p id="ps-wait-sub" style="color:#cbd5e1;font-weight:700;font-size:.92rem;">Diğer oyuncuların bitirmesi bekleniyor...</p>
+                    <button type="button" class="ps-unsubmit-btn" id="ps-unsubmit-btn">↩️ GERİ ÇEK VE DÜZELT</button>
                 </div>
 
                 <!-- TV Gösterimi: Canlı Reaksiyon & Host Kontrolleri -->
@@ -3150,7 +3248,8 @@
 
 <script>
 const TEAM_COLORS = ['#60a5fa', '#f87171', '#4ade80', '#fbbf24', '#c084fc', '#22d3ee'];
-const GAME_LIST = ['arena', 'race', 'bomb', 'volley', 'quiz', 'elden', 'futbol', 'story'];
+const GAME_LIST = ['arena', 'race', 'bomb', 'volley', 'quiz', 'elden', 'futbol', 'story_draw', 'story_text', 'story_comic'];
+const isStoryGame = g => g === 'story_draw' || g === 'story_text' || g === 'story_comic';
 
 const TANK_CLASSES = [
     { id: 'scout', name: 'İzci', ico: '⚡', desc: 'Çok hızlı, seri ateş', hp: 2, spd: 14.4, cd: 0.46, bSpd: 34, bounce: 1, shots: 1, bars: [['HIZ', 96], ['ATEŞ', 92], ['ZIRH', 48]] },
@@ -3204,8 +3303,34 @@ const STORY_OPENERS = [
     'Kütüphanedeki tozlu kitabı açınca içinden şaşkın bir ejderha fırladı.',
     'Yıllardır aranan kayıp hazine meğer okul kantinindeymiş.',
     'Bir anda yerçekimi kapandı ve bütün akşam yemeği tavana yapıştı.',
-    'Komşunun papağanı gizli ajan olduğunu itiraf etti.',
-    'Telefonuma gelecekten gelen tuhaf bir mesaj düştü.'
+    'Komşunun papağanı gizli ajan olduğunu itiraf etti.'
+];
+const STORY_GENRE_OPENERS = [
+    STORY_OPENERS,
+    [
+        'Müdür toplantının ortasında aniden masaya çıkıp horon tepmeye başladı.',
+        'Yanlışlıkla düğün pastasının içine saklanan kedi tam fotoğraf çekilirken fırladı.',
+        'Mahalledeki bütün tavuklar birleşip fırıncıdan bedava simit talep etti.',
+        'İlk buluşmada menüyü yanlış okuyan kişi garsonla birlikte mutfağa girdi.',
+        'Süpermarketin hoparlöründen aniden mahallenin en gizli dedikodusu anons edildi.',
+        'Otobüste uyuyakalan kişi gözünü açtığında bambaşka bir şehirde düğün halayındaydı.'
+    ],
+    [
+        'Gece yarısı tavan arasından gelen tıkırtı, eski aynanın içinden geliyordu.',
+        'Fırtınalı bir gecede kapının önünde üzerinde sadece adımın yazılı olduğu mühürlü bir zarf buldum.',
+        'Boş sanılan deniz fenerinin ışığı bu gece tam üç kez mor renkte yandı.',
+        'Eski saat gece tam 03:00\'te geriye doğru çalışmaya başladı ve odadaki gölgeler hareket etti.',
+        'Ormandaki kayıp kulübenin kapısını araladığımızda masada hâlâ dumanı tüten iki fincan çay vardı.',
+        'Fotoğraf albümündeki eski resimde dün olmayan gizemli bir figür bu sabah belirmişti.'
+    ],
+    [
+        '2199 yılında Mars\'taki ilk çay ocağında beklenmedik bir boyut kapısı açıldı.',
+        'Yapay zekâlı süpürge robotu evin tüm eşyalarını toplayıp yörüngeye fırlatma planı yaptı.',
+        'Işınlanma kabininden çıktığımda yanımda iki yüz yıl öncesinden kalma şaşkın bir korsan duruyordu.',
+        'Galaksiler arası kargo gemisinin kaptanı yanlışlıkla Dünya\'ya dev bir kara delik paketi indirdi.',
+        'Ay üssündeki sera aniden dev bir ormana dönüştü ve bitkiler telsizden konuşmaya başladı.',
+        'Zaman yolcusu kol saatine bakıp bana "Sakın o kırmızı düğmeye basma!" diye bağırdı.'
+    ]
 ];
 
 const GAME_META = {
@@ -3272,13 +3397,31 @@ const GAME_META = {
             { key: 'cam', label: 'Kamera Açısı', values: ['TV', 'Yakın', 'Taktik'], def: 0 }
         ]
     },
-    story: {
-        name: 'HİKAYE ATÖLYESİ', ico: '🎨', sub: 'Gartic Phone Tarzı Çiz & Hikaye Zinciri',
-        rules: '<b>Nasıl Oynanır?</b>Klasik modda cümle yaz → sıradaki çizsin → sonraki tahmin etsin! Zincirleme Masal\'da sadece son cümleyi görerek ortak hikaye yazın. Finalde tüm albümler TV\'de sahne sahne açılır ve oylanır!',
+    story_draw: {
+        name: 'ÇİZ & TAHMİN ET', ico: '🎨', sub: 'Klasik Gartic Phone Çizim Zinciri',
+        rules: '<b>Nasıl Oynanır?</b>Komik bir cümle yaz → sonraki oyuncu çizsin → sıradaki çizime bakıp tahmin etsin! Gönderdikten sonra süre bitmeden geri çekip düzeltebilirsin. Finalde TV\'de albüm şovu ve oylama!',
         opts: [
-            { key: 'mode', label: 'Oyun Modu', values: ['🎨 Çiz & Tahmin Et', '📖 Zincirleme Masal', '🎭 Çizimli Masal'], def: 0 },
             { key: 'length', label: 'Zincir Uzunluğu', values: ['Klasik (Kişi Sayısı)', 'Kısa (3 Tur)', 'Uzun (6 Tur)'], def: 0 },
-            { key: 'time', label: 'Tur Süresi', values: ['Rahat', 'Normal', 'Hızlı'], def: 1 }
+            { key: 'time', label: 'Tur Süresi', values: ['Rahat', 'Normal', 'Hızlı'], def: 1 },
+            { key: 'style', label: 'Çizim Modu', values: ['Normal Palet', '⚡ Hızlı Karalama', '🖤 Tek Renk Mürekkep', '🔍 Silgisiz'], def: 0 }
+        ]
+    },
+    story_text: {
+        name: 'ZİNCİRLEME MASAL', ico: '📖', sub: 'Sadece Son Cümleyi Görerek Ortak Hikaye',
+        rules: '<b>Nasıl Oynanır?</b>Herkes bir başlangıç cümlesi yazar. Sonraki turlarda sadece önceki oyuncunun yazdığı SON cümleyi görerek masalı devam ettirirsiniz! Gönderdiğin cümleyi geri çekip düzeltebilirsin.',
+        opts: [
+            { key: 'length', label: 'Masal Uzunluğu', values: ['Klasik (Kişi Sayısı)', 'Kısa (4 Tur)', 'Uzun (6 Tur)'], def: 0 },
+            { key: 'time', label: 'Tur Süresi', values: ['Rahat (50sn)', 'Normal (35sn)', 'Hızlı (22sn)'], def: 1 },
+            { key: 'genre', label: 'Masal Türü', values: ['🎲 Serbest', '😂 Komedi', '👻 Gizem & Korku', '🚀 Bilim Kurgu'], def: 0 }
+        ]
+    },
+    story_comic: {
+        name: 'ÇİZİMLİ MASAL', ico: '🎭', sub: 'Ekipçe Resimli Çizgi Roman Yarat',
+        rules: '<b>Nasıl Oynanır?</b>1. sahneyi yaz → sıradaki çizsin → sonraki çizime bakıp "Ve sonra ne oldu?" diyerek yeni sahneyi yazsın! Finalde TV\'de gerçek çizgi roman şeridi olarak açılır.',
+        opts: [
+            { key: 'length', label: 'Bölüm Sayısı', values: ['Klasik (4 Tur)', 'Kısa (3 Tur)', 'Destansı (6 Tur)'], def: 0 },
+            { key: 'time', label: 'Tur Süresi', values: ['Rahat', 'Normal', 'Hızlı'], def: 1 },
+            { key: 'style', label: 'Çizim Modu', values: ['Normal Palet', '⚡ Hızlı Karalama', '🖤 Tek Renk Mürekkep', '🔍 Silgisiz'], def: 0 }
         ]
     }
 };
@@ -3385,7 +3528,7 @@ function openGameScreen(mode) {
     if (mode === 'quiz') {
         quizReset();
         showPhoneScreen('p-step-quiz');
-    } else if (mode === 'story') {
+    } else if (isStoryGame(mode)) {
         StoryPad.reset();
         showPhoneScreen('p-step-story');
     } else {
@@ -3490,8 +3633,8 @@ function renderPhoneSetup(st) {
             <button type="button" class="p-team-card ${pk.team === 1 ? 'picked' : ''}" data-pick-k="team" data-pick-v="1">
                 <span style="font-size:2.1rem">${aT[1]}</span><span>${aT[0]}</span><small style="color:#fde68a">Deplasman · ${c1} Oyuncu</small></button>
         </div>`;
-    } else if (g === 'story') {
-        html += `<div class="p-sec-label">🎨 ÇİZER / YAZAR ROZETİN</div><div class="p-choice-grid cols-3">`;
+    } else if (isStoryGame(g)) {
+        html += `<div class="p-sec-label">${g === 'story_text' ? '📖 YAZAR ROZETİN' : '🎨 ÇİZER / YAZAR ROZETİN'}</div><div class="p-choice-grid cols-3">`;
         STORY_AVATARS.forEach((av, i) => {
             html += `<button type="button" class="p-choice-card ${(pk.storyAvatar ?? 0) === i ? 'picked' : ''}" data-pick-k="storyAvatar" data-pick-v="${i}" style="align-items:center;justify-content:center;padding:14px">
                 <span style="font-size:2rem">${av}</span></button>`;
@@ -3621,12 +3764,12 @@ function bindQuizButtons() {
 
 /* ---- HİKAYE ATÖLYESİ (GARTIC PHONE): telefon çizim stüdyosu, yazı, reaksiyon, oylama ---- */
 const StoryPad = (() => {
-    const COLORS = ['#111827', '#ef4444', '#f97316', '#facc15', '#22c55e', '#06b6d4', '#3b82f6', '#a855f7', '#ec4899', '#92400e'];
+    const COLORS = ['#111827', '#ef4444', '#f97316', '#facc15', '#22c55e', '#06b6d4', '#3b82f6', '#a855f7', '#ec4899', '#92400e', '#64748b', '#ffffff'];
     const SIZES = [4, 10, 20, 36];
     const PAPER = '#fffdf7';
     let cv, ctx, col = COLORS[0], sz = SIZES[1], tool = 'pen';
     let drawing = false, drawPid = null, lx = 0, ly = 0, undoStack = [], bound = false;
-    let st = { turn: -1, kind: 'wait', submitted: false, mode: 0, voted: false };
+    let st = { turn: -1, kind: 'wait', submitted: false, game: 'story_draw', genre: 0, style: 0, voted: false, lastPanel: 'ps-wait-wrap', hadRef: false };
     let secInterval = 0, leftSec = 0;
 
     const $ = id => document.getElementById(id);
@@ -3735,37 +3878,49 @@ const StoryPad = (() => {
         }
     }
 
-    function randomPrompt(mode) {
-        const list = mode === 1 ? STORY_OPENERS : STORY_PROMPTS;
+    function randomPrompt() {
+        const list = st.game === 'story_text'
+            ? (STORY_GENRE_OPENERS[st.genre] || STORY_GENRE_OPENERS[0])
+            : STORY_PROMPTS;
         return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function updateCharCount() {
+        const el = $('ps-char-count'), ta = $('ps-text');
+        if (el && ta) el.textContent = `${ta.value.length} / 120`;
     }
 
     function submitText(force = false) {
         if (st.submitted || !hostConn || !hostConn.open) return;
         let text = ($('ps-text').value || '').trim();
         if (!text) {
-            if (!force) {
-                text = randomPrompt(st.mode);
-                $('ps-text').value = text;
-            } else {
-                text = randomPrompt(st.mode);
-            }
+            text = randomPrompt();
+            $('ps-text').value = text;
+            updateCharCount();
         }
         st.submitted = true;
+        st.lastPanel = 'ps-write-wrap';
+        st.hadRef = $('ps-ref-box').style.display !== 'none';
         hostConn.send({ type: 'story_submit', turn: st.turn, kind: 'text', data: text.slice(0, 140) });
         $('ps-ref-box').style.display = 'none';
-        $('ps-wait-sub').textContent = 'Harika! Diğer oyuncuların bitirmesi bekleniyor...';
+        $('ps-wait-sub').textContent = 'Gönderildi! Süre bitmeden geri çekip düzeltebilirsin.';
+        const ub = $('ps-unsubmit-btn');
+        if (ub) { ub.style.display = force ? 'none' : 'inline-block'; ub.disabled = !!force; }
         showPanel('ps-wait-wrap');
         if (vibOn && navigator.vibrate) navigator.vibrate(25);
     }
 
-    function submitDraw() {
+    function submitDraw(force = false) {
         if (st.submitted || !hostConn || !hostConn.open) return;
         st.submitted = true;
+        st.lastPanel = 'ps-draw-wrap';
+        st.hadRef = $('ps-ref-box').style.display !== 'none';
         const img = exportImg();
         hostConn.send({ type: 'story_submit', turn: st.turn, kind: 'draw', data: img });
         $('ps-ref-box').style.display = 'none';
-        $('ps-wait-sub').textContent = 'Sanat eserin gönderildi! Diğerleri bekleniyor...';
+        $('ps-wait-sub').textContent = 'Çizimin gönderildi! İstersen geri çekip düzeltebilirsin.';
+        const ub = $('ps-unsubmit-btn');
+        if (ub) { ub.style.display = force ? 'none' : 'inline-block'; ub.disabled = !!force; }
         showPanel('ps-wait-wrap');
         if (vibOn && navigator.vibrate) navigator.vibrate(30);
     }
@@ -3800,9 +3955,16 @@ const StoryPad = (() => {
 
         $('ps-t-pen').onclick = () => setTool('pen');
         $('ps-t-fill').onclick = () => setTool('fill');
-        $('ps-t-era').onclick = () => setTool('era');
-        $('ps-t-undo').onclick = () => { if (undoStack.length) ctx.putImageData(undoStack.pop(), 0, 0); };
-        $('ps-t-clr').onclick = () => clearCanvas(true);
+        $('ps-t-era').onclick = () => { if (st.style !== 3) setTool('era'); };
+        $('ps-t-undo').onclick = () => { if (st.style !== 3 && undoStack.length) ctx.putImageData(undoStack.pop(), 0, 0); };
+        $('ps-t-clr').onclick = () => { if (st.style !== 3) clearCanvas(true); };
+        $('ps-text').addEventListener('input', updateCharCount);
+        $('ps-unsubmit-btn').onclick = () => {
+            if (!st.submitted || !hostConn || !hostConn.open) return;
+            $('ps-unsubmit-btn').disabled = true;
+            hostConn.send({ type: 'story_unsubmit', turn: st.turn });
+            if (vibOn && navigator.vibrate) navigator.vibrate(18);
+        };
 
         cv.addEventListener('pointerdown', e => {
             e.preventDefault();
@@ -3837,9 +3999,9 @@ const StoryPad = (() => {
         cv.addEventListener('pointerup', endDraw);
         cv.addEventListener('pointercancel', endDraw);
 
-        $('ps-idea-btn').onclick = () => { $('ps-text').value = randomPrompt(st.mode); if (vibOn && navigator.vibrate) navigator.vibrate(12); };
+        $('ps-idea-btn').onclick = () => { $('ps-text').value = randomPrompt(); updateCharCount(); if (vibOn && navigator.vibrate) navigator.vibrate(12); };
         $('ps-send-text').onclick = () => submitText(false);
-        $('ps-send-draw').onclick = () => submitDraw();
+        $('ps-send-draw').onclick = () => submitDraw(false);
 
         // Gösterim reaksiyonları ve host kontrolleri
         $('ps-react-row').querySelectorAll('button').forEach(b => {
@@ -3853,60 +4015,82 @@ const StoryPad = (() => {
         $('ps-rev-skip').onclick = () => { if (hostConn && hostConn.open) hostConn.send({ type: 'story_ctrl', cmd: 'skip' }); };
     }
 
+    function applyStyleRules(style) {
+        const mono = style === 2, noErase = style === 3;
+        const pal = $('ps-palette');
+        if (pal) {
+            pal.querySelectorAll('.ps-col').forEach((b, i) => {
+                b.style.display = (mono && i > 0) ? 'none' : '';
+            });
+            if (mono) {
+                col = COLORS[0];
+                pal.querySelectorAll('.ps-col').forEach((b, i) => b.classList.toggle('on', i === 0));
+            }
+        }
+        ['ps-t-era', 'ps-t-undo', 'ps-t-clr'].forEach(id => {
+            const el = $(id); if (el) el.disabled = noErase;
+        });
+    }
+
     function reset() {
         bind();
         clearInterval(secInterval);
-        st = { turn: -1, kind: 'wait', submitted: false, mode: 0, voted: false };
+        st = { turn: -1, kind: 'wait', submitted: false, game: phoneGameMode, genre: 0, style: 0, voted: false, lastPanel: 'ps-wait-wrap', hadRef: false };
         undoStack = [];
         clearCanvas(false);
         $('ps-ref-box').style.display = 'none';
-        $('ps-turn-lbl').textContent = '🎨 HİKAYE HAZIRLANIYOR...';
+        $('ps-turn-lbl').textContent = '🎨 HAZIRLANIYOR...';
         $('ps-sec-lbl').textContent = '';
         $('ps-wait-sub').textContent = 'Tur başlamak üzere...';
+        const ub = $('ps-unsubmit-btn'); if (ub) ub.style.display = 'none';
         showPanel('ps-wait-wrap');
     }
 
     function onTurn(m) {
         bind();
-        st = { turn: m.turn, kind: m.kind, submitted: false, mode: m.mode || 0, voted: false };
-        $('ps-turn-lbl').textContent = `🎨 TUR ${m.turn + 1} / ${m.total}`;
+        st = { turn: m.turn, kind: m.kind, submitted: false, game: m.game || phoneGameMode, genre: m.genre || 0, style: m.style || 0, voted: false, lastPanel: m.kind === 'draw' ? 'ps-draw-wrap' : 'ps-write-wrap', hadRef: false };
+        const ico = GAME_META[st.game]?.ico || '🎨';
+        $('ps-turn-lbl').textContent = `${ico} TUR ${m.turn + 1} / ${m.total}`;
         startTimer(m.left, m.limit);
         const refBox = $('ps-ref-box'), refLbl = $('ps-ref-lbl'), refTxt = $('ps-ref-txt'), refImg = $('ps-ref-img');
 
         if (m.kind === 'draw') {
             refBox.style.display = 'block';
-            refLbl.textContent = '🎨 BUNU ÇİZ!';
+            refLbl.textContent = m.style === 2 ? '🖤 TEK RENK ÇİZ!' : m.style === 3 ? '🔍 SİLGİSİZ ÇİZ!' : '🎨 BUNU ÇİZ!';
             refTxt.textContent = m.refText || '';
             refTxt.style.display = 'block';
             refImg.style.display = 'none';
             undoStack = [];
             clearCanvas(false);
             setTool('pen');
+            applyStyleRules(st.style);
             showPanel('ps-draw-wrap');
         } else {
             $('ps-text').value = '';
+            updateCharCount();
             if (m.refImg) {
                 refBox.style.display = 'block';
-                refLbl.textContent = m.kind === 'story_next' ? '🎭 ÇİZİME BAK · HİKAYEYİ DEVAM ETTİR!' : '🔍 BU ÇİZİM NE ANLATIYOR?';
+                const isFinal = m.turn >= m.total - 2 && m.kind === 'story_next';
+                refLbl.textContent = m.kind === 'story_next' ? (isFinal ? '🎭 FİNAL SAHNESİNİ YAZ!' : '🎭 ÇİZİME BAK · SONRA NE OLDU?') : '🔍 BU ÇİZİM NE ANLATIYOR?';
                 refTxt.style.display = 'none';
                 refImg.src = m.refImg;
                 refImg.style.display = 'block';
-                $('ps-write-hint').textContent = m.kind === 'story_next' ? '✍️ Sonra ne oldu? Sıradaki sahneyi yaz!' : '✍️ Çizimi tek cümlede tahmin et!';
+                $('ps-write-hint').textContent = m.kind === 'story_next' ? '✍️ Hikayenin sıradaki sahnesini yaz!' : '✍️ Çizimi tek cümlede tahmin et!';
                 $('ps-text').placeholder = m.kind === 'story_next' ? 'Ve tam o sırada...' : 'Bence bu çizim...';
                 $('ps-idea-btn').style.display = 'none';
             } else if (m.refText) {
                 refBox.style.display = 'block';
-                refLbl.textContent = '📖 ÖNCEKİ CÜMLE';
+                refLbl.textContent = m.turn === m.total - 1 ? '📖 SON CÜMLE · MASALI BİTİR!' : '📖 ÖNCEKİ CÜMLE';
                 refTxt.textContent = m.refText;
                 refTxt.style.display = 'block';
                 refImg.style.display = 'none';
-                $('ps-write-hint').textContent = '✍️ Hikayeyi 1 cümleyle devam ettir!';
+                $('ps-write-hint').textContent = m.turn === m.total - 1 ? '✍️ Masalı unutulmaz bir finalle bitir!' : '✍️ Hikayeyi 1 cümleyle devam ettir!';
                 $('ps-text').placeholder = 'Devamını sen uydur...';
                 $('ps-idea-btn').style.display = 'none';
             } else {
                 refBox.style.display = 'none';
-                $('ps-write-hint').textContent = m.mode === 1 ? '📖 Masalın ilk cümlesini yaz!' : '✍️ Çizilmesi komik bir cümle yaz!';
-                $('ps-text').placeholder = m.mode === 1 ? 'Bir sabah uyandığımda...' : 'Örn: Kedi uzayda lahmacun yiyor...';
+                $('ps-write-hint').textContent = st.game === 'story_text' ? '📖 Masalın giriş cümlesini yaz!' : st.game === 'story_comic' ? '🎭 Çizgi romanın 1. sahnesini yaz!' : '✍️ Çizilmesi komik bir cümle yaz!';
+                $('ps-text').placeholder = st.game === 'story_text' ? 'Bir sabah uyandığımda...' : 'Örn: Kedi uzayda lahmacun yiyor...';
                 $('ps-idea-btn').style.display = 'inline-block';
             }
             showPanel('ps-write-wrap');
@@ -3914,9 +4098,25 @@ const StoryPad = (() => {
         if (vibOn && navigator.vibrate) navigator.vibrate(40);
     }
 
+    function onReopen(m) {
+        if (m.turn !== st.turn) return;
+        st.submitted = false;
+        $('ps-ref-box').style.display = st.hadRef ? 'block' : 'none';
+        const ub = $('ps-unsubmit-btn'); if (ub) ub.disabled = false;
+        showPanel(st.lastPanel);
+        if (vibOn && navigator.vibrate) navigator.vibrate(20);
+    }
+
+    function onWaitSync(m) {
+        if (!st.submitted) return;
+        $('ps-wait-sub').textContent = `${m.done} / ${m.total} oyuncu hazır · İstersen geri çekip düzeltebilirsin.`;
+    }
+
     function onForceSubmit() {
+        const ub = $('ps-unsubmit-btn');
+        if (ub) { ub.style.display = 'none'; ub.disabled = true; }
         if (st.submitted) return;
-        if (st.kind === 'draw') submitDraw();
+        if (st.kind === 'draw') submitDraw(true);
         else if (st.kind !== 'wait') submitText(true);
     }
 
@@ -3960,7 +4160,7 @@ const StoryPad = (() => {
         showPanel('ps-vote-wrap');
     }
 
-    return { bind, reset, onTurn, onForceSubmit, onReveal, onVote };
+    return { bind, reset, onTurn, onReopen, onWaitSync, onForceSubmit, onReveal, onVote };
 })();
 
 function initPhoneMenu() {
@@ -4003,11 +4203,23 @@ function initPhoneApp() {
 
     if (roomParam) document.getElementById('p-code').value = roomParam;
 
+    // Tarayıcıda kayıtlı oyuncu adını otomatik doldur ve değişiklikleri kaydet
+    const NAME_KEY = 'kd_console_player_name';
+    const nameInput = document.getElementById('p-name');
+    try {
+        const savedName = localStorage.getItem(NAME_KEY);
+        if (savedName && !nameInput.value) nameInput.value = savedName.slice(0, 12);
+    } catch (_) {}
+    nameInput.addEventListener('input', () => {
+        try { localStorage.setItem(NAME_KEY, nameInput.value.trim().slice(0, 12)); } catch (_) {}
+    });
+
     document.getElementById('p-join-btn').addEventListener('click', () => {
-        const n = document.getElementById('p-name').value.trim();
+        const n = nameInput.value.trim();
         const c = document.getElementById('p-code').value.trim();
         if (!n) { document.getElementById('p-err').innerText = 'Önce adını yazmalısın!'; return; }
         if (c.length !== 4) { document.getElementById('p-err').innerText = '4 haneli oda kodunu gir!'; return; }
+        try { localStorage.setItem(NAME_KEY, n.slice(0, 12)); } catch (_) {}
         myName = n;
         connectPhoneToTV(c);
     });
@@ -4134,6 +4346,8 @@ function connectPhoneToTV(code) {
                 });
             }
             if (msg.type === 'story_turn') StoryPad.onTurn(msg);
+            if (msg.type === 'story_reopen') StoryPad.onReopen(msg);
+            if (msg.type === 'story_wait_sync') StoryPad.onWaitSync(msg);
             if (msg.type === 'story_force_submit') StoryPad.onForceSubmit();
             if (msg.type === 'story_reveal') StoryPad.onReveal(msg);
             if (msg.type === 'story_vote_open') StoryPad.onVote(msg);
@@ -4824,7 +5038,7 @@ function buildDaylightWorld(mode) {
 
     if (mode === 'race') {
         buildTrack(map);
-    } else if (mode === 'volley' || mode === 'quiz' || mode === 'elden' || mode === 'futbol' || mode === 'story') {
+    } else if (mode === 'volley' || mode === 'quiz' || mode === 'elden' || mode === 'futbol' || isStoryGame(mode)) {
         // Kendi render katmanlarını kullanır
     } else if (map) {
         const [, color, walls, waterCol = '#0284c7', trimCol = '#d6d3d1'] = map;
@@ -7273,14 +7487,24 @@ Pirinç ve deniz ürünleriyle yapılan İspanyol yemeği hangisidir?|Paella|Ris
     return { setup, show, step, answer, joker, sync };
 })();
 
-/* ==================== HİKAYE ATÖLYESİ (GARTIC PHONE — TV MOTORU) ==================== */
-MAPS.story = [['Hikaye Stüdyosu'], ['Hikaye Stüdyosu'], ['Hikaye Stüdyosu']];
+/* ==================== 3 AYRI HİKAYE OYUNU (ÇİZ & TAHMİN ET · ZİNCİRLEME MASAL · ÇİZİMLİ MASAL) ==================== */
+MAPS.story_draw = [['Çizim Stüdyosu'], ['Çizim Stüdyosu'], ['Çizim Stüdyosu']];
+MAPS.story_text = [['Masal Kütüphanesi'], ['Masal Kütüphanesi'], ['Masal Kütüphanesi']];
+MAPS.story_comic = [['Çizgi Roman Atölyesi'], ['Çizgi Roman Atölyesi'], ['Çizgi Roman Atölyesi']];
+
 const Story = (() => {
-    const MODE_LABELS = ['🎨 ÇİZ & TAHMİN ET', '📖 ZİNCİRLEME MASAL', '🎭 ÇİZİMLİ MASAL'];
+    const GAME_TITLES = {
+        story_draw: '🎨 ÇİZ & TAHMİN ET',
+        story_text: '📖 ZİNCİRLEME MASAL',
+        story_comic: '🎭 ÇİZİMLİ MASAL'
+    };
+    const GENRE_BADGES = ['✨ Serbest', '😂 Komedi', '👻 Gizem & Korku', '🚀 Bilim Kurgu'];
+    const STYLE_BADGES = ['', '⚡ Hızlı Karalama', '🖤 Tek Renk', '🚫 Silgisiz'];
     const V = { on: false };
     const S = {
         phase: 'idle', // 'idle' | 'work' | 'reveal' | 'vote' | 'done'
-        mode: 0, turn: 0, total: 4, limit: 35, left: 0, lastSec: -1,
+        game: 'story_draw', genre: 0, style: 0,
+        turn: 0, total: 4, limit: 35, left: 0, lastSec: -1,
         forced: false, grace: 0, advanceDelay: 0,
         order: [], books: [], done: new Set(), assign: new Map(),
         bookIdx: 0, stepIdx: 0, auto: false, autoT: 0,
@@ -7293,15 +7517,18 @@ const Story = (() => {
 
     function turnKind(t) {
         if (t === 0) return 'write';
-        if (S.mode === 1) return 'continue';
-        if (S.mode === 2) return (t % 2 === 1) ? 'draw' : 'story_next';
+        if (S.game === 'story_text') return 'continue';
+        if (S.game === 'story_comic') return (t % 2 === 1) ? 'draw' : 'story_next';
         return (t % 2 === 1) ? 'draw' : 'guess';
     }
 
     function turnLimit(kind) {
-        const tm = setupConfigs.story.time ?? 1;
+        const cfg = setupConfigs[S.game] || {};
+        const tm = cfg.time ?? 1;
+        if (S.game === 'story_text') return [50, 35, 22][tm] || 35;
         const textT = [45, 35, 25][tm] || 35;
-        const drawT = [75, 60, 40][tm] || 60;
+        let drawT = [75, 60, 40][tm] || 60;
+        if (S.style === 1) drawT = Math.max(18, Math.round(drawT * 0.55)); // Hızlı Karalama
         return kind === 'draw' ? drawT : textT;
     }
 
@@ -7341,10 +7568,12 @@ const Story = (() => {
         $('ts-ring').classList.toggle('low', S.left < 6);
     }
 
-    function setup() {
+    function setup(gameId) {
         bindTVButtons();
-        const cfg = setupConfigs.story;
-        S.mode = cfg.mode ?? 0;
+        S.game = isStoryGame(gameId) ? gameId : (isStoryGame(activeGameMode) ? activeGameMode : 'story_draw');
+        const cfg = setupConfigs[S.game] || {};
+        S.genre = cfg.genre ?? 0;
+        S.style = cfg.style ?? 0;
         S.order = shuf([...players.keys()]);
         S.books = S.order.map(id => {
             const p = players.get(id);
@@ -7357,10 +7586,20 @@ const Story = (() => {
         });
         const lenOpt = cfg.length ?? 0;
         const n = S.order.length;
-        S.total = lenOpt === 1 ? 3 : lenOpt === 2 ? 6 : (n < 3 ? 4 : Math.min(6, n));
+        if (S.game === 'story_comic') {
+            S.total = lenOpt === 1 ? 4 : lenOpt === 2 ? 6 : 4; // Çift sayı: her sahne Yazı + Çizim karesi
+        } else if (S.game === 'story_text') {
+            S.total = lenOpt === 1 ? 4 : lenOpt === 2 ? 6 : (n < 3 ? 4 : Math.min(6, n));
+        } else {
+            S.total = lenOpt === 1 ? 3 : lenOpt === 2 ? 6 : (n < 3 ? 4 : Math.min(6, n));
+        }
         S.turn = -1;
         S.auto = false;
-        $('ts-mode-pill').textContent = MODE_LABELS[S.mode] || MODE_LABELS[0];
+
+        let pill = GAME_TITLES[S.game] || GAME_TITLES.story_draw;
+        if (S.game === 'story_text') pill += ' · ' + (GENRE_BADGES[S.genre] || GENRE_BADGES[0]);
+        else if (S.style > 0 && STYLE_BADGES[S.style]) pill += ' · ' + STYLE_BADGES[S.style];
+        $('ts-mode-pill').textContent = pill;
         show(true);
 
         if (n === 0) {
@@ -7395,6 +7634,15 @@ const Story = (() => {
         }).join('');
     }
 
+    function broadcastWaitSync() {
+        const active = S.order.filter(id => players.has(id));
+        const doneCnt = active.filter(id => S.done.has(id)).length;
+        S.done.forEach(id => {
+            const p = players.get(id);
+            if (p) send(p, { type: 'story_wait_sync', done: doneCnt, total: active.length });
+        });
+    }
+
     function startTurn(t) {
         if (t >= S.total) { startReveal(); return; }
         S.turn = t;
@@ -7410,17 +7658,23 @@ const Story = (() => {
         S.lastSec = -1;
 
         setSection('work');
+        const styleNote = kind === 'draw' && S.style > 0 ? ` (${STYLE_BADGES[S.style]})` : '';
         const info = {
-            write: ['✍️', `TUR ${t + 1} / ${S.total} · HİKAYEYİ BAŞLAT!`, S.mode === 1 ? 'Herkes kendi masalının ilk cümlesini yazıyor...' : 'Herkes telefonundan çizilmesi komik bir cümle yazıyor...'],
-            draw: ['🎨', `TUR ${t + 1} / ${S.total} · ÇİZİM ZAMANI!`, 'Gelen cümleyi en komik şekilde telefonuna çiz!'],
+            write: [S.game === 'story_text' ? '📖' : S.game === 'story_comic' ? '🎭' : '✍️',
+                `TUR ${t + 1} / ${S.total} · HİKAYEYİ BAŞLAT!`,
+                S.game === 'story_text' ? 'Herkes kendi masalının ilk cümlesini yazıyor...'
+                    : S.game === 'story_comic' ? 'Herkes çizgi romanının 1. sahnesini yazıyor...'
+                        : 'Herkes çizilmesi komik bir cümle yazıyor...'],
+            draw: ['🎨', `TUR ${t + 1} / ${S.total} · ÇİZİM ZAMANI!${styleNote}`,
+                S.game === 'story_comic' ? 'Gelen sahneyi çizgi roman karesi gibi çiz!' : 'Gelen cümleyi en komik şekilde telefonuna çiz!'],
             guess: ['🔍', `TUR ${t + 1} / ${S.total} · TAHMİN ET!`, 'Sana gelen çizime bak ve ne olduğunu tahmin et!'],
             continue: ['📖', `TUR ${t + 1} / ${S.total} · DEVAM ETTİR!`, 'Sadece son cümleyi görerek masalı devam ettir!'],
-            story_next: ['🎭', `TUR ${t + 1} / ${S.total} · SONRA NE OLDU?`, 'Çizime bak ve hikayenin bir sonraki sahnesini yaz!']
+            story_next: ['🎭', `TUR ${t + 1} / ${S.total} · SONRA NE OLDU?`, 'Çizime bak ve çizgi romanın bir sonraki sahnesini yaz!']
         }[kind];
         $('ts-work-ico').textContent = info[0];
         $('ts-title').textContent = info[1];
         $('ts-prompt-msg').textContent = info[2];
-        $('ts-sub-msg').textContent = 'Bitirince telefonundaki GÖNDER tuşuna bas!';
+        $('ts-sub-msg').textContent = 'Bitirince GÖNDER tuşuna bas! (Fikrini değiştirirsen geri çekip düzeltebilirsin)';
         updateRing(true);
 
         const n = S.books.length;
@@ -7430,7 +7684,11 @@ const Story = (() => {
             S.assign.set(id, bIdx);
             if (!p) return;
             const prev = S.books[bIdx].entries[S.books[bIdx].entries.length - 1];
-            const msg = { type: 'story_turn', turn: t, total: S.total, kind, mode: S.mode, limit: S.limit, left: S.left };
+            const msg = {
+                type: 'story_turn', turn: t, total: S.total, kind,
+                game: S.game, genre: S.genre, style: S.style,
+                limit: S.limit, left: S.left
+            };
             if (prev) {
                 if (prev.kind === 'draw') msg.refImg = prev.data;
                 else msg.refText = prev.data;
@@ -7450,6 +7708,16 @@ const Story = (() => {
         return c.toDataURL('image/jpeg', 0.6);
     }
 
+    function fallbackText() {
+        if (S.game === 'story_text') {
+            const pool = STORY_GENRE_OPENERS[S.genre] || STORY_GENRE_OPENERS[0];
+            return S.turn === 0
+                ? pool[Math.floor(Math.random() * pool.length)]
+                : '...ve tam o anda beklenmedik bir kapı gıcırdadı!';
+        }
+        return STORY_PROMPTS[Math.floor(Math.random() * STORY_PROMPTS.length)];
+    }
+
     function submit(p, msg) {
         if (!V.on || S.phase !== 'work' || !p || msg.turn !== S.turn || S.done.has(p.peerId)) return;
         const bIdx = S.assign.get(p.peerId);
@@ -7458,7 +7726,7 @@ const Story = (() => {
         const isDraw = kind === 'draw';
         const data = isDraw
             ? (typeof msg.data === 'string' && msg.data.startsWith('data:image/') ? msg.data : blankSketch())
-            : String(msg.data || '').trim().slice(0, 140) || STORY_PROMPTS[Math.floor(Math.random() * STORY_PROMPTS.length)];
+            : String(msg.data || '').trim().slice(0, 140) || fallbackText();
         S.books[bIdx].entries.push({
             turn: S.turn, kind: isDraw ? 'draw' : 'text', role: kind,
             authorId: p.peerId, authorName: p.name, authorColor: p.color,
@@ -7469,15 +7737,36 @@ const Story = (() => {
         S.done.add(p.peerId);
         beep(680, 920, 0.08, 'triangle', 0.06);
         renderWorkPlayers();
+        broadcastWaitSync();
 
         const active = S.order.filter(id => players.has(id));
-        if (active.every(id => S.done.has(id))) S.advanceDelay = 0.65;
+        if (active.every(id => S.done.has(id))) S.advanceDelay = 1.5;
+    }
+
+    function unsubmit(p, msg) {
+        if (!V.on || S.phase !== 'work' || S.forced || !p || msg.turn !== S.turn || !S.done.has(p.peerId)) return;
+        const bIdx = S.assign.get(p.peerId);
+        if (bIdx === undefined) return;
+        S.advanceDelay = 0;
+        const entries = S.books[bIdx].entries;
+        for (let i = entries.length - 1; i >= 0; i--) {
+            if (entries[i].turn === S.turn && entries[i].authorId === p.peerId) {
+                entries.splice(i, 1);
+                break;
+            }
+        }
+        p.score = Math.max(0, (p.score || 0) - 100);
+        S.done.delete(p.peerId);
+        renderWorkPlayers();
+        broadcastWaitSync();
+        send(p, { type: 'story_reopen', turn: S.turn });
+        beep(460, 340, 0.08, 'triangle', 0.05);
     }
 
     function finalizeMissingAndAdvance() {
         const kind = turnKind(S.turn);
         const isDraw = kind === 'draw';
-        S.order.forEach((id, i) => {
+        S.order.forEach(id => {
             if (S.done.has(id)) return;
             const bIdx = S.assign.get(id);
             const p = players.get(id);
@@ -7486,13 +7775,13 @@ const Story = (() => {
             S.books[bIdx].entries.push({
                 turn: S.turn, kind: isDraw ? 'draw' : 'text', role: kind,
                 authorId: id, authorName: name, authorColor: color, avatar: '⏱',
-                data: isDraw ? blankSketch('⏱ Çizim yetişmedi!') : (S.mode === 1 ? '...ve o anda her şey bir anda sessizliğe gömüldü!' : STORY_PROMPTS[Math.floor(Math.random() * STORY_PROMPTS.length)])
+                data: isDraw ? blankSketch('⏱ Çizim yetişmedi!') : fallbackText()
             });
         });
         startTurn(S.turn + 1);
     }
 
-    /* ---- ALBÜM GÖSTERİMİ (BÜYÜK FİNAL) ---- */
+    /* ---- ALBÜM GÖSTERİMİ (HER OYUNA ÖZEL SUNUM) ---- */
     function startReveal() {
         S.phase = 'reveal';
         S.bookIdx = 0;
@@ -7518,10 +7807,12 @@ const Story = (() => {
         $('ts-btn-auto').textContent = '⏩ OTO OYNAT: ' + (S.auto ? 'AÇIK' : 'KAPALI');
         const isLastStep = S.stepIdx >= b.entries.length - 1;
         const isLastBook = S.bookIdx >= S.books.length - 1;
-        $('ts-btn-next').textContent = isLastStep ? (isLastBook ? (S.books.length >= 2 ? '🏆 OYLAMAYA GEÇ' : '🏆 SONUÇLAR') : 'SONRAKİ ALBÜM ▶') : 'SONRAKİ SAHNE ▶';
+        const nextLabel = S.game === 'story_text' ? 'SONRAKİ CÜMLE ▶' : S.game === 'story_comic' ? 'SONRAKİ KARE ▶' : 'SONRAKİ SAHNE ▶';
+        $('ts-btn-next').textContent = isLastStep ? (isLastBook ? (S.books.length >= 2 ? '🏆 OYLAMAYA GEÇ' : '🏆 SONUÇLAR') : 'SONRAKİ ALBÜM ▶') : nextLabel;
+        const kindTitle = S.game === 'story_text' ? 'Masalı' : S.game === 'story_comic' ? 'Çizgi Romanı' : 'Albümü';
         players.forEach(p => send(p, {
             type: 'story_reveal', bookIdx: S.bookIdx, bookTotal: S.books.length,
-            ownerName: `${b.avatar} ${b.ownerName}'in Albümü`, auto: S.auto
+            ownerName: `${b.avatar} ${b.ownerName}'in ${kindTitle}`, auto: S.auto
         }));
     }
 
@@ -7529,14 +7820,51 @@ const Story = (() => {
         S.bookIdx = Math.max(0, Math.min(S.books.length - 1, idx));
         S.stepIdx = -1;
         const b = S.books[S.bookIdx];
-        $('ts-title').textContent = `📖 ALBÜM ${S.bookIdx + 1} / ${S.books.length} — ${b.ownerName.toUpperCase()}'İN HİKAYESİ`;
-        $('ts-feed').innerHTML = '';
+        const prefix = S.game === 'story_text' ? '📖 MASAL' : S.game === 'story_comic' ? '🎭 ÇİZGİ ROMAN' : '🎨 ALBÜM';
+        $('ts-title').textContent = `${prefix} ${S.bookIdx + 1} / ${S.books.length} — ${b.ownerName.toUpperCase()}`;
+        const feed = $('ts-feed');
+        feed.innerHTML = '';
+        feed.classList.toggle('comic-grid', S.game === 'story_comic');
+        if (S.game === 'story_text') {
+            feed.innerHTML = `<div class="ts-book-page" id="ts-book-page"></div>`;
+        }
         renderBookTabs();
         nextStep();
     }
 
     function appendStepCard(entry, idx) {
         const feed = $('ts-feed');
+        if (S.game === 'story_text') {
+            const page = $('ts-book-page') || feed;
+            const line = document.createElement('span');
+            line.className = 'ts-book-line';
+            line.innerHTML = `<span class="ts-book-author" style="color:${entry.authorColor};border-color:${entry.authorColor}">${entry.avatar} ${esc(entry.authorName)}</span> ${esc(entry.data)} `;
+            page.appendChild(line);
+            requestAnimationFrame(() => { feed.scrollTo({ top: feed.scrollHeight, behavior: 'smooth' }); });
+            return;
+        }
+        if (S.game === 'story_comic') {
+            const lastPanel = feed.lastElementChild;
+            if (entry.kind === 'draw' && lastPanel && lastPanel.classList.contains('ts-comic-panel') && !lastPanel.dataset.hasArt) {
+                lastPanel.dataset.hasArt = '1';
+                const art = document.createElement('div');
+                art.innerHTML = `<div class="ts-step-author" style="color:${entry.authorColor};margin-top:4px"><span>${entry.avatar} ${esc(entry.authorName)}</span><span class="ts-step-tag">🎨 ÇİZDİ</span></div><div class="ts-art-frame"><img src="${entry.data}" alt="çizim"></div>`;
+                lastPanel.appendChild(art);
+            } else {
+                const panelNum = feed.querySelectorAll('.ts-comic-panel').length + 1;
+                const panel = document.createElement('div');
+                panel.className = 'ts-comic-panel';
+                const tagText = entry.role === 'write' ? '✍️ 1. SAHNE' : entry.role === 'draw' ? '🎨 ÇİZDİ' : '🎭 SONRAKİ SAHNE';
+                const content = entry.kind === 'draw'
+                    ? `<div class="ts-art-frame"><img src="${entry.data}" alt="çizim"></div>`
+                    : `<div class="ts-bubble">“${esc(entry.data)}”</div>`;
+                if (entry.kind === 'draw') panel.dataset.hasArt = '1';
+                panel.innerHTML = `<div class="ts-comic-num">#${panelNum}</div><div class="ts-step-author" style="color:${entry.authorColor}"><span>${entry.avatar} ${esc(entry.authorName)}</span><span class="ts-step-tag">${tagText}</span></div>${content}`;
+                feed.appendChild(panel);
+            }
+            requestAnimationFrame(() => { feed.scrollTo({ top: feed.scrollHeight, behavior: 'smooth' }); });
+            return;
+        }
         const div = document.createElement('div');
         div.className = 'ts-step ' + (idx % 2 === 0 ? 'left' : 'right');
         const tagText = { write: '✍️ BAŞLATTI', draw: '🎨 ÇİZDİ', guess: '🔍 TAHMİN ETTİ', continue: '📖 DEVAM ETTİRDİ', story_next: '🎭 SONRAKİ SAHNE' }[entry.role] || '✨';
@@ -7555,7 +7883,7 @@ const Story = (() => {
             S.stepIdx++;
             appendStepCard(b.entries[S.stepIdx], S.stepIdx);
             beep(S.stepIdx % 2 ? 620 : 480, S.stepIdx % 2 ? 920 : 720, 0.14, 'triangle', 0.09);
-            S.autoT = 3.6;
+            S.autoT = S.game === 'story_text' ? 4.0 : 3.6;
             broadcastRevealState();
         } else if (S.bookIdx + 1 < S.books.length) {
             openBook(S.bookIdx + 1);
@@ -7607,7 +7935,10 @@ const Story = (() => {
         S.votes = new Map();
         S.limit = 20; S.left = 20; S.lastSec = -1;
         setSection('vote');
-        $('ts-title').textContent = '🏆 FİNAL OYLAMASI · EN KOMİK HİKAYE';
+        const voteHead = S.game === 'story_text' ? '🏆 EN İYİ MASAL OYLAMASI'
+            : S.game === 'story_comic' ? '🏆 EN İYİ ÇİZGİ ROMAN OYLAMASI'
+                : '🏆 EN KOMİK ALBÜM OYLAMASI';
+        $('ts-title').textContent = voteHead;
         updateRing(true);
         renderVoteCards();
         const summary = S.books.map(b => ({
@@ -7681,15 +8012,16 @@ const Story = (() => {
         if (!V.on) return;
         if (S.phase === 'work') {
             renderWorkPlayers();
+            broadcastWaitSync();
             const active = S.order.filter(id => players.has(id));
-            if (active.length && active.every(id => S.done.has(id)) && S.advanceDelay <= 0) S.advanceDelay = 0.6;
+            if (active.length && active.every(id => S.done.has(id)) && S.advanceDelay <= 0) S.advanceDelay = 0.8;
             if (p && !S.assign.has(p.peerId)) send(p, { type: 'story_reveal', bookIdx: 0, bookTotal: S.books.length, ownerName: 'İzleyici', auto: false });
         } else if (S.phase === 'reveal' && p) {
             broadcastRevealState();
         }
     }
 
-    return { setup, show, step, submit, ctrl, react, vote, sync };
+    return { setup, show, step, submit, unsubmit, ctrl, react, vote, sync };
 })();
 
 /* ==================== KÜL VADİSİ (4 SINIF, PARRY, SİLAH SANATI, İKSİR & BOSS RUSH) ==================== */
@@ -8854,10 +9186,18 @@ function renderTVSetup() {
                     const c = ELDEN_CLASSES[p.pick?.eldenClass ?? 0];
                     pickHtml = `${c.ico} <b>${c.name}</b> — ${c.desc}`;
                     stats = [`❤ ${c.hp}`, `💧 FP ${c.fp}`, `⚔️ ${c.dmg}`];
-                } else if (g === 'story') {
+                } else if (isStoryGame(g)) {
                     const av = STORY_AVATARS[p.pick?.storyAvatar ?? 0] || '🎨';
-                    pickHtml = `${av} Hikaye Çizeri & Yazarı`;
-                    stats = ['✏️ Kalem', '🪣 Boya Kovası', '😂 Reaksiyon'];
+                    if (g === 'story_text') {
+                        pickHtml = `${av} Masal Yazarı`;
+                        stats = ['📖 Zincirleme Cümle', '↩️ Geri Çek', '😂 Reaksiyon'];
+                    } else if (g === 'story_comic') {
+                        pickHtml = `${av} Çizgi Roman Çizeri`;
+                        stats = ['🎭 Sahne + Kare', '🪣 Boya Kovası', '↩️ Geri Çek'];
+                    } else {
+                        pickHtml = `${av} Çizim & Tahmin Ustası`;
+                        stats = ['✏️ 12 Renk', '🪣 Boya Kovası', '↩️ Geri Çek'];
+                    }
                 }
                 return `<div class="setup-p-card ${p.ready ? 'ready' : ''}">
                     <div class="setup-p-top">
@@ -8881,7 +9221,7 @@ function startMatchFromSetup() {
         else mapIndex = (cfg.map - 1) % 3;
     }
     launchSelectedGame();
-    if (MAPS[g] && MAPS[g][mapIndex] && g !== 'quiz' && g !== 'elden' && g !== 'futbol' && g !== 'story') {
+    if (MAPS[g] && MAPS[g][mapIndex] && g !== 'quiz' && g !== 'elden' && g !== 'futbol' && !isStoryGame(g)) {
         toast('🗺️ ' + MAPS[g][mapIndex][0]);
     }
 }
@@ -8910,7 +9250,7 @@ function launchSelectedGame() {
         for (let i = 0; i < nBots; i++) spawnBot(i, 'bomb');
     }
 
-    matchLeft = { arena: 180, race: 420, bomb: 600, volley: 99999, quiz: 99999, elden: 99999, futbol: 99999, story: 99999 }[activeGameMode];
+    matchLeft = { arena: 180, race: 420, bomb: 600, volley: 99999, quiz: 99999, elden: 99999, futbol: 99999, story_draw: 99999, story_text: 99999, story_comic: 99999 }[activeGameMode];
     updateTimer();
     document.getElementById('tv-timer').style.display = (activeGameMode === 'arena' || activeGameMode === 'race') ? 'block' : 'none';
 
@@ -8944,7 +9284,7 @@ function launchSelectedGame() {
     if (activeGameMode === 'quiz') Quiz.setup(); else Quiz.show(false);
     if (activeGameMode === 'elden') Elden.setup(); else Elden.show(false);
     if (activeGameMode === 'futbol') Futbol.setup(); else Futbol.show(false);
-    if (activeGameMode === 'story') Story.setup(); else Story.show(false);
+    if (isStoryGame(activeGameMode)) Story.setup(activeGameMode); else Story.show(false);
     rebuildSplitOverlays();
 }
 
@@ -8966,7 +9306,9 @@ function endMatch() {
     else if (activeGameMode === 'futbol') heading = `⚽ ${Futbol.names[0]} ${Futbol.score[0]} - ${Futbol.score[1]} ${Futbol.names[1]}`;
     else if (activeGameMode === 'quiz') heading = '🧠 ZİRVE YARIŞMASI BİTTİ';
     else if (activeGameMode === 'elden') heading = '⚔️ KÜL VADİSİ SONUÇLARI';
-    else if (activeGameMode === 'story') heading = '🎨 HİKAYE ATÖLYESİ SONUÇLARI';
+    else if (activeGameMode === 'story_draw') heading = '🎨 ÇİZ & TAHMİN ET SONUÇLARI';
+    else if (activeGameMode === 'story_text') heading = '📖 ZİNCİRLEME MASAL SONUÇLARI';
+    else if (activeGameMode === 'story_comic') heading = '🎭 ÇİZİMLİ MASAL SONUÇLARI';
 
     const box = document.getElementById('tv-results');
     box.innerHTML = `<div class="res-title">${heading}</div><div class="res-sub">${sub}</div>
@@ -9046,7 +9388,7 @@ function registerPlayer(peerId, name, conn) {
 
     if (tvState === 'playing' && activeGameMode === 'volley') Volley.sync();
     if (tvState === 'playing' && activeGameMode === 'futbol') Futbol.sync();
-    if (tvState === 'playing' && activeGameMode === 'story') Story.sync();
+    if (tvState === 'playing' && isStoryGame(activeGameMode)) Story.sync();
     if (tvState === 'playing' && activeGameMode === 'race') gridStart(pObj, 0);
     if (tvState === 'playing' && activeGameMode === 'bomb') { pObj.out = true; mesh.visible = false; }
 
@@ -9060,7 +9402,7 @@ function registerPlayer(peerId, name, conn) {
     if (tvState === 'setup') broadcastSetupState();
     if (tvState === 'playing' && activeGameMode === 'quiz') Quiz.sync(pObj);
     if (tvState === 'playing' && activeGameMode === 'elden') Elden.sync();
-    if (tvState === 'playing' && activeGameMode === 'story') Story.sync(pObj);
+    if (tvState === 'playing' && isStoryGame(activeGameMode)) Story.sync(pObj);
     syncPlayersUI();
     if (tvState === 'playing') rebuildSplitOverlays();
 }
@@ -9073,7 +9415,7 @@ function unregisterPlayer(peerId) {
     if (tvState === 'playing' && activeGameMode === 'elden') Elden.sync();
     if (tvState === 'playing' && activeGameMode === 'volley') Volley.sync();
     if (tvState === 'playing' && activeGameMode === 'futbol') Futbol.sync();
-    if (tvState === 'playing' && activeGameMode === 'story') Story.sync();
+    if (tvState === 'playing' && isStoryGame(activeGameMode)) Story.sync();
 
     if (hostPeerId === peerId) {
         const next = players.values().next().value;
@@ -9112,7 +9454,7 @@ function rebuildSplitOverlays() {
     wrap.innerHTML = '';
     allActors().forEach(p => { p.tagEl = p.scoreEl = p.nitroEl = p.wrongEl = p.dot = null; });
     if (tvState !== 'playing') return;
-    if (activeGameMode === 'elden' || activeGameMode === 'quiz' || activeGameMode === 'futbol' || activeGameMode === 'story') return;
+    if (activeGameMode === 'elden' || activeGameMode === 'quiz' || activeGameMode === 'futbol' || isStoryGame(activeGameMode)) return;
 
     const humans = [...players.values()];
     const actors = allActors();
@@ -9303,6 +9645,8 @@ function initTVApp() {
                 Quiz.joker(players.get(conn.peer), msg.kind);
             } else if (msg.type === 'story_submit') {
                 Story.submit(players.get(conn.peer), msg);
+            } else if (msg.type === 'story_unsubmit') {
+                Story.unsubmit(players.get(conn.peer), msg);
             } else if (msg.type === 'story_react') {
                 Story.react(players.get(conn.peer), msg.emoji);
             } else if (msg.type === 'story_vote') {
@@ -9347,7 +9691,7 @@ function initTVApp() {
             else if (activeGameMode === 'quiz') Quiz.step(dt);
             else if (activeGameMode === 'elden') Elden.step(dt);
             else if (activeGameMode === 'futbol') Futbol.step(dt);
-            else if (activeGameMode === 'story') Story.step(dt);
+            else if (isStoryGame(activeGameMode)) Story.step(dt);
             else stepTop(dt);
             syncPhoneHuds(dt);
             if (matchLeft <= 0) endMatch();
@@ -9370,7 +9714,7 @@ function initTVApp() {
         renderer.setScissorTest(true);
         renderer.shadowMap.needsUpdate = true;
 
-        if ((activeGameMode === 'quiz' || activeGameMode === 'story') && tvState === 'playing') {
+        if ((activeGameMode === 'quiz' || isStoryGame(activeGameMode)) && tvState === 'playing') {
             // DOM katmanı
         } else if (activeGameMode === 'elden' && tvState === 'playing') {
             Elden.draw();
